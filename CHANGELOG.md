@@ -1,5 +1,6 @@
 ## Unreleased
 
+- **Idempotent writes.** `insertOne`, `insertMany`, `updateById`, `updateOne`, `updateMany`, `deleteById`, `deleteOne` and `deleteMany` take an optional `idempotencyKey`; a v2.0 server applies a write with a given key once and returns the first result to retries. Generated code regenerated with protoc_plugin 25; `protobuf` now `^6.1.0`.
 - **Resumable `watch()`**: reconnects with exponential backoff after network failures and continues from the last resume token it received (including server heartbeats). With `await for`, `onResumeToken` reports a token only after the change before it was handled. Emits `{'operationType': 'resync'}` when the server can no longer resume, once the fresh stream is open so a re-read after it misses nothing (with `reconnect: false` the `OUT_OF_RANGE` error is thrown instead). New parameters `resumeAfter`, `startAfter`, `reconnect` and `onResumeToken`; events carry `resumeToken` and `clusterTime`.
 - `onSnapshot` and `onQuerySnapshot` re-read after a resync. A failed read now ends the listener with the error instead of reporting the document as deleted or stalling.
 - `client.close()` ends watches that are waiting to reconnect.

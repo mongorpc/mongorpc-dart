@@ -40,7 +40,7 @@ class Query extends $pb.GeneratedMessage {
     ReadPreference? readPreference,
     Collation? collation,
   }) {
-    final result = create();
+    final result = Query._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (filter != null) result.filter = filter;
@@ -58,31 +58,32 @@ class Query extends $pb.GeneratedMessage {
 
   factory Query.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Query()..mergeFromBuffer(data, registry);
   factory Query.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Query()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Query',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Query.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
-    ..aOM<Filter>(3, _omitFieldNames ? '' : 'filter', subBuilder: Filter.create)
+    ..aOM<Filter>(3, _omitFieldNames ? '' : 'filter',
+        subBuilder: Filter.$_createMessage)
     ..aOM<$0.Projection>(4, _omitFieldNames ? '' : 'projection',
-        subBuilder: $0.Projection.create)
+        subBuilder: $0.Projection.$_createMessage)
     ..pPM<$0.SortOrder>(5, _omitFieldNames ? '' : 'sort',
-        subBuilder: $0.SortOrder.create)
+        subBuilder: $0.SortOrder.$_createMessage)
     ..aInt64(6, _omitFieldNames ? '' : 'skip')
     ..aOM<$1.Int64Value>(7, _omitFieldNames ? '' : 'limit',
-        subBuilder: $1.Int64Value.create)
+        subBuilder: $1.Int64Value.$_createMessage)
     ..aOM<IndexHint>(8, _omitFieldNames ? '' : 'hint',
-        subBuilder: IndexHint.create)
+        subBuilder: IndexHint.$_createMessage)
     ..aOM<ReadPreference>(9, _omitFieldNames ? '' : 'readPreference',
-        subBuilder: ReadPreference.create)
+        subBuilder: ReadPreference.$_createMessage)
     ..aOM<Collation>(10, _omitFieldNames ? '' : 'collation',
-        subBuilder: Collation.create)
+        subBuilder: Collation.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -95,12 +96,14 @@ class Query extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Query() / Query.new instead')
   static Query create() => Query._();
+  static $pb.GeneratedMessage $_createMessage() => Query._();
   @$core.override
-  Query createEmptyInstance() => create();
+  Query createEmptyInstance() => Query._();
   @$core.pragma('dart2js:noInline')
-  static Query getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Query>(create);
+  static Query getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Query>(Query.$_createMessage);
   static Query? _defaultInstance;
 
   /// The database to query.
@@ -219,7 +222,7 @@ class Filter extends $pb.GeneratedMessage {
     FieldFilter? field_2,
     $2.MapValue? raw,
   }) {
-    final result = create();
+    final result = Filter._();
     if (composite != null) result.composite = composite;
     if (field_2 != null) result.field_2 = field_2;
     if (raw != null) result.raw = raw;
@@ -230,10 +233,10 @@ class Filter extends $pb.GeneratedMessage {
 
   factory Filter.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Filter()..mergeFromBuffer(data, registry);
   factory Filter.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Filter()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, Filter_FilterType> _Filter_FilterTypeByTag =
       {
@@ -245,14 +248,14 @@ class Filter extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Filter',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Filter.$_createMessage)
     ..oo(0, [1, 2, 3])
     ..aOM<CompositeFilter>(1, _omitFieldNames ? '' : 'composite',
-        subBuilder: CompositeFilter.create)
+        subBuilder: CompositeFilter.$_createMessage)
     ..aOM<FieldFilter>(2, _omitFieldNames ? '' : 'field',
-        subBuilder: FieldFilter.create)
+        subBuilder: FieldFilter.$_createMessage)
     ..aOM<$2.MapValue>(3, _omitFieldNames ? '' : 'raw',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -265,12 +268,14 @@ class Filter extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Filter() / Filter.new instead')
   static Filter create() => Filter._();
+  static $pb.GeneratedMessage $_createMessage() => Filter._();
   @$core.override
-  Filter createEmptyInstance() => create();
+  Filter createEmptyInstance() => Filter._();
   @$core.pragma('dart2js:noInline')
-  static Filter getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Filter>(create);
+  static Filter getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Filter>(Filter.$_createMessage);
   static Filter? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -326,7 +331,7 @@ class CompositeFilter extends $pb.GeneratedMessage {
     CompositeFilter_Operator? op,
     $core.Iterable<Filter>? filters,
   }) {
-    final result = create();
+    final result = CompositeFilter._();
     if (op != null) result.op = op;
     if (filters != null) result.filters.addAll(filters);
     return result;
@@ -336,19 +341,19 @@ class CompositeFilter extends $pb.GeneratedMessage {
 
   factory CompositeFilter.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CompositeFilter()..mergeFromBuffer(data, registry);
   factory CompositeFilter.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CompositeFilter()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CompositeFilter',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CompositeFilter.$_createMessage)
     ..aE<CompositeFilter_Operator>(1, _omitFieldNames ? '' : 'op',
         enumValues: CompositeFilter_Operator.values)
     ..pPM<Filter>(2, _omitFieldNames ? '' : 'filters',
-        subBuilder: Filter.create)
+        subBuilder: Filter.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -362,12 +367,15 @@ class CompositeFilter extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use CompositeFilter() / CompositeFilter.new instead')
   static CompositeFilter create() => CompositeFilter._();
+  static $pb.GeneratedMessage $_createMessage() => CompositeFilter._();
   @$core.override
-  CompositeFilter createEmptyInstance() => create();
+  CompositeFilter createEmptyInstance() => CompositeFilter._();
   @$core.pragma('dart2js:noInline')
-  static CompositeFilter getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CompositeFilter>(create);
+  static CompositeFilter getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<CompositeFilter>(
+          CompositeFilter.$_createMessage);
   static CompositeFilter? _defaultInstance;
 
   /// The operator for combining filters.
@@ -392,7 +400,7 @@ class FieldFilter extends $pb.GeneratedMessage {
     FieldFilter_Operator? op,
     $2.Value? value,
   }) {
-    final result = create();
+    final result = FieldFilter._();
     if (field_1 != null) result.field_1 = field_1;
     if (op != null) result.op = op;
     if (value != null) result.value = value;
@@ -403,20 +411,20 @@ class FieldFilter extends $pb.GeneratedMessage {
 
   factory FieldFilter.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      FieldFilter()..mergeFromBuffer(data, registry);
   factory FieldFilter.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      FieldFilter()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'FieldFilter',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: FieldFilter.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aE<FieldFilter_Operator>(2, _omitFieldNames ? '' : 'op',
         enumValues: FieldFilter_Operator.values)
     ..aOM<$2.Value>(3, _omitFieldNames ? '' : 'value',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -430,12 +438,15 @@ class FieldFilter extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use FieldFilter() / FieldFilter.new instead')
   static FieldFilter create() => FieldFilter._();
+  static $pb.GeneratedMessage $_createMessage() => FieldFilter._();
   @$core.override
-  FieldFilter createEmptyInstance() => create();
+  FieldFilter createEmptyInstance() => FieldFilter._();
   @$core.pragma('dart2js:noInline')
-  static FieldFilter getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<FieldFilter>(create);
+  static FieldFilter getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FieldFilter>(
+          FieldFilter.$_createMessage);
   static FieldFilter? _defaultInstance;
 
   /// The field path to filter on. Use dot notation for nested fields.
@@ -480,7 +491,7 @@ class GeoFilter extends $pb.GeneratedMessage {
     GeoWithin? within,
     GeoIntersects? intersects,
   }) {
-    final result = create();
+    final result = GeoFilter._();
     if (near != null) result.near = near;
     if (within != null) result.within = within;
     if (intersects != null) result.intersects = intersects;
@@ -491,10 +502,10 @@ class GeoFilter extends $pb.GeneratedMessage {
 
   factory GeoFilter.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GeoFilter()..mergeFromBuffer(data, registry);
   factory GeoFilter.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GeoFilter()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, GeoFilter_GeoType> _GeoFilter_GeoTypeByTag =
       {
@@ -506,13 +517,14 @@ class GeoFilter extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GeoFilter',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: GeoFilter.$_createMessage)
     ..oo(0, [1, 2, 3])
-    ..aOM<GeoNear>(1, _omitFieldNames ? '' : 'near', subBuilder: GeoNear.create)
+    ..aOM<GeoNear>(1, _omitFieldNames ? '' : 'near',
+        subBuilder: GeoNear.$_createMessage)
     ..aOM<GeoWithin>(2, _omitFieldNames ? '' : 'within',
-        subBuilder: GeoWithin.create)
+        subBuilder: GeoWithin.$_createMessage)
     ..aOM<GeoIntersects>(3, _omitFieldNames ? '' : 'intersects',
-        subBuilder: GeoIntersects.create)
+        subBuilder: GeoIntersects.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -525,12 +537,14 @@ class GeoFilter extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GeoFilter() / GeoFilter.new instead')
   static GeoFilter create() => GeoFilter._();
+  static $pb.GeneratedMessage $_createMessage() => GeoFilter._();
   @$core.override
-  GeoFilter createEmptyInstance() => create();
+  GeoFilter createEmptyInstance() => GeoFilter._();
   @$core.pragma('dart2js:noInline')
-  static GeoFilter getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GeoFilter>(create);
+  static GeoFilter getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GeoFilter>(GeoFilter.$_createMessage);
   static GeoFilter? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -588,7 +602,7 @@ class GeoNear extends $pb.GeneratedMessage {
     $core.double? minDistance,
     $core.bool? spherical,
   }) {
-    final result = create();
+    final result = GeoNear._();
     if (field_1 != null) result.field_1 = field_1;
     if (point != null) result.point = point;
     if (maxDistance != null) result.maxDistance = maxDistance;
@@ -601,18 +615,18 @@ class GeoNear extends $pb.GeneratedMessage {
 
   factory GeoNear.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GeoNear()..mergeFromBuffer(data, registry);
   factory GeoNear.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GeoNear()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GeoNear',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: GeoNear.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aOM<$2.GeoPoint>(2, _omitFieldNames ? '' : 'point',
-        subBuilder: $2.GeoPoint.create)
+        subBuilder: $2.GeoPoint.$_createMessage)
     ..aD(3, _omitFieldNames ? '' : 'maxDistance')
     ..aD(4, _omitFieldNames ? '' : 'minDistance')
     ..aOB(5, _omitFieldNames ? '' : 'spherical')
@@ -628,12 +642,14 @@ class GeoNear extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GeoNear() / GeoNear.new instead')
   static GeoNear create() => GeoNear._();
+  static $pb.GeneratedMessage $_createMessage() => GeoNear._();
   @$core.override
-  GeoNear createEmptyInstance() => create();
+  GeoNear createEmptyInstance() => GeoNear._();
   @$core.pragma('dart2js:noInline')
-  static GeoNear getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GeoNear>(create);
+  static GeoNear getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GeoNear>(GeoNear.$_createMessage);
   static GeoNear? _defaultInstance;
 
   /// The field containing the geospatial data.
@@ -699,7 +715,7 @@ class GeoWithin extends $pb.GeneratedMessage {
     Polygon? polygon,
     Circle? circle,
   }) {
-    final result = create();
+    final result = GeoWithin._();
     if (field_1 != null) result.field_1 = field_1;
     if (box != null) result.box = box;
     if (polygon != null) result.polygon = polygon;
@@ -711,10 +727,10 @@ class GeoWithin extends $pb.GeneratedMessage {
 
   factory GeoWithin.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GeoWithin()..mergeFromBuffer(data, registry);
   factory GeoWithin.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GeoWithin()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, GeoWithin_Geometry>
       _GeoWithin_GeometryByTag = {
@@ -726,14 +742,15 @@ class GeoWithin extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GeoWithin',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: GeoWithin.$_createMessage)
     ..oo(0, [2, 3, 4])
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aOM<BoundingBox>(2, _omitFieldNames ? '' : 'box',
-        subBuilder: BoundingBox.create)
+        subBuilder: BoundingBox.$_createMessage)
     ..aOM<Polygon>(3, _omitFieldNames ? '' : 'polygon',
-        subBuilder: Polygon.create)
-    ..aOM<Circle>(4, _omitFieldNames ? '' : 'circle', subBuilder: Circle.create)
+        subBuilder: Polygon.$_createMessage)
+    ..aOM<Circle>(4, _omitFieldNames ? '' : 'circle',
+        subBuilder: Circle.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -746,12 +763,14 @@ class GeoWithin extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GeoWithin() / GeoWithin.new instead')
   static GeoWithin create() => GeoWithin._();
+  static $pb.GeneratedMessage $_createMessage() => GeoWithin._();
   @$core.override
-  GeoWithin createEmptyInstance() => create();
+  GeoWithin createEmptyInstance() => GeoWithin._();
   @$core.pragma('dart2js:noInline')
-  static GeoWithin getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GeoWithin>(create);
+  static GeoWithin getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GeoWithin>(GeoWithin.$_createMessage);
   static GeoWithin? _defaultInstance;
 
   @$pb.TagNumber(2)
@@ -817,7 +836,7 @@ class GeoIntersects extends $pb.GeneratedMessage {
     $core.String? field_1,
     GeoJSON? geometry,
   }) {
-    final result = create();
+    final result = GeoIntersects._();
     if (field_1 != null) result.field_1 = field_1;
     if (geometry != null) result.geometry = geometry;
     return result;
@@ -827,18 +846,18 @@ class GeoIntersects extends $pb.GeneratedMessage {
 
   factory GeoIntersects.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GeoIntersects()..mergeFromBuffer(data, registry);
   factory GeoIntersects.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GeoIntersects()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GeoIntersects',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: GeoIntersects.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aOM<GeoJSON>(2, _omitFieldNames ? '' : 'geometry',
-        subBuilder: GeoJSON.create)
+        subBuilder: GeoJSON.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -852,12 +871,15 @@ class GeoIntersects extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GeoIntersects() / GeoIntersects.new instead')
   static GeoIntersects create() => GeoIntersects._();
+  static $pb.GeneratedMessage $_createMessage() => GeoIntersects._();
   @$core.override
-  GeoIntersects createEmptyInstance() => create();
+  GeoIntersects createEmptyInstance() => GeoIntersects._();
   @$core.pragma('dart2js:noInline')
-  static GeoIntersects getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GeoIntersects>(create);
+  static GeoIntersects getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GeoIntersects>(
+          GeoIntersects.$_createMessage);
   static GeoIntersects? _defaultInstance;
 
   /// The field containing the geospatial data.
@@ -889,7 +911,7 @@ class BoundingBox extends $pb.GeneratedMessage {
     $2.GeoPoint? bottomLeft,
     $2.GeoPoint? topRight,
   }) {
-    final result = create();
+    final result = BoundingBox._();
     if (bottomLeft != null) result.bottomLeft = bottomLeft;
     if (topRight != null) result.topRight = topRight;
     return result;
@@ -899,19 +921,19 @@ class BoundingBox extends $pb.GeneratedMessage {
 
   factory BoundingBox.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BoundingBox()..mergeFromBuffer(data, registry);
   factory BoundingBox.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BoundingBox()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BoundingBox',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BoundingBox.$_createMessage)
     ..aOM<$2.GeoPoint>(1, _omitFieldNames ? '' : 'bottomLeft',
-        subBuilder: $2.GeoPoint.create)
+        subBuilder: $2.GeoPoint.$_createMessage)
     ..aOM<$2.GeoPoint>(2, _omitFieldNames ? '' : 'topRight',
-        subBuilder: $2.GeoPoint.create)
+        subBuilder: $2.GeoPoint.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -925,12 +947,15 @@ class BoundingBox extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BoundingBox() / BoundingBox.new instead')
   static BoundingBox create() => BoundingBox._();
+  static $pb.GeneratedMessage $_createMessage() => BoundingBox._();
   @$core.override
-  BoundingBox createEmptyInstance() => create();
+  BoundingBox createEmptyInstance() => BoundingBox._();
   @$core.pragma('dart2js:noInline')
-  static BoundingBox getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BoundingBox>(create);
+  static BoundingBox getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<BoundingBox>(
+          BoundingBox.$_createMessage);
   static BoundingBox? _defaultInstance;
 
   /// Bottom-left corner.
@@ -963,7 +988,7 @@ class Polygon extends $pb.GeneratedMessage {
   factory Polygon({
     $core.Iterable<$2.GeoPoint>? coordinates,
   }) {
-    final result = create();
+    final result = Polygon._();
     if (coordinates != null) result.coordinates.addAll(coordinates);
     return result;
   }
@@ -972,17 +997,17 @@ class Polygon extends $pb.GeneratedMessage {
 
   factory Polygon.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Polygon()..mergeFromBuffer(data, registry);
   factory Polygon.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Polygon()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Polygon',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Polygon.$_createMessage)
     ..pPM<$2.GeoPoint>(1, _omitFieldNames ? '' : 'coordinates',
-        subBuilder: $2.GeoPoint.create)
+        subBuilder: $2.GeoPoint.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -995,12 +1020,14 @@ class Polygon extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Polygon() / Polygon.new instead')
   static Polygon create() => Polygon._();
+  static $pb.GeneratedMessage $_createMessage() => Polygon._();
   @$core.override
-  Polygon createEmptyInstance() => create();
+  Polygon createEmptyInstance() => Polygon._();
   @$core.pragma('dart2js:noInline')
-  static Polygon getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Polygon>(create);
+  static Polygon getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Polygon>(Polygon.$_createMessage);
   static Polygon? _defaultInstance;
 
   /// The coordinates of the polygon's exterior ring.
@@ -1015,7 +1042,7 @@ class Circle extends $pb.GeneratedMessage {
     $2.GeoPoint? center,
     $core.double? radius,
   }) {
-    final result = create();
+    final result = Circle._();
     if (center != null) result.center = center;
     if (radius != null) result.radius = radius;
     return result;
@@ -1025,17 +1052,17 @@ class Circle extends $pb.GeneratedMessage {
 
   factory Circle.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Circle()..mergeFromBuffer(data, registry);
   factory Circle.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Circle()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Circle',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Circle.$_createMessage)
     ..aOM<$2.GeoPoint>(1, _omitFieldNames ? '' : 'center',
-        subBuilder: $2.GeoPoint.create)
+        subBuilder: $2.GeoPoint.$_createMessage)
     ..aD(2, _omitFieldNames ? '' : 'radius')
     ..hasRequiredFields = false;
 
@@ -1049,12 +1076,14 @@ class Circle extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Circle() / Circle.new instead')
   static Circle create() => Circle._();
+  static $pb.GeneratedMessage $_createMessage() => Circle._();
   @$core.override
-  Circle createEmptyInstance() => create();
+  Circle createEmptyInstance() => Circle._();
   @$core.pragma('dart2js:noInline')
-  static Circle getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Circle>(create);
+  static Circle getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Circle>(Circle.$_createMessage);
   static Circle? _defaultInstance;
 
   /// The center point.
@@ -1086,7 +1115,7 @@ class GeoJSON extends $pb.GeneratedMessage {
     $core.String? type,
     $2.Value? coordinates,
   }) {
-    final result = create();
+    final result = GeoJSON._();
     if (type != null) result.type = type;
     if (coordinates != null) result.coordinates = coordinates;
     return result;
@@ -1096,18 +1125,18 @@ class GeoJSON extends $pb.GeneratedMessage {
 
   factory GeoJSON.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GeoJSON()..mergeFromBuffer(data, registry);
   factory GeoJSON.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GeoJSON()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GeoJSON',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: GeoJSON.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'type')
     ..aOM<$2.Value>(2, _omitFieldNames ? '' : 'coordinates',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1120,12 +1149,14 @@ class GeoJSON extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GeoJSON() / GeoJSON.new instead')
   static GeoJSON create() => GeoJSON._();
+  static $pb.GeneratedMessage $_createMessage() => GeoJSON._();
   @$core.override
-  GeoJSON createEmptyInstance() => create();
+  GeoJSON createEmptyInstance() => GeoJSON._();
   @$core.pragma('dart2js:noInline')
-  static GeoJSON getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GeoJSON>(create);
+  static GeoJSON getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GeoJSON>(GeoJSON.$_createMessage);
   static GeoJSON? _defaultInstance;
 
   /// The GeoJSON type (Point, LineString, Polygon, etc.).
@@ -1159,7 +1190,7 @@ class IndexHint extends $pb.GeneratedMessage {
     $core.String? indexName,
     $2.MapValue? indexKeys,
   }) {
-    final result = create();
+    final result = IndexHint._();
     if (indexName != null) result.indexName = indexName;
     if (indexKeys != null) result.indexKeys = indexKeys;
     return result;
@@ -1169,10 +1200,10 @@ class IndexHint extends $pb.GeneratedMessage {
 
   factory IndexHint.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      IndexHint()..mergeFromBuffer(data, registry);
   factory IndexHint.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      IndexHint()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, IndexHint_HintType>
       _IndexHint_HintTypeByTag = {
@@ -1183,11 +1214,11 @@ class IndexHint extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'IndexHint',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: IndexHint.$_createMessage)
     ..oo(0, [1, 2])
     ..aOS(1, _omitFieldNames ? '' : 'indexName')
     ..aOM<$2.MapValue>(2, _omitFieldNames ? '' : 'indexKeys',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1200,12 +1231,14 @@ class IndexHint extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use IndexHint() / IndexHint.new instead')
   static IndexHint create() => IndexHint._();
+  static $pb.GeneratedMessage $_createMessage() => IndexHint._();
   @$core.override
-  IndexHint createEmptyInstance() => create();
+  IndexHint createEmptyInstance() => IndexHint._();
   @$core.pragma('dart2js:noInline')
-  static IndexHint getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<IndexHint>(create);
+  static IndexHint getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<IndexHint>(IndexHint.$_createMessage);
   static IndexHint? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1246,7 +1279,7 @@ class ReadPreference extends $pb.GeneratedMessage {
     $core.Iterable<$2.MapValue>? tagSets,
     $fixnum.Int64? maxStalenessSeconds,
   }) {
-    final result = create();
+    final result = ReadPreference._();
     if (mode != null) result.mode = mode;
     if (tagSets != null) result.tagSets.addAll(tagSets);
     if (maxStalenessSeconds != null)
@@ -1258,19 +1291,19 @@ class ReadPreference extends $pb.GeneratedMessage {
 
   factory ReadPreference.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ReadPreference()..mergeFromBuffer(data, registry);
   factory ReadPreference.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ReadPreference()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ReadPreference',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ReadPreference.$_createMessage)
     ..aE<ReadPreference_Mode>(1, _omitFieldNames ? '' : 'mode',
         enumValues: ReadPreference_Mode.values)
     ..pPM<$2.MapValue>(2, _omitFieldNames ? '' : 'tagSets',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..aInt64(3, _omitFieldNames ? '' : 'maxStalenessSeconds')
     ..hasRequiredFields = false;
 
@@ -1285,12 +1318,15 @@ class ReadPreference extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ReadPreference() / ReadPreference.new instead')
   static ReadPreference create() => ReadPreference._();
+  static $pb.GeneratedMessage $_createMessage() => ReadPreference._();
   @$core.override
-  ReadPreference createEmptyInstance() => create();
+  ReadPreference createEmptyInstance() => ReadPreference._();
   @$core.pragma('dart2js:noInline')
-  static ReadPreference getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ReadPreference>(create);
+  static ReadPreference getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReadPreference>(
+          ReadPreference.$_createMessage);
   static ReadPreference? _defaultInstance;
 
   /// The read preference mode.
@@ -1331,7 +1367,7 @@ class Collation extends $pb.GeneratedMessage {
     $core.bool? normalization,
     $core.bool? backwards,
   }) {
-    final result = create();
+    final result = Collation._();
     if (locale != null) result.locale = locale;
     if (caseLevel != null) result.caseLevel = caseLevel;
     if (caseFirst != null) result.caseFirst = caseFirst;
@@ -1348,15 +1384,15 @@ class Collation extends $pb.GeneratedMessage {
 
   factory Collation.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Collation()..mergeFromBuffer(data, registry);
   factory Collation.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Collation()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Collation',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Collation.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'locale')
     ..aOB(2, _omitFieldNames ? '' : 'caseLevel')
     ..aOS(3, _omitFieldNames ? '' : 'caseFirst')
@@ -1378,12 +1414,14 @@ class Collation extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Collation() / Collation.new instead')
   static Collation create() => Collation._();
+  static $pb.GeneratedMessage $_createMessage() => Collation._();
   @$core.override
-  Collation createEmptyInstance() => create();
+  Collation createEmptyInstance() => Collation._();
   @$core.pragma('dart2js:noInline')
-  static Collation getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Collation>(create);
+  static Collation getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Collation>(Collation.$_createMessage);
   static Collation? _defaultInstance;
 
   /// The ICU locale string (e.g., "en_US", "fr").
@@ -1484,7 +1522,7 @@ class Cursor extends $pb.GeneratedMessage {
     $2.ObjectId? documentId,
     $core.bool? before,
   }) {
-    final result = create();
+    final result = Cursor._();
     if (values != null) result.values.addAll(values);
     if (documentId != null) result.documentId = documentId;
     if (before != null) result.before = before;
@@ -1495,19 +1533,19 @@ class Cursor extends $pb.GeneratedMessage {
 
   factory Cursor.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Cursor()..mergeFromBuffer(data, registry);
   factory Cursor.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Cursor()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Cursor',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Cursor.$_createMessage)
     ..pPM<$2.Value>(1, _omitFieldNames ? '' : 'values',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..aOM<$2.ObjectId>(2, _omitFieldNames ? '' : 'documentId',
-        subBuilder: $2.ObjectId.create)
+        subBuilder: $2.ObjectId.$_createMessage)
     ..aOB(3, _omitFieldNames ? '' : 'before')
     ..hasRequiredFields = false;
 
@@ -1521,12 +1559,14 @@ class Cursor extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Cursor() / Cursor.new instead')
   static Cursor create() => Cursor._();
+  static $pb.GeneratedMessage $_createMessage() => Cursor._();
   @$core.override
-  Cursor createEmptyInstance() => create();
+  Cursor createEmptyInstance() => Cursor._();
   @$core.pragma('dart2js:noInline')
-  static Cursor getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Cursor>(create);
+  static Cursor getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Cursor>(Cursor.$_createMessage);
   static Cursor? _defaultInstance;
 
   /// The values that represent the cursor position.

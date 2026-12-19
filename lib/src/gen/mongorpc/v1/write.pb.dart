@@ -40,7 +40,7 @@ class Write extends $pb.GeneratedMessage {
     ReplaceOperation? replace,
     $0.Precondition? precondition,
   }) {
-    final result = create();
+    final result = Write._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (insert != null) result.insert = insert;
@@ -55,10 +55,10 @@ class Write extends $pb.GeneratedMessage {
 
   factory Write.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Write()..mergeFromBuffer(data, registry);
   factory Write.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Write()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, Write_Operation> _Write_OperationByTag = {
     3: Write_Operation.insert,
@@ -70,20 +70,20 @@ class Write extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Write',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Write.$_createMessage)
     ..oo(0, [3, 4, 5, 6])
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<InsertOperation>(3, _omitFieldNames ? '' : 'insert',
-        subBuilder: InsertOperation.create)
+        subBuilder: InsertOperation.$_createMessage)
     ..aOM<UpdateOperation>(4, _omitFieldNames ? '' : 'update',
-        subBuilder: UpdateOperation.create)
+        subBuilder: UpdateOperation.$_createMessage)
     ..aOM<DeleteOperation>(5, _omitFieldNames ? '' : 'delete',
-        subBuilder: DeleteOperation.create)
+        subBuilder: DeleteOperation.$_createMessage)
     ..aOM<ReplaceOperation>(6, _omitFieldNames ? '' : 'replace',
-        subBuilder: ReplaceOperation.create)
+        subBuilder: ReplaceOperation.$_createMessage)
     ..aOM<$0.Precondition>(7, _omitFieldNames ? '' : 'precondition',
-        subBuilder: $0.Precondition.create)
+        subBuilder: $0.Precondition.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -96,12 +96,14 @@ class Write extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Write() / Write.new instead')
   static Write create() => Write._();
+  static $pb.GeneratedMessage $_createMessage() => Write._();
   @$core.override
-  Write createEmptyInstance() => create();
+  Write createEmptyInstance() => Write._();
   @$core.pragma('dart2js:noInline')
-  static Write getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Write>(create);
+  static Write getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Write>(Write.$_createMessage);
   static Write? _defaultInstance;
 
   @$pb.TagNumber(3)
@@ -201,7 +203,7 @@ class InsertOperation extends $pb.GeneratedMessage {
   factory InsertOperation({
     $0.Document? document,
   }) {
-    final result = create();
+    final result = InsertOperation._();
     if (document != null) result.document = document;
     return result;
   }
@@ -210,17 +212,17 @@ class InsertOperation extends $pb.GeneratedMessage {
 
   factory InsertOperation.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      InsertOperation()..mergeFromBuffer(data, registry);
   factory InsertOperation.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      InsertOperation()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'InsertOperation',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: InsertOperation.$_createMessage)
     ..aOM<$0.Document>(1, _omitFieldNames ? '' : 'document',
-        subBuilder: $0.Document.create)
+        subBuilder: $0.Document.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -234,12 +236,15 @@ class InsertOperation extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use InsertOperation() / InsertOperation.new instead')
   static InsertOperation create() => InsertOperation._();
+  static $pb.GeneratedMessage $_createMessage() => InsertOperation._();
   @$core.override
-  InsertOperation createEmptyInstance() => create();
+  InsertOperation createEmptyInstance() => InsertOperation._();
   @$core.pragma('dart2js:noInline')
-  static InsertOperation getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<InsertOperation>(create);
+  static InsertOperation getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<InsertOperation>(
+          InsertOperation.$_createMessage);
   static InsertOperation? _defaultInstance;
 
   /// The document to insert.
@@ -267,7 +272,7 @@ class UpdateOperation extends $pb.GeneratedMessage {
     $1.Collation? collation,
     $1.IndexHint? hint,
   }) {
-    final result = create();
+    final result = UpdateOperation._();
     if (filter != null) result.filter = filter;
     if (update != null) result.update = update;
     if (multi != null) result.multi = multi;
@@ -282,27 +287,27 @@ class UpdateOperation extends $pb.GeneratedMessage {
 
   factory UpdateOperation.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateOperation()..mergeFromBuffer(data, registry);
   factory UpdateOperation.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateOperation()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateOperation',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateOperation.$_createMessage)
     ..aOM<$1.Filter>(1, _omitFieldNames ? '' : 'filter',
-        subBuilder: $1.Filter.create)
+        subBuilder: $1.Filter.$_createMessage)
     ..aOM<UpdateSpec>(2, _omitFieldNames ? '' : 'update',
-        subBuilder: UpdateSpec.create)
+        subBuilder: UpdateSpec.$_createMessage)
     ..aOB(3, _omitFieldNames ? '' : 'multi')
     ..aOB(4, _omitFieldNames ? '' : 'upsert')
     ..pPM<$2.MapValue>(5, _omitFieldNames ? '' : 'arrayFilters',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..aOM<$1.Collation>(6, _omitFieldNames ? '' : 'collation',
-        subBuilder: $1.Collation.create)
+        subBuilder: $1.Collation.$_createMessage)
     ..aOM<$1.IndexHint>(7, _omitFieldNames ? '' : 'hint',
-        subBuilder: $1.IndexHint.create)
+        subBuilder: $1.IndexHint.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -316,12 +321,15 @@ class UpdateOperation extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UpdateOperation() / UpdateOperation.new instead')
   static UpdateOperation create() => UpdateOperation._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateOperation._();
   @$core.override
-  UpdateOperation createEmptyInstance() => create();
+  UpdateOperation createEmptyInstance() => UpdateOperation._();
   @$core.pragma('dart2js:noInline')
-  static UpdateOperation getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateOperation>(create);
+  static UpdateOperation getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UpdateOperation>(
+          UpdateOperation.$_createMessage);
   static UpdateOperation? _defaultInstance;
 
   /// The filter to select documents to update.
@@ -405,7 +413,7 @@ class UpdateSpec extends $pb.GeneratedMessage {
     UpdateOperators? operators,
     AggregationUpdate? pipeline,
   }) {
-    final result = create();
+    final result = UpdateSpec._();
     if (operators != null) result.operators = operators;
     if (pipeline != null) result.pipeline = pipeline;
     return result;
@@ -415,10 +423,10 @@ class UpdateSpec extends $pb.GeneratedMessage {
 
   factory UpdateSpec.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateSpec()..mergeFromBuffer(data, registry);
   factory UpdateSpec.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateSpec()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, UpdateSpec_UpdateType>
       _UpdateSpec_UpdateTypeByTag = {
@@ -429,12 +437,12 @@ class UpdateSpec extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateSpec',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateSpec.$_createMessage)
     ..oo(0, [1, 2])
     ..aOM<UpdateOperators>(1, _omitFieldNames ? '' : 'operators',
-        subBuilder: UpdateOperators.create)
+        subBuilder: UpdateOperators.$_createMessage)
     ..aOM<AggregationUpdate>(2, _omitFieldNames ? '' : 'pipeline',
-        subBuilder: AggregationUpdate.create)
+        subBuilder: AggregationUpdate.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -447,12 +455,14 @@ class UpdateSpec extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UpdateSpec() / UpdateSpec.new instead')
   static UpdateSpec create() => UpdateSpec._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateSpec._();
   @$core.override
-  UpdateSpec createEmptyInstance() => create();
+  UpdateSpec createEmptyInstance() => UpdateSpec._();
   @$core.pragma('dart2js:noInline')
   static UpdateSpec getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateSpec>(create);
+      $pb.GeneratedMessage.$_defaultFor<UpdateSpec>(UpdateSpec.$_createMessage);
   static UpdateSpec? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -503,7 +513,7 @@ class UpdateOperators extends $pb.GeneratedMessage {
     ArrayUpdateOperators? array,
     BitwiseUpdateOperators? bitwise,
   }) {
-    final result = create();
+    final result = UpdateOperators._();
     if (set != null) result.set.addEntries(set);
     if (unset != null) result.unset.addAll(unset);
     if (inc != null) result.inc.addEntries(inc);
@@ -522,20 +532,20 @@ class UpdateOperators extends $pb.GeneratedMessage {
 
   factory UpdateOperators.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateOperators()..mergeFromBuffer(data, registry);
   factory UpdateOperators.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateOperators()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateOperators',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateOperators.$_createMessage)
     ..m<$core.String, $2.Value>(1, _omitFieldNames ? '' : 'set',
         entryClassName: 'UpdateOperators.SetEntry',
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: $2.Value.create,
+        valueCreator: $2.Value.$_createMessage,
         valueDefaultOrMaker: $2.Value.getDefault,
         packageName: const $pb.PackageName('mongorpc.v1'))
     ..pPS(2, _omitFieldNames ? '' : 'unset')
@@ -543,28 +553,28 @@ class UpdateOperators extends $pb.GeneratedMessage {
         entryClassName: 'UpdateOperators.IncEntry',
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: $2.Value.create,
+        valueCreator: $2.Value.$_createMessage,
         valueDefaultOrMaker: $2.Value.getDefault,
         packageName: const $pb.PackageName('mongorpc.v1'))
     ..m<$core.String, $2.Value>(4, _omitFieldNames ? '' : 'mul',
         entryClassName: 'UpdateOperators.MulEntry',
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: $2.Value.create,
+        valueCreator: $2.Value.$_createMessage,
         valueDefaultOrMaker: $2.Value.getDefault,
         packageName: const $pb.PackageName('mongorpc.v1'))
     ..m<$core.String, $2.Value>(5, _omitFieldNames ? '' : 'min',
         entryClassName: 'UpdateOperators.MinEntry',
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: $2.Value.create,
+        valueCreator: $2.Value.$_createMessage,
         valueDefaultOrMaker: $2.Value.getDefault,
         packageName: const $pb.PackageName('mongorpc.v1'))
     ..m<$core.String, $2.Value>(6, _omitFieldNames ? '' : 'max',
         entryClassName: 'UpdateOperators.MaxEntry',
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: $2.Value.create,
+        valueCreator: $2.Value.$_createMessage,
         valueDefaultOrMaker: $2.Value.getDefault,
         packageName: const $pb.PackageName('mongorpc.v1'))
     ..m<$core.String, $core.String>(7, _omitFieldNames ? '' : 'rename',
@@ -573,18 +583,18 @@ class UpdateOperators extends $pb.GeneratedMessage {
         valueFieldType: $pb.PbFieldType.OS,
         packageName: const $pb.PackageName('mongorpc.v1'))
     ..pPM<CurrentDateSpec>(8, _omitFieldNames ? '' : 'currentDate',
-        subBuilder: CurrentDateSpec.create)
+        subBuilder: CurrentDateSpec.$_createMessage)
     ..m<$core.String, $2.Value>(9, _omitFieldNames ? '' : 'setOnInsert',
         entryClassName: 'UpdateOperators.SetOnInsertEntry',
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: $2.Value.create,
+        valueCreator: $2.Value.$_createMessage,
         valueDefaultOrMaker: $2.Value.getDefault,
         packageName: const $pb.PackageName('mongorpc.v1'))
     ..aOM<ArrayUpdateOperators>(10, _omitFieldNames ? '' : 'array',
-        subBuilder: ArrayUpdateOperators.create)
+        subBuilder: ArrayUpdateOperators.$_createMessage)
     ..aOM<BitwiseUpdateOperators>(11, _omitFieldNames ? '' : 'bitwise',
-        subBuilder: BitwiseUpdateOperators.create)
+        subBuilder: BitwiseUpdateOperators.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -598,12 +608,15 @@ class UpdateOperators extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UpdateOperators() / UpdateOperators.new instead')
   static UpdateOperators create() => UpdateOperators._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateOperators._();
   @$core.override
-  UpdateOperators createEmptyInstance() => create();
+  UpdateOperators createEmptyInstance() => UpdateOperators._();
   @$core.pragma('dart2js:noInline')
-  static UpdateOperators getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateOperators>(create);
+  static UpdateOperators getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UpdateOperators>(
+          UpdateOperators.$_createMessage);
   static UpdateOperators? _defaultInstance;
 
   /// $set - Set field values.
@@ -673,7 +686,7 @@ class CurrentDateSpec extends $pb.GeneratedMessage {
     $core.String? field_1,
     CurrentDateSpec_DateType? type,
   }) {
-    final result = create();
+    final result = CurrentDateSpec._();
     if (field_1 != null) result.field_1 = field_1;
     if (type != null) result.type = type;
     return result;
@@ -683,15 +696,15 @@ class CurrentDateSpec extends $pb.GeneratedMessage {
 
   factory CurrentDateSpec.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CurrentDateSpec()..mergeFromBuffer(data, registry);
   factory CurrentDateSpec.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CurrentDateSpec()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CurrentDateSpec',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CurrentDateSpec.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aE<CurrentDateSpec_DateType>(2, _omitFieldNames ? '' : 'type',
         enumValues: CurrentDateSpec_DateType.values)
@@ -708,12 +721,15 @@ class CurrentDateSpec extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use CurrentDateSpec() / CurrentDateSpec.new instead')
   static CurrentDateSpec create() => CurrentDateSpec._();
+  static $pb.GeneratedMessage $_createMessage() => CurrentDateSpec._();
   @$core.override
-  CurrentDateSpec createEmptyInstance() => create();
+  CurrentDateSpec createEmptyInstance() => CurrentDateSpec._();
   @$core.pragma('dart2js:noInline')
-  static CurrentDateSpec getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CurrentDateSpec>(create);
+  static CurrentDateSpec getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<CurrentDateSpec>(
+          CurrentDateSpec.$_createMessage);
   static CurrentDateSpec? _defaultInstance;
 
   /// The field to update.
@@ -746,7 +762,7 @@ class ArrayUpdateOperators extends $pb.GeneratedMessage {
     $core.Iterable<ArrayPullAllSpec>? pullAll,
     $core.Iterable<PositionalUpdate>? positional,
   }) {
-    final result = create();
+    final result = ArrayUpdateOperators._();
     if (push != null) result.push.addAll(push);
     if (addToSet != null) result.addToSet.addAll(addToSet);
     if (pop != null) result.pop.addAll(pop);
@@ -760,27 +776,27 @@ class ArrayUpdateOperators extends $pb.GeneratedMessage {
 
   factory ArrayUpdateOperators.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ArrayUpdateOperators()..mergeFromBuffer(data, registry);
   factory ArrayUpdateOperators.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ArrayUpdateOperators()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ArrayUpdateOperators',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ArrayUpdateOperators.$_createMessage)
     ..pPM<ArrayPushSpec>(1, _omitFieldNames ? '' : 'push',
-        subBuilder: ArrayPushSpec.create)
+        subBuilder: ArrayPushSpec.$_createMessage)
     ..pPM<ArrayAddToSetSpec>(2, _omitFieldNames ? '' : 'addToSet',
-        subBuilder: ArrayAddToSetSpec.create)
+        subBuilder: ArrayAddToSetSpec.$_createMessage)
     ..pPM<ArrayPopSpec>(3, _omitFieldNames ? '' : 'pop',
-        subBuilder: ArrayPopSpec.create)
+        subBuilder: ArrayPopSpec.$_createMessage)
     ..pPM<ArrayPullSpec>(4, _omitFieldNames ? '' : 'pull',
-        subBuilder: ArrayPullSpec.create)
+        subBuilder: ArrayPullSpec.$_createMessage)
     ..pPM<ArrayPullAllSpec>(5, _omitFieldNames ? '' : 'pullAll',
-        subBuilder: ArrayPullAllSpec.create)
+        subBuilder: ArrayPullAllSpec.$_createMessage)
     ..pPM<PositionalUpdate>(6, _omitFieldNames ? '' : 'positional',
-        subBuilder: PositionalUpdate.create)
+        subBuilder: PositionalUpdate.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -794,12 +810,16 @@ class ArrayUpdateOperators extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ArrayUpdateOperators() / ArrayUpdateOperators.new instead')
   static ArrayUpdateOperators create() => ArrayUpdateOperators._();
+  static $pb.GeneratedMessage $_createMessage() => ArrayUpdateOperators._();
   @$core.override
-  ArrayUpdateOperators createEmptyInstance() => create();
+  ArrayUpdateOperators createEmptyInstance() => ArrayUpdateOperators._();
   @$core.pragma('dart2js:noInline')
   static ArrayUpdateOperators getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ArrayUpdateOperators>(create);
+      $pb.GeneratedMessage.$_defaultFor<ArrayUpdateOperators>(
+          ArrayUpdateOperators.$_createMessage);
   static ArrayUpdateOperators? _defaultInstance;
 
   /// $push - Add elements to array.
@@ -837,7 +857,7 @@ class ArrayPushSpec extends $pb.GeneratedMessage {
     $core.int? slice,
     $core.int? position,
   }) {
-    final result = create();
+    final result = ArrayPushSpec._();
     if (field_1 != null) result.field_1 = field_1;
     if (value != null) result.value = value;
     if (each != null) result.each.addAll(each);
@@ -851,22 +871,22 @@ class ArrayPushSpec extends $pb.GeneratedMessage {
 
   factory ArrayPushSpec.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ArrayPushSpec()..mergeFromBuffer(data, registry);
   factory ArrayPushSpec.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ArrayPushSpec()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ArrayPushSpec',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ArrayPushSpec.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aOM<$2.Value>(2, _omitFieldNames ? '' : 'value',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..pPM<$2.Value>(3, _omitFieldNames ? '' : 'each',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..pPM<$0.SortOrder>(4, _omitFieldNames ? '' : 'sort',
-        subBuilder: $0.SortOrder.create)
+        subBuilder: $0.SortOrder.$_createMessage)
     ..aI(5, _omitFieldNames ? '' : 'slice')
     ..aI(6, _omitFieldNames ? '' : 'position')
     ..hasRequiredFields = false;
@@ -882,12 +902,15 @@ class ArrayPushSpec extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ArrayPushSpec() / ArrayPushSpec.new instead')
   static ArrayPushSpec create() => ArrayPushSpec._();
+  static $pb.GeneratedMessage $_createMessage() => ArrayPushSpec._();
   @$core.override
-  ArrayPushSpec createEmptyInstance() => create();
+  ArrayPushSpec createEmptyInstance() => ArrayPushSpec._();
   @$core.pragma('dart2js:noInline')
-  static ArrayPushSpec getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ArrayPushSpec>(create);
+  static ArrayPushSpec getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ArrayPushSpec>(
+          ArrayPushSpec.$_createMessage);
   static ArrayPushSpec? _defaultInstance;
 
   /// The array field.
@@ -948,7 +971,7 @@ class ArrayAddToSetSpec extends $pb.GeneratedMessage {
     $2.Value? value,
     $core.Iterable<$2.Value>? each,
   }) {
-    final result = create();
+    final result = ArrayAddToSetSpec._();
     if (field_1 != null) result.field_1 = field_1;
     if (value != null) result.value = value;
     if (each != null) result.each.addAll(each);
@@ -959,20 +982,20 @@ class ArrayAddToSetSpec extends $pb.GeneratedMessage {
 
   factory ArrayAddToSetSpec.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ArrayAddToSetSpec()..mergeFromBuffer(data, registry);
   factory ArrayAddToSetSpec.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ArrayAddToSetSpec()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ArrayAddToSetSpec',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ArrayAddToSetSpec.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aOM<$2.Value>(2, _omitFieldNames ? '' : 'value',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..pPM<$2.Value>(3, _omitFieldNames ? '' : 'each',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -986,12 +1009,15 @@ class ArrayAddToSetSpec extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ArrayAddToSetSpec() / ArrayAddToSetSpec.new instead')
   static ArrayAddToSetSpec create() => ArrayAddToSetSpec._();
+  static $pb.GeneratedMessage $_createMessage() => ArrayAddToSetSpec._();
   @$core.override
-  ArrayAddToSetSpec createEmptyInstance() => create();
+  ArrayAddToSetSpec createEmptyInstance() => ArrayAddToSetSpec._();
   @$core.pragma('dart2js:noInline')
-  static ArrayAddToSetSpec getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ArrayAddToSetSpec>(create);
+  static ArrayAddToSetSpec getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ArrayAddToSetSpec>(
+          ArrayAddToSetSpec.$_createMessage);
   static ArrayAddToSetSpec? _defaultInstance;
 
   /// The array field.
@@ -1027,7 +1053,7 @@ class ArrayPopSpec extends $pb.GeneratedMessage {
     $core.String? field_1,
     $core.int? position,
   }) {
-    final result = create();
+    final result = ArrayPopSpec._();
     if (field_1 != null) result.field_1 = field_1;
     if (position != null) result.position = position;
     return result;
@@ -1037,15 +1063,15 @@ class ArrayPopSpec extends $pb.GeneratedMessage {
 
   factory ArrayPopSpec.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ArrayPopSpec()..mergeFromBuffer(data, registry);
   factory ArrayPopSpec.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ArrayPopSpec()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ArrayPopSpec',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ArrayPopSpec.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aI(2, _omitFieldNames ? '' : 'position')
     ..hasRequiredFields = false;
@@ -1061,12 +1087,15 @@ class ArrayPopSpec extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ArrayPopSpec() / ArrayPopSpec.new instead')
   static ArrayPopSpec create() => ArrayPopSpec._();
+  static $pb.GeneratedMessage $_createMessage() => ArrayPopSpec._();
   @$core.override
-  ArrayPopSpec createEmptyInstance() => create();
+  ArrayPopSpec createEmptyInstance() => ArrayPopSpec._();
   @$core.pragma('dart2js:noInline')
-  static ArrayPopSpec getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ArrayPopSpec>(create);
+  static ArrayPopSpec getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ArrayPopSpec>(
+          ArrayPopSpec.$_createMessage);
   static ArrayPopSpec? _defaultInstance;
 
   /// The array field.
@@ -1096,7 +1125,7 @@ class ArrayPullSpec extends $pb.GeneratedMessage {
     $core.String? field_1,
     $2.Value? condition,
   }) {
-    final result = create();
+    final result = ArrayPullSpec._();
     if (field_1 != null) result.field_1 = field_1;
     if (condition != null) result.condition = condition;
     return result;
@@ -1106,18 +1135,18 @@ class ArrayPullSpec extends $pb.GeneratedMessage {
 
   factory ArrayPullSpec.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ArrayPullSpec()..mergeFromBuffer(data, registry);
   factory ArrayPullSpec.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ArrayPullSpec()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ArrayPullSpec',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ArrayPullSpec.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aOM<$2.Value>(2, _omitFieldNames ? '' : 'condition',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1131,12 +1160,15 @@ class ArrayPullSpec extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ArrayPullSpec() / ArrayPullSpec.new instead')
   static ArrayPullSpec create() => ArrayPullSpec._();
+  static $pb.GeneratedMessage $_createMessage() => ArrayPullSpec._();
   @$core.override
-  ArrayPullSpec createEmptyInstance() => create();
+  ArrayPullSpec createEmptyInstance() => ArrayPullSpec._();
   @$core.pragma('dart2js:noInline')
-  static ArrayPullSpec getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ArrayPullSpec>(create);
+  static ArrayPullSpec getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ArrayPullSpec>(
+          ArrayPullSpec.$_createMessage);
   static ArrayPullSpec? _defaultInstance;
 
   /// The array field.
@@ -1168,7 +1200,7 @@ class ArrayPullAllSpec extends $pb.GeneratedMessage {
     $core.String? field_1,
     $core.Iterable<$2.Value>? values,
   }) {
-    final result = create();
+    final result = ArrayPullAllSpec._();
     if (field_1 != null) result.field_1 = field_1;
     if (values != null) result.values.addAll(values);
     return result;
@@ -1178,18 +1210,18 @@ class ArrayPullAllSpec extends $pb.GeneratedMessage {
 
   factory ArrayPullAllSpec.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ArrayPullAllSpec()..mergeFromBuffer(data, registry);
   factory ArrayPullAllSpec.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ArrayPullAllSpec()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ArrayPullAllSpec',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ArrayPullAllSpec.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..pPM<$2.Value>(2, _omitFieldNames ? '' : 'values',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1203,12 +1235,15 @@ class ArrayPullAllSpec extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ArrayPullAllSpec() / ArrayPullAllSpec.new instead')
   static ArrayPullAllSpec create() => ArrayPullAllSpec._();
+  static $pb.GeneratedMessage $_createMessage() => ArrayPullAllSpec._();
   @$core.override
-  ArrayPullAllSpec createEmptyInstance() => create();
+  ArrayPullAllSpec createEmptyInstance() => ArrayPullAllSpec._();
   @$core.pragma('dart2js:noInline')
-  static ArrayPullAllSpec getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ArrayPullAllSpec>(create);
+  static ArrayPullAllSpec getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ArrayPullAllSpec>(
+          ArrayPullAllSpec.$_createMessage);
   static ArrayPullAllSpec? _defaultInstance;
 
   /// The array field.
@@ -1233,7 +1268,7 @@ class PositionalUpdate extends $pb.GeneratedMessage {
     $2.Value? value,
     $core.String? identifier,
   }) {
-    final result = create();
+    final result = PositionalUpdate._();
     if (field_1 != null) result.field_1 = field_1;
     if (value != null) result.value = value;
     if (identifier != null) result.identifier = identifier;
@@ -1244,18 +1279,18 @@ class PositionalUpdate extends $pb.GeneratedMessage {
 
   factory PositionalUpdate.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      PositionalUpdate()..mergeFromBuffer(data, registry);
   factory PositionalUpdate.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      PositionalUpdate()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'PositionalUpdate',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: PositionalUpdate.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aOM<$2.Value>(2, _omitFieldNames ? '' : 'value',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..aOS(3, _omitFieldNames ? '' : 'identifier')
     ..hasRequiredFields = false;
 
@@ -1270,12 +1305,15 @@ class PositionalUpdate extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PositionalUpdate() / PositionalUpdate.new instead')
   static PositionalUpdate create() => PositionalUpdate._();
+  static $pb.GeneratedMessage $_createMessage() => PositionalUpdate._();
   @$core.override
-  PositionalUpdate createEmptyInstance() => create();
+  PositionalUpdate createEmptyInstance() => PositionalUpdate._();
   @$core.pragma('dart2js:noInline')
-  static PositionalUpdate getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<PositionalUpdate>(create);
+  static PositionalUpdate getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PositionalUpdate>(
+          PositionalUpdate.$_createMessage);
   static PositionalUpdate? _defaultInstance;
 
   /// The field path with positional operator.
@@ -1318,7 +1356,7 @@ class BitwiseUpdateOperators extends $pb.GeneratedMessage {
     $core.Iterable<$core.MapEntry<$core.String, $fixnum.Int64>>? or,
     $core.Iterable<$core.MapEntry<$core.String, $fixnum.Int64>>? xor,
   }) {
-    final result = create();
+    final result = BitwiseUpdateOperators._();
     if (and != null) result.and.addEntries(and);
     if (or != null) result.or.addEntries(or);
     if (xor != null) result.xor.addEntries(xor);
@@ -1329,15 +1367,15 @@ class BitwiseUpdateOperators extends $pb.GeneratedMessage {
 
   factory BitwiseUpdateOperators.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BitwiseUpdateOperators()..mergeFromBuffer(data, registry);
   factory BitwiseUpdateOperators.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BitwiseUpdateOperators()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BitwiseUpdateOperators',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BitwiseUpdateOperators.$_createMessage)
     ..m<$core.String, $fixnum.Int64>(1, _omitFieldNames ? '' : 'and',
         entryClassName: 'BitwiseUpdateOperators.AndEntry',
         keyFieldType: $pb.PbFieldType.OS,
@@ -1367,12 +1405,16 @@ class BitwiseUpdateOperators extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use BitwiseUpdateOperators() / BitwiseUpdateOperators.new instead')
   static BitwiseUpdateOperators create() => BitwiseUpdateOperators._();
+  static $pb.GeneratedMessage $_createMessage() => BitwiseUpdateOperators._();
   @$core.override
-  BitwiseUpdateOperators createEmptyInstance() => create();
+  BitwiseUpdateOperators createEmptyInstance() => BitwiseUpdateOperators._();
   @$core.pragma('dart2js:noInline')
   static BitwiseUpdateOperators getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BitwiseUpdateOperators>(create);
+      $pb.GeneratedMessage.$_defaultFor<BitwiseUpdateOperators>(
+          BitwiseUpdateOperators.$_createMessage);
   static BitwiseUpdateOperators? _defaultInstance;
 
   /// Bitwise AND.
@@ -1393,7 +1435,7 @@ class AggregationUpdate extends $pb.GeneratedMessage {
   factory AggregationUpdate({
     $core.Iterable<$2.MapValue>? stages,
   }) {
-    final result = create();
+    final result = AggregationUpdate._();
     if (stages != null) result.stages.addAll(stages);
     return result;
   }
@@ -1402,17 +1444,17 @@ class AggregationUpdate extends $pb.GeneratedMessage {
 
   factory AggregationUpdate.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AggregationUpdate()..mergeFromBuffer(data, registry);
   factory AggregationUpdate.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AggregationUpdate()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AggregationUpdate',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: AggregationUpdate.$_createMessage)
     ..pPM<$2.MapValue>(1, _omitFieldNames ? '' : 'stages',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1426,12 +1468,15 @@ class AggregationUpdate extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AggregationUpdate() / AggregationUpdate.new instead')
   static AggregationUpdate create() => AggregationUpdate._();
+  static $pb.GeneratedMessage $_createMessage() => AggregationUpdate._();
   @$core.override
-  AggregationUpdate createEmptyInstance() => create();
+  AggregationUpdate createEmptyInstance() => AggregationUpdate._();
   @$core.pragma('dart2js:noInline')
-  static AggregationUpdate getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AggregationUpdate>(create);
+  static AggregationUpdate getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AggregationUpdate>(
+          AggregationUpdate.$_createMessage);
   static AggregationUpdate? _defaultInstance;
 
   /// The aggregation pipeline stages.
@@ -1448,7 +1493,7 @@ class DeleteOperation extends $pb.GeneratedMessage {
     $1.Collation? collation,
     $1.IndexHint? hint,
   }) {
-    final result = create();
+    final result = DeleteOperation._();
     if (filter != null) result.filter = filter;
     if (multi != null) result.multi = multi;
     if (collation != null) result.collation = collation;
@@ -1460,22 +1505,22 @@ class DeleteOperation extends $pb.GeneratedMessage {
 
   factory DeleteOperation.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteOperation()..mergeFromBuffer(data, registry);
   factory DeleteOperation.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteOperation()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteOperation',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteOperation.$_createMessage)
     ..aOM<$1.Filter>(1, _omitFieldNames ? '' : 'filter',
-        subBuilder: $1.Filter.create)
+        subBuilder: $1.Filter.$_createMessage)
     ..aOB(2, _omitFieldNames ? '' : 'multi')
     ..aOM<$1.Collation>(3, _omitFieldNames ? '' : 'collation',
-        subBuilder: $1.Collation.create)
+        subBuilder: $1.Collation.$_createMessage)
     ..aOM<$1.IndexHint>(4, _omitFieldNames ? '' : 'hint',
-        subBuilder: $1.IndexHint.create)
+        subBuilder: $1.IndexHint.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1489,12 +1534,15 @@ class DeleteOperation extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DeleteOperation() / DeleteOperation.new instead')
   static DeleteOperation create() => DeleteOperation._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteOperation._();
   @$core.override
-  DeleteOperation createEmptyInstance() => create();
+  DeleteOperation createEmptyInstance() => DeleteOperation._();
   @$core.pragma('dart2js:noInline')
-  static DeleteOperation getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteOperation>(create);
+  static DeleteOperation getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DeleteOperation>(
+          DeleteOperation.$_createMessage);
   static DeleteOperation? _defaultInstance;
 
   /// The filter to select documents to delete.
@@ -1553,7 +1601,7 @@ class ReplaceOperation extends $pb.GeneratedMessage {
     $1.Collation? collation,
     $1.IndexHint? hint,
   }) {
-    final result = create();
+    final result = ReplaceOperation._();
     if (filter != null) result.filter = filter;
     if (replacement != null) result.replacement = replacement;
     if (upsert != null) result.upsert = upsert;
@@ -1566,24 +1614,24 @@ class ReplaceOperation extends $pb.GeneratedMessage {
 
   factory ReplaceOperation.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ReplaceOperation()..mergeFromBuffer(data, registry);
   factory ReplaceOperation.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ReplaceOperation()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ReplaceOperation',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ReplaceOperation.$_createMessage)
     ..aOM<$1.Filter>(1, _omitFieldNames ? '' : 'filter',
-        subBuilder: $1.Filter.create)
+        subBuilder: $1.Filter.$_createMessage)
     ..aOM<$0.Document>(2, _omitFieldNames ? '' : 'replacement',
-        subBuilder: $0.Document.create)
+        subBuilder: $0.Document.$_createMessage)
     ..aOB(3, _omitFieldNames ? '' : 'upsert')
     ..aOM<$1.Collation>(4, _omitFieldNames ? '' : 'collation',
-        subBuilder: $1.Collation.create)
+        subBuilder: $1.Collation.$_createMessage)
     ..aOM<$1.IndexHint>(5, _omitFieldNames ? '' : 'hint',
-        subBuilder: $1.IndexHint.create)
+        subBuilder: $1.IndexHint.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1597,12 +1645,15 @@ class ReplaceOperation extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ReplaceOperation() / ReplaceOperation.new instead')
   static ReplaceOperation create() => ReplaceOperation._();
+  static $pb.GeneratedMessage $_createMessage() => ReplaceOperation._();
   @$core.override
-  ReplaceOperation createEmptyInstance() => create();
+  ReplaceOperation createEmptyInstance() => ReplaceOperation._();
   @$core.pragma('dart2js:noInline')
-  static ReplaceOperation getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ReplaceOperation>(create);
+  static ReplaceOperation getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReplaceOperation>(
+          ReplaceOperation.$_createMessage);
   static ReplaceOperation? _defaultInstance;
 
   /// The filter to select the document to replace.
@@ -1674,7 +1725,7 @@ class WriteResult extends $pb.GeneratedMessage {
     $2.ObjectId? upsertedId,
     $3.Timestamp? writeTime,
   }) {
-    final result = create();
+    final result = WriteResult._();
     if (matchedCount != null) result.matchedCount = matchedCount;
     if (modifiedCount != null) result.modifiedCount = modifiedCount;
     if (insertedCount != null) result.insertedCount = insertedCount;
@@ -1688,23 +1739,23 @@ class WriteResult extends $pb.GeneratedMessage {
 
   factory WriteResult.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      WriteResult()..mergeFromBuffer(data, registry);
   factory WriteResult.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      WriteResult()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'WriteResult',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: WriteResult.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'matchedCount')
     ..aInt64(2, _omitFieldNames ? '' : 'modifiedCount')
     ..aInt64(3, _omitFieldNames ? '' : 'insertedCount')
     ..aInt64(4, _omitFieldNames ? '' : 'deletedCount')
     ..aOM<$2.ObjectId>(5, _omitFieldNames ? '' : 'upsertedId',
-        subBuilder: $2.ObjectId.create)
+        subBuilder: $2.ObjectId.$_createMessage)
     ..aOM<$3.Timestamp>(6, _omitFieldNames ? '' : 'writeTime',
-        subBuilder: $3.Timestamp.create)
+        subBuilder: $3.Timestamp.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1718,12 +1769,15 @@ class WriteResult extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use WriteResult() / WriteResult.new instead')
   static WriteResult create() => WriteResult._();
+  static $pb.GeneratedMessage $_createMessage() => WriteResult._();
   @$core.override
-  WriteResult createEmptyInstance() => create();
+  WriteResult createEmptyInstance() => WriteResult._();
   @$core.pragma('dart2js:noInline')
-  static WriteResult getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<WriteResult>(create);
+  static WriteResult getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<WriteResult>(
+          WriteResult.$_createMessage);
   static WriteResult? _defaultInstance;
 
   /// The number of documents matched.
@@ -1801,7 +1855,7 @@ class BulkWrite extends $pb.GeneratedMessage {
     $core.bool? bypassDocumentValidation,
     $4.WriteConcern? writeConcern,
   }) {
-    final result = create();
+    final result = BulkWrite._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (operations != null) result.operations.addAll(operations);
@@ -1816,23 +1870,23 @@ class BulkWrite extends $pb.GeneratedMessage {
 
   factory BulkWrite.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BulkWrite()..mergeFromBuffer(data, registry);
   factory BulkWrite.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BulkWrite()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BulkWrite',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BulkWrite.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..pPM<BulkWriteOperation>(3, _omitFieldNames ? '' : 'operations',
-        subBuilder: BulkWriteOperation.create)
+        subBuilder: BulkWriteOperation.$_createMessage)
     ..aOB(4, _omitFieldNames ? '' : 'ordered')
     ..aOB(5, _omitFieldNames ? '' : 'bypassDocumentValidation')
     ..aOM<$4.WriteConcern>(6, _omitFieldNames ? '' : 'writeConcern',
-        subBuilder: $4.WriteConcern.create)
+        subBuilder: $4.WriteConcern.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1845,12 +1899,14 @@ class BulkWrite extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BulkWrite() / BulkWrite.new instead')
   static BulkWrite create() => BulkWrite._();
+  static $pb.GeneratedMessage $_createMessage() => BulkWrite._();
   @$core.override
-  BulkWrite createEmptyInstance() => create();
+  BulkWrite createEmptyInstance() => BulkWrite._();
   @$core.pragma('dart2js:noInline')
-  static BulkWrite getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<BulkWrite>(create);
+  static BulkWrite getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<BulkWrite>(BulkWrite.$_createMessage);
   static BulkWrite? _defaultInstance;
 
   /// The database for all operations.
@@ -1920,7 +1976,7 @@ class BulkWriteOperation extends $pb.GeneratedMessage {
     DeleteOperation? delete,
     ReplaceOperation? replace,
   }) {
-    final result = create();
+    final result = BulkWriteOperation._();
     if (insert != null) result.insert = insert;
     if (update != null) result.update = update;
     if (delete != null) result.delete = delete;
@@ -1932,10 +1988,10 @@ class BulkWriteOperation extends $pb.GeneratedMessage {
 
   factory BulkWriteOperation.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BulkWriteOperation()..mergeFromBuffer(data, registry);
   factory BulkWriteOperation.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BulkWriteOperation()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, BulkWriteOperation_Operation>
       _BulkWriteOperation_OperationByTag = {
@@ -1948,16 +2004,16 @@ class BulkWriteOperation extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BulkWriteOperation',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BulkWriteOperation.$_createMessage)
     ..oo(0, [1, 2, 3, 4])
     ..aOM<InsertOperation>(1, _omitFieldNames ? '' : 'insert',
-        subBuilder: InsertOperation.create)
+        subBuilder: InsertOperation.$_createMessage)
     ..aOM<UpdateOperation>(2, _omitFieldNames ? '' : 'update',
-        subBuilder: UpdateOperation.create)
+        subBuilder: UpdateOperation.$_createMessage)
     ..aOM<DeleteOperation>(3, _omitFieldNames ? '' : 'delete',
-        subBuilder: DeleteOperation.create)
+        subBuilder: DeleteOperation.$_createMessage)
     ..aOM<ReplaceOperation>(4, _omitFieldNames ? '' : 'replace',
-        subBuilder: ReplaceOperation.create)
+        subBuilder: ReplaceOperation.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1971,12 +2027,15 @@ class BulkWriteOperation extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BulkWriteOperation() / BulkWriteOperation.new instead')
   static BulkWriteOperation create() => BulkWriteOperation._();
+  static $pb.GeneratedMessage $_createMessage() => BulkWriteOperation._();
   @$core.override
-  BulkWriteOperation createEmptyInstance() => create();
+  BulkWriteOperation createEmptyInstance() => BulkWriteOperation._();
   @$core.pragma('dart2js:noInline')
   static BulkWriteOperation getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BulkWriteOperation>(create);
+      $pb.GeneratedMessage.$_defaultFor<BulkWriteOperation>(
+          BulkWriteOperation.$_createMessage);
   static BulkWriteOperation? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -2050,7 +2109,7 @@ class BulkWriteResult extends $pb.GeneratedMessage {
     $core.Iterable<$core.MapEntry<$core.int, $2.ObjectId>>? upsertedIds,
     $core.Iterable<BulkWriteError>? errors,
   }) {
-    final result = create();
+    final result = BulkWriteResult._();
     if (matchedCount != null) result.matchedCount = matchedCount;
     if (modifiedCount != null) result.modifiedCount = modifiedCount;
     if (insertedCount != null) result.insertedCount = insertedCount;
@@ -2064,15 +2123,15 @@ class BulkWriteResult extends $pb.GeneratedMessage {
 
   factory BulkWriteResult.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BulkWriteResult()..mergeFromBuffer(data, registry);
   factory BulkWriteResult.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BulkWriteResult()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BulkWriteResult',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BulkWriteResult.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'matchedCount')
     ..aInt64(2, _omitFieldNames ? '' : 'modifiedCount')
     ..aInt64(3, _omitFieldNames ? '' : 'insertedCount')
@@ -2081,11 +2140,11 @@ class BulkWriteResult extends $pb.GeneratedMessage {
         entryClassName: 'BulkWriteResult.UpsertedIdsEntry',
         keyFieldType: $pb.PbFieldType.O3,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: $2.ObjectId.create,
+        valueCreator: $2.ObjectId.$_createMessage,
         valueDefaultOrMaker: $2.ObjectId.getDefault,
         packageName: const $pb.PackageName('mongorpc.v1'))
     ..pPM<BulkWriteError>(6, _omitFieldNames ? '' : 'errors',
-        subBuilder: BulkWriteError.create)
+        subBuilder: BulkWriteError.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2099,12 +2158,15 @@ class BulkWriteResult extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BulkWriteResult() / BulkWriteResult.new instead')
   static BulkWriteResult create() => BulkWriteResult._();
+  static $pb.GeneratedMessage $_createMessage() => BulkWriteResult._();
   @$core.override
-  BulkWriteResult createEmptyInstance() => create();
+  BulkWriteResult createEmptyInstance() => BulkWriteResult._();
   @$core.pragma('dart2js:noInline')
-  static BulkWriteResult getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BulkWriteResult>(create);
+  static BulkWriteResult getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<BulkWriteResult>(
+          BulkWriteResult.$_createMessage);
   static BulkWriteResult? _defaultInstance;
 
   /// The total number of documents matched.
@@ -2164,7 +2226,7 @@ class BulkWriteError extends $pb.GeneratedMessage {
     $core.String? message,
     BulkWriteOperation? operation,
   }) {
-    final result = create();
+    final result = BulkWriteError._();
     if (index != null) result.index = index;
     if (code != null) result.code = code;
     if (message != null) result.message = message;
@@ -2176,20 +2238,20 @@ class BulkWriteError extends $pb.GeneratedMessage {
 
   factory BulkWriteError.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BulkWriteError()..mergeFromBuffer(data, registry);
   factory BulkWriteError.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BulkWriteError()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BulkWriteError',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BulkWriteError.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'index')
     ..aI(2, _omitFieldNames ? '' : 'code')
     ..aOS(3, _omitFieldNames ? '' : 'message')
     ..aOM<BulkWriteOperation>(4, _omitFieldNames ? '' : 'operation',
-        subBuilder: BulkWriteOperation.create)
+        subBuilder: BulkWriteOperation.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2203,12 +2265,15 @@ class BulkWriteError extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BulkWriteError() / BulkWriteError.new instead')
   static BulkWriteError create() => BulkWriteError._();
+  static $pb.GeneratedMessage $_createMessage() => BulkWriteError._();
   @$core.override
-  BulkWriteError createEmptyInstance() => create();
+  BulkWriteError createEmptyInstance() => BulkWriteError._();
   @$core.pragma('dart2js:noInline')
-  static BulkWriteError getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BulkWriteError>(create);
+  static BulkWriteError getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<BulkWriteError>(
+          BulkWriteError.$_createMessage);
   static BulkWriteError? _defaultInstance;
 
   /// The index of the operation that failed.

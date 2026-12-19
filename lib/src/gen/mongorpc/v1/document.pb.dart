@@ -32,7 +32,7 @@ class Document extends $pb.GeneratedMessage {
     $1.Timestamp? createTime,
     $1.Timestamp? updateTime,
   }) {
-    final result = create();
+    final result = Document._();
     if (id != null) result.id = id;
     if (fields != null) result.fields.addEntries(fields);
     if (createTime != null) result.createTime = createTime;
@@ -44,28 +44,28 @@ class Document extends $pb.GeneratedMessage {
 
   factory Document.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Document()..mergeFromBuffer(data, registry);
   factory Document.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Document()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Document',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Document.$_createMessage)
     ..aOM<$0.ObjectId>(1, _omitFieldNames ? '' : 'id',
-        subBuilder: $0.ObjectId.create)
+        subBuilder: $0.ObjectId.$_createMessage)
     ..m<$core.String, $0.Value>(2, _omitFieldNames ? '' : 'fields',
         entryClassName: 'Document.FieldsEntry',
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OM,
-        valueCreator: $0.Value.create,
+        valueCreator: $0.Value.$_createMessage,
         valueDefaultOrMaker: $0.Value.getDefault,
         packageName: const $pb.PackageName('mongorpc.v1'))
     ..aOM<$1.Timestamp>(3, _omitFieldNames ? '' : 'createTime',
-        subBuilder: $1.Timestamp.create)
+        subBuilder: $1.Timestamp.$_createMessage)
     ..aOM<$1.Timestamp>(4, _omitFieldNames ? '' : 'updateTime',
-        subBuilder: $1.Timestamp.create)
+        subBuilder: $1.Timestamp.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -78,12 +78,14 @@ class Document extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Document() / Document.new instead')
   static Document create() => Document._();
+  static $pb.GeneratedMessage $_createMessage() => Document._();
   @$core.override
-  Document createEmptyInstance() => create();
+  Document createEmptyInstance() => Document._();
   @$core.pragma('dart2js:noInline')
-  static Document getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Document>(create);
+  static Document getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<Document>(Document.$_createMessage);
   static Document? _defaultInstance;
 
   /// The document's unique identifier (_id field).
@@ -138,7 +140,7 @@ class FieldMask extends $pb.GeneratedMessage {
   factory FieldMask({
     $core.Iterable<$core.String>? paths,
   }) {
-    final result = create();
+    final result = FieldMask._();
     if (paths != null) result.paths.addAll(paths);
     return result;
   }
@@ -147,15 +149,15 @@ class FieldMask extends $pb.GeneratedMessage {
 
   factory FieldMask.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      FieldMask()..mergeFromBuffer(data, registry);
   factory FieldMask.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      FieldMask()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'FieldMask',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: FieldMask.$_createMessage)
     ..pPS(1, _omitFieldNames ? '' : 'paths')
     ..hasRequiredFields = false;
 
@@ -169,12 +171,14 @@ class FieldMask extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use FieldMask() / FieldMask.new instead')
   static FieldMask create() => FieldMask._();
+  static $pb.GeneratedMessage $_createMessage() => FieldMask._();
   @$core.override
-  FieldMask createEmptyInstance() => create();
+  FieldMask createEmptyInstance() => FieldMask._();
   @$core.pragma('dart2js:noInline')
-  static FieldMask getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FieldMask>(create);
+  static FieldMask getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<FieldMask>(FieldMask.$_createMessage);
   static FieldMask? _defaultInstance;
 
   /// The list of field paths.
@@ -191,7 +195,7 @@ class Projection extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? exclude,
     $core.bool? includeId,
   }) {
-    final result = create();
+    final result = Projection._();
     if (include != null) result.include.addAll(include);
     if (exclude != null) result.exclude.addAll(exclude);
     if (includeId != null) result.includeId = includeId;
@@ -202,15 +206,15 @@ class Projection extends $pb.GeneratedMessage {
 
   factory Projection.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Projection()..mergeFromBuffer(data, registry);
   factory Projection.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Projection()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Projection',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Projection.$_createMessage)
     ..pPS(1, _omitFieldNames ? '' : 'include')
     ..pPS(2, _omitFieldNames ? '' : 'exclude')
     ..aOB(3, _omitFieldNames ? '' : 'includeId')
@@ -226,12 +230,14 @@ class Projection extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Projection() / Projection.new instead')
   static Projection create() => Projection._();
+  static $pb.GeneratedMessage $_createMessage() => Projection._();
   @$core.override
-  Projection createEmptyInstance() => create();
+  Projection createEmptyInstance() => Projection._();
   @$core.pragma('dart2js:noInline')
   static Projection getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<Projection>(create);
+      $pb.GeneratedMessage.$_defaultFor<Projection>(Projection.$_createMessage);
   static Projection? _defaultInstance;
 
   /// Include specific fields. Cannot be combined with excludes (except _id).
@@ -262,7 +268,7 @@ class Precondition extends $pb.GeneratedMessage {
     $1.Timestamp? updateTime,
     $0.MapValue? filter,
   }) {
-    final result = create();
+    final result = Precondition._();
     if (exists != null) result.exists = exists;
     if (updateTime != null) result.updateTime = updateTime;
     if (filter != null) result.filter = filter;
@@ -273,10 +279,10 @@ class Precondition extends $pb.GeneratedMessage {
 
   factory Precondition.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Precondition()..mergeFromBuffer(data, registry);
   factory Precondition.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Precondition()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, Precondition_ConditionType>
       _Precondition_ConditionTypeByTag = {
@@ -288,13 +294,13 @@ class Precondition extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Precondition',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Precondition.$_createMessage)
     ..oo(0, [1, 2, 3])
     ..aOB(1, _omitFieldNames ? '' : 'exists')
     ..aOM<$1.Timestamp>(2, _omitFieldNames ? '' : 'updateTime',
-        subBuilder: $1.Timestamp.create)
+        subBuilder: $1.Timestamp.$_createMessage)
     ..aOM<$0.MapValue>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $0.MapValue.create)
+        subBuilder: $0.MapValue.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -308,12 +314,15 @@ class Precondition extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Precondition() / Precondition.new instead')
   static Precondition create() => Precondition._();
+  static $pb.GeneratedMessage $_createMessage() => Precondition._();
   @$core.override
-  Precondition createEmptyInstance() => create();
+  Precondition createEmptyInstance() => Precondition._();
   @$core.pragma('dart2js:noInline')
-  static Precondition getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<Precondition>(create);
+  static Precondition getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<Precondition>(
+          Precondition.$_createMessage);
   static Precondition? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -369,7 +378,7 @@ class SortOrder extends $pb.GeneratedMessage {
     $core.String? field_1,
     SortDirection? direction,
   }) {
-    final result = create();
+    final result = SortOrder._();
     if (field_1 != null) result.field_1 = field_1;
     if (direction != null) result.direction = direction;
     return result;
@@ -379,15 +388,15 @@ class SortOrder extends $pb.GeneratedMessage {
 
   factory SortOrder.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SortOrder()..mergeFromBuffer(data, registry);
   factory SortOrder.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SortOrder()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SortOrder',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: SortOrder.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aE<SortDirection>(2, _omitFieldNames ? '' : 'direction',
         enumValues: SortDirection.values)
@@ -403,12 +412,14 @@ class SortOrder extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SortOrder() / SortOrder.new instead')
   static SortOrder create() => SortOrder._();
+  static $pb.GeneratedMessage $_createMessage() => SortOrder._();
   @$core.override
-  SortOrder createEmptyInstance() => create();
+  SortOrder createEmptyInstance() => SortOrder._();
   @$core.pragma('dart2js:noInline')
-  static SortOrder getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SortOrder>(create);
+  static SortOrder getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SortOrder>(SortOrder.$_createMessage);
   static SortOrder? _defaultInstance;
 
   /// The field to sort by. Use dot notation for nested fields.
