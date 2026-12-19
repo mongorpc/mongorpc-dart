@@ -1,18 +1,14 @@
 # mongorpc_dart
 
-Dart client for MongoRPC - a gRPC proxy for MongoDB.
+Dart and Flutter client for [MongoRPC](https://github.com/mongorpc/mongorpc), the open-source API layer for the MongoDB you already run. Docs: [mongorpc.github.io/docs](https://mongorpc.github.io/docs/).
 
 ## Installation
 
-Add dependencies to your `pubspec.yaml`:
-
-```yaml
-dependencies:
-  mongorpc_dart:
-    git:
-      url: https://github.com/mongorpc/mongorpc-dart.git
-      ref: v2.0.0
+```bash
+dart pub add mongorpc_dart   # or: flutter pub add mongorpc_dart
 ```
+
+The package is on [pub.dev](https://pub.dev/packages/mongorpc_dart). It speaks gRPC over HTTP/2, so it works in Flutter apps on iOS, Android, macOS, Windows and Linux, and in Dart servers and CLIs. For Flutter web, call the server through [`@mongorpc/client`](https://github.com/mongorpc/mongorpc-js) or the Connect JSON API.
 
 ## Quick Start
 
@@ -20,8 +16,10 @@ dependencies:
 import 'package:mongorpc_dart/mongorpc_dart.dart';
 
 void main() async {
-  // Connect
-  final client = MongoRPC('localhost:50051');
+  // Connect. The JWT comes from your identity provider; the server
+  // verifies it (--jwt-secret) and its `sub` is `auth.userId` in rules.
+  final client = MongoRPC('localhost:50051', token: jwt);
+  // TLS: MongoRPC('api.example.com:443', secure: true, token: jwt)
 
   final users = client.database('mydb').collection('users');
 
@@ -35,10 +33,14 @@ void main() async {
   final doc = await users.findById(id);
   print(doc);
 
-  // Find with filter
-  final results = await users.find({
-    'age': {'$gte': 21},
-  });
+  // Find with filter, sort and limit
+  final results = await users.find(
+    {
+      'age': {'\$gte': 21},
+    },
+    sort: {'age': -1},
+    limit: 10,
+  );
 
   // Update
   await users.updateById(id, {
@@ -79,3 +81,16 @@ reconnect. With a plain `listen` callback, tokens are reported as changes are
 delivered, not when your async work finishes.
 
 A resumed stream can repeat the last change, so apply changes idempotently.
+
+## Retry-safe writes
+
+Every write takes an optional `idempotencyKey`. A v2.0 server applies a write with a given key at most once and returns the first result to retries, so `$inc` is safe to retry:
+
+```dart
+final key = const Uuid().v4(); // or any unique string
+await counters.updateById(id, {'\$inc': {'views': 1}}, idempotencyKey: key);
+```
+
+## Examples
+
+See [mongorpc/examples](https://github.com/mongorpc/examples/tree/master/dart) for a runnable app.

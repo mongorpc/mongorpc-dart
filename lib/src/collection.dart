@@ -6,6 +6,13 @@ import 'package:mongorpc_dart/src/client.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/mongorpc.pbgrpc.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/value.pb.dart' as pb;
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/aggregation.pb.dart' as agg;
+import 'package:mongorpc_dart/src/gen/mongorpc/v1/document.pb.dart' as doc;
+import 'package:mongorpc_dart/src/gen/mongorpc/v1/document.pbenum.dart'
+    as docenum;
+import 'package:mongorpc_dart/src/gen/mongorpc/v1/query.pb.dart' as q;
+import 'package:fixnum/fixnum.dart' show Int64;
+import 'package:protobuf/well_known_types/google/protobuf/wrappers.pb.dart'
+    show Int64Value;
 import 'package:mongorpc_dart/src/utils.dart';
 import 'package:mongorpc_dart/src/watch.dart';
 
@@ -39,21 +46,26 @@ class Collection {
     int? skip,
     Map<String, dynamic>? sort,
   }) async {
-    final request = ListDocumentsRequest(
+    // RunQuery supports sort, skip and limit on every server version.
+    final query = q.Query(
       database: database,
       collection: name,
       filter: toProtoFilter(filter),
+      sort: toSortOrders(sort),
     );
+    if (skip != null && skip > 0) query.skip = Int64(skip);
+    if (limit != null && limit > 0) {
+      query.limit = Int64Value(value: Int64(limit));
+    }
 
-    if (limit != null) request.pageSize = limit;
-    // TODO: skip, sort
-
-    final response = await client.client.listDocuments(
-      request,
+    final stream = client.client.runQuery(
+      RunQueryRequest(query: query),
       options: client.options,
     );
-
-    return response.documents.map((d) => fromProtoDocument(d)).toList();
+    return [
+      await for (final r in stream)
+        if (r.hasDocument()) fromProtoDocument(r.document),
+    ];
   }
 
   Future<Map<String, dynamic>?> findOne(Map<String, dynamic> filter) async {
@@ -625,3 +637,17 @@ extension QuerySnapshotExtension on Collection {
     return true;
   }
 }
+
+/// Converts `{'field': 1, 'other': -1}` to sort orders, keeping key order.
+List<doc.SortOrder> toSortOrders(Map<String, dynamic>? sort) => [
+  for (final e in (sort ?? const {}).entries)
+    doc.SortOrder(
+      field_1: e.key,
+      direction:
+          (e.value is num && e.value < 0) ||
+              (e.value is String &&
+                  (e.value as String).toLowerCase().startsWith('desc'))
+          ? docenum.SortDirection.DESCENDING
+          : docenum.SortDirection.ASCENDING,
+    ),
+];
