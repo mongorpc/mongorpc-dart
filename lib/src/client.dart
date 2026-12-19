@@ -9,19 +9,21 @@ class MongoRPC {
   final CallOptions _options;
 
   MongoRPC(String address, {bool secure = false, String? apiKey, String? token})
-      : _channel = ClientChannel(
-          address.split(':')[0],
-          port: int.parse(address.split(':')[1]),
-          options: ChannelOptions(
-            credentials: secure
-                ? ChannelCredentials.secure()
-                : ChannelCredentials.insecure(),
-          ),
+    : _channel = ClientChannel(
+        address.split(':')[0],
+        port: int.parse(address.split(':')[1]),
+        options: ChannelOptions(
+          credentials: secure
+              ? ChannelCredentials.secure()
+              : ChannelCredentials.insecure(),
         ),
-        _options = CallOptions(metadata: {
-          if (apiKey != null) 'x-api-key': apiKey,
+      ),
+      _options = CallOptions(
+        metadata: {
+          'x-api-key': ?apiKey,
           if (token != null) 'authorization': 'Bearer $token',
-        }) {
+        },
+      ) {
     _client = MongoRPCClient(_channel);
   }
 

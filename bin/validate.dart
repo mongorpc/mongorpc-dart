@@ -27,7 +27,7 @@ void main(List<String> arguments) async {
 
     // 3. UpdateById
     await col.updateById(docId, {
-      '\$set': {'rank': 2}
+      '\$set': {'rank': 2},
     });
     // Check update
     final updatedDoc = await col.findById(docId);
@@ -51,12 +51,17 @@ void main(List<String> arguments) async {
     print('5. Find Success');
 
     // 6. UpdateMany
-    await col.updateMany({'type': 'DartBulk'}, {
-      '\$inc': {'rank': 1}
-    });
+    await col.updateMany(
+      {'type': 'DartBulk'},
+      {
+        '\$inc': {'rank': 1},
+      },
+    );
     // Verify one
     final bulkDoc = await col.find({'name': 'Bulk1'});
-    if (bulkDoc.first['rank'] != 11) throw Exception('UpdateMany check failed: ${bulkDoc.first['rank']}');
+    if (bulkDoc.first['rank'] != 11) {
+      throw Exception('UpdateMany check failed: ${bulkDoc.first['rank']}');
+    }
     print('6. UpdateMany Success');
 
     // 7. CountDocuments
@@ -71,22 +76,26 @@ void main(List<String> arguments) async {
     // 9. DeleteMany
     await col.deleteMany({'type': 'DartBulk'});
     final finalCount = await col.countDocuments({});
-    if (finalCount != 0) throw Exception('DeleteMany mismatch, remaining: $finalCount');
+    if (finalCount != 0) {
+      throw Exception('DeleteMany mismatch, remaining: $finalCount');
+    }
     print('9. DeleteMany Success');
 
     // 10. Aggregate
     await col.insertOne({'name': 'Agg1', 'val': 10});
     await col.insertOne({'name': 'Agg2', 'val': 20});
-    
+
     final aggRes = await col.aggregate([
-      {'\$match': {'val': 10}}
+      {
+        '\$match': {'val': 10},
+      },
     ]);
     if (aggRes.length != 1) throw Exception('Aggregate count mismatch');
     print('10. Aggregate Success');
 
     // 11. Watch (Change Stream)
     print('11. Watch');
-    
+
     // Start watching
     bool eventReceived = false;
     final stream = col.watch();
@@ -117,7 +126,9 @@ void main(List<String> arguments) async {
     await subscription.cancel();
 
     if (!eventReceived) {
-      print('11. Watch Timeout (No event received). Requires Replica Set? continuing...');
+      print(
+        '11. Watch Timeout (No event received). Requires Replica Set? continuing...',
+      );
     } else {
       print('11. Watch Success');
     }

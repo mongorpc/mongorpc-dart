@@ -1,10 +1,13 @@
 /// MongoRPC Admin SDK for Dart
 /// Provides elevated access to MongoRPC with rule bypass.
+library;
 
 import 'dart:async';
+import 'package:fixnum/fixnum.dart';
 import 'package:grpc/grpc.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/mongorpc.pbgrpc.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/mongorpc.pb.dart' as pb;
+import 'package:mongorpc_dart/src/gen/mongorpc/v1/document.pb.dart' as doc;
 
 /// Configuration for admin client.
 class AdminClientConfig {
@@ -69,11 +72,7 @@ class CollectionOptionsAdmin {
   final int? size;
   final int? max;
 
-  CollectionOptionsAdmin({
-    this.capped = false,
-    this.size,
-    this.max,
-  });
+  CollectionOptionsAdmin({this.capped = false, this.size, this.max});
 }
 
 /// Admin client for MongoRPC with elevated privileges.
@@ -84,8 +83,8 @@ class MongoRPCAdminClient {
   final String _adminSecret;
 
   MongoRPCAdminClient(AdminClientConfig config)
-      : _adminKey = config.adminKey,
-        _adminSecret = config.adminSecret {
+    : _adminKey = config.adminKey,
+      _adminSecret = config.adminSecret {
     _channel = ClientChannel(
       config.host,
       port: config.port,
@@ -99,10 +98,9 @@ class MongoRPCAdminClient {
   }
 
   /// Get admin metadata for requests.
-  CallOptions get _callOptions => CallOptions(metadata: {
-        'x-admin-key': _adminKey,
-        'x-admin-secret': _adminSecret,
-      });
+  CallOptions get _callOptions => CallOptions(
+    metadata: {'x-admin-key': _adminKey, 'x-admin-secret': _adminSecret},
+  );
 
   /// Get an admin database handle.
   AdminDatabase db(String name) => AdminDatabase(this, name);
@@ -134,19 +132,25 @@ class AdminDatabase {
   }
 
   /// Create a new collection.
-  Future<void> createCollection(String collName, [CollectionOptionsAdmin? options]) async {
+  Future<void> createCollection(
+    String collName, [
+    CollectionOptionsAdmin? options,
+  ]) async {
     final request = pb.CreateCollectionRequest()
       ..database = name
       ..collection = collName;
-    
+
     if (options != null) {
       request.options = pb.CollectionOptions()
         ..capped = options.capped
-        ..size = (options.size ?? 0) as int
-        ..max = (options.max ?? 0) as int;
+        ..size = Int64(options.size ?? 0)
+        ..max = Int64(options.max ?? 0);
     }
 
-    await _admin._client.createCollection(request, options: _admin._callOptions);
+    await _admin._client.createCollection(
+      request,
+      options: _admin._callOptions,
+    );
   }
 
   /// Drop a collection.
@@ -176,26 +180,35 @@ class AdminCollection {
       request,
       options: _admin._callOptions,
     );
-    return response.indexes.map((idx) => IndexInfo(
-      name: idx.name,
-      unique: idx.unique,
-      sparse: idx.sparse,
-      expireAfterSeconds: idx.expireAfterSeconds > 0 ? idx.expireAfterSeconds.toInt() : null,
-    )).toList();
+    return response.indexes
+        .map(
+          (idx) => IndexInfo(
+            name: idx.name,
+            unique: idx.unique,
+            sparse: idx.sparse,
+            expireAfterSeconds: idx.expireAfterSeconds > 0
+                ? idx.expireAfterSeconds.toInt()
+                : null,
+          ),
+        )
+        .toList();
   }
 
   /// Create an index.
-  Future<String> createIndex(Map<String, dynamic> keys, [IndexOptions? options]) async {
+  Future<String> createIndex(
+    Map<String, dynamic> keys, [
+    IndexOptions? options,
+  ]) async {
     final request = pb.CreateIndexRequest()
       ..database = _database.name
       ..collection = name;
 
     for (final entry in keys.entries) {
-      final key = pb.IndexKey()..field = entry.key;
+      final key = pb.IndexKey()..field_1 = entry.key;
       if (entry.value is int) {
         key.direction = entry.value == 1
-            ? pb.SortDirection.ASCENDING
-            : pb.SortDirection.DESCENDING;
+            ? doc.SortDirection.ASCENDING
+            : doc.SortDirection.DESCENDING;
       } else if (entry.value is String) {
         key.type = entry.value;
       }
@@ -207,7 +220,7 @@ class AdminCollection {
         ..name = options.name ?? ''
         ..unique = options.unique
         ..sparse = options.sparse
-        ..expireAfterSeconds = (options.expireAfterSeconds ?? 0) as int
+        ..expireAfterSeconds = Int64(options.expireAfterSeconds ?? 0)
         ..hidden = options.hidden;
     }
 

@@ -1,10 +1,8 @@
-/// Support for doing something awesome.
-///
-/// More dartdocs go here.
-library mongorpc_dart;
+/// Dart client for MongoRPC, a gRPC gateway for MongoDB.
+library;
 
 export 'src/client.dart';
 export 'src/collection.dart';
-// export 'src/mongorpc_dart_base.dart'; // Removing default template file
+export 'src/admin.dart';
 
-// TODO: Export any other public APIs
+// export 'src/mongorpc_dart_base.dart'; // Removing default template file
