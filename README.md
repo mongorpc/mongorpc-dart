@@ -11,7 +11,7 @@ dependencies:
   mongorpc_dart:
     git:
       url: https://github.com/mongorpc/mongorpc-dart.git
-      ref: v1.0.0
+      ref: v2.0.0
 ```
 
 ## Quick Start
