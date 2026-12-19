@@ -2,6 +2,6 @@
 .dart_tool/
 pubspec.lock
 .github/
-proto/
 buf.gen.yaml
 bin/validate.dart
+proto/
