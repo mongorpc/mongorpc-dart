@@ -1,4 +1,5 @@
 import 'package:mongorpc_dart/src/utils.dart';
+import 'package:mongorpc_dart/src/gen/mongorpc/v1/value.pb.dart' as pb;
 import 'package:test/test.dart';
 
 void main() {
@@ -19,6 +20,12 @@ void main() {
       for (final v in values) {
         expect(fromProtoValue(toProtoValue(v)), equals(v));
       }
+    });
+  });
+
+  group('server values', () {
+    test('reads int32 values, which the server sends for small integers', () {
+      expect(fromProtoValue(pb.Value(int32Value: 7)), 7);
     });
   });
 

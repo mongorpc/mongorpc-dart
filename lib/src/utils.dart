@@ -43,12 +43,18 @@ dynamic fromProtoValue(pb.Value value) {
     return null;
   } else if (value.hasBooleanValue()) {
     return value.booleanValue;
+  } else if (value.hasInt32Value()) {
+    return value.int32Value;
   } else if (value.hasInt64Value()) {
     return value.int64Value.toInt();
   } else if (value.hasDoubleValue()) {
     return value.doubleValue;
   } else if (value.hasStringValue()) {
     return value.stringValue;
+  } else if (value.hasBytesValue()) {
+    return value.bytesValue;
+  } else if (value.hasTimestampValue()) {
+    return value.timestampValue.toDateTime();
   } else if (value.hasArrayValue()) {
     return value.arrayValue.values.map((v) => fromProtoValue(v)).toList();
   } else if (value.hasMapValue()) {

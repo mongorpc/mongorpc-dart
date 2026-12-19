@@ -51,3 +51,27 @@ void main() async {
   await client.close();
 }
 ```
+
+## Real-time updates
+
+`watch()` reconnects on its own after network failures and resumes where it
+left off. Keep the last resume token to continue after a restart:
+
+```dart
+final sub = users
+    .watch(
+      resumeAfter: savedToken,                 // optional
+      onResumeToken: (t) => savedToken = t,    // persist durably
+    )
+    .listen((change) {
+      if (change['operationType'] == 'resync') {
+        reloadEverything(); // offline longer than the oplog window
+        return;
+      }
+      print('${change['operationType']} ${change['documentKey']}');
+    });
+
+await sub.cancel(); // stops the server stream at once
+```
+
+A resumed stream can repeat the last change, so apply changes idempotently.
