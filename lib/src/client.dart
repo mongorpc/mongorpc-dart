@@ -20,7 +20,7 @@ class MongoRPC {
       ),
       _options = CallOptions(
         metadata: {
-          if (apiKey != null) 'x-api-key': apiKey,
+          'x-api-key': ?apiKey,
           if (token != null) 'authorization': 'Bearer $token',
         },
       ) {
