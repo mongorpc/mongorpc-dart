@@ -1,10 +1,26 @@
 import 'dart:typed_data';
 
+import 'package:mongorpc_dart/src/collection.dart' show toSortOrders;
+import 'package:mongorpc_dart/src/gen/mongorpc/v1/document.pbenum.dart';
 import 'package:mongorpc_dart/src/utils.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/value.pb.dart' as pb;
 import 'package:test/test.dart';
 
 void main() {
+  group('sort', () {
+    test('keeps key order and maps directions', () {
+      final orders = toSortOrders({'a': 1, 'b': -1, 'c': 'desc'});
+      expect(orders.map((o) => o.field_1), ['a', 'b', 'c']);
+      expect(orders.map((o) => o.direction), [
+        SortDirection.ASCENDING,
+        SortDirection.DESCENDING,
+        SortDirection.DESCENDING,
+      ]);
+    });
+
+    test('null sort is empty', () => expect(toSortOrders(null), isEmpty));
+  });
+
   group('value conversion', () {
     test('round-trips scalars, lists and maps', () {
       final values = <dynamic>[

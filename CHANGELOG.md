@@ -1,3 +1,8 @@
+## Unreleased
+
+- Fixed: `find()` ignored `sort` and `skip`. It now runs through `RunQuery`, which applies sort, skip and limit on every server version.
+- README: install from pub.dev, sign in with a JWT.
+
 ## 2.0.0
 
 Released 2026-12-19.
