@@ -1,0 +1,18 @@
+name: Publish to pub.dev
+
+# Publishes mongorpc_dart when a tag like v1.2.3 is pushed, using pub.dev
+# automated publishing (GitHub OIDC, no stored secret).
+#
+# One-time setup on pub.dev (package admin tab, after the first manual
+# `dart pub publish`): enable "Automated publishing" from GitHub Actions for
+# repository mongorpc/mongorpc-dart with tag pattern `v{{version}}`.
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+
+jobs:
+  publish:
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1

@@ -1,0 +1,38 @@
+import 'package:mongorpc_dart/src/utils.dart';
+import 'package:test/test.dart';
+
+void main() {
+  group('value conversion', () {
+    test('round-trips scalars, lists and maps', () {
+      final values = <dynamic>[
+        null,
+        true,
+        42,
+        3.5,
+        'hello',
+        [1, 'two', null],
+        {
+          'a': 1,
+          'nested': {'b': false},
+        },
+      ];
+      for (final v in values) {
+        expect(fromProtoValue(toProtoValue(v)), equals(v));
+      }
+    });
+  });
+
+  group('document conversion', () {
+    test('maps _id to ObjectId and back', () {
+      final doc = {
+        '_id': '65a1b2c3d4e5f60718293a4b',
+        'name': 'Alice',
+        'age': 30,
+      };
+      final pbDoc = toProtoDocument(doc);
+      expect(pbDoc.id.hex, '65a1b2c3d4e5f60718293a4b');
+      expect(pbDoc.fields.containsKey('_id'), isFalse);
+      expect(fromProtoDocument(pbDoc), equals(doc));
+    });
+  });
+}

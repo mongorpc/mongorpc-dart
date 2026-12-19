@@ -1,0 +1,7 @@
+# When .pubignore exists pub ignores .gitignore, so repeat its entries here.
+.dart_tool/
+pubspec.lock
+.github/
+proto/
+buf.gen.yaml
+bin/validate.dart

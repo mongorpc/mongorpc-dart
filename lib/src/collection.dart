@@ -81,38 +81,44 @@ class Collection {
     return response.insertedIds.map((id) => id.hex).toList();
   }
 
-  Future<void> updateOne(Map<String, dynamic> filter, Map<String, dynamic> update) async {
-     // Naive implementation: find first, then update by ID.
-     // Real implementation should probably use UpdateMany with limit if supported, 
-     // or FindOne then UpdateDocument.
-     final doc = await findOne(filter);
-     if (doc != null && doc.containsKey('_id')) {
-         await updateById(doc['_id'] as String, update);
-     }
+  Future<void> updateOne(
+    Map<String, dynamic> filter,
+    Map<String, dynamic> update,
+  ) async {
+    // Naive implementation: find first, then update by ID.
+    // Real implementation should probably use UpdateMany with limit if supported,
+    // or FindOne then UpdateDocument.
+    final doc = await findOne(filter);
+    if (doc != null && doc.containsKey('_id')) {
+      await updateById(doc['_id'] as String, update);
+    }
   }
 
   Future<void> updateById(String id, Map<String, dynamic> update) async {
-      await client.client.updateDocument(
-          UpdateDocumentRequest(
-              database: database,
-              collection: name,
-              id: pb.ObjectId(hex: id),
-              update: toProtoUpdate(update),
-          ),
-          options: client.options,
-      );
+    await client.client.updateDocument(
+      UpdateDocumentRequest(
+        database: database,
+        collection: name,
+        id: pb.ObjectId(hex: id),
+        update: toProtoUpdate(update),
+      ),
+      options: client.options,
+    );
   }
 
-  Future<void> updateMany(Map<String, dynamic> filter, Map<String, dynamic> update) async {
-      await client.client.updateMany(
-          UpdateManyRequest(
-              database: database,
-              collection: name,
-              filter: toProtoFilter(filter),
-              update: toProtoUpdate(update),
-          ),
-          options: client.options,
-      );
+  Future<void> updateMany(
+    Map<String, dynamic> filter,
+    Map<String, dynamic> update,
+  ) async {
+    await client.client.updateMany(
+      UpdateManyRequest(
+        database: database,
+        collection: name,
+        filter: toProtoFilter(filter),
+        update: toProtoUpdate(update),
+      ),
+      options: client.options,
+    );
   }
 
   Future<void> deleteById(String id) async {
@@ -127,21 +133,21 @@ class Collection {
   }
 
   Future<void> deleteOne(Map<String, dynamic> filter) async {
-      final doc = await findOne(filter);
-      if (doc != null && doc.containsKey('_id')) {
-          await deleteById(doc['_id'] as String);
-      }
+    final doc = await findOne(filter);
+    if (doc != null && doc.containsKey('_id')) {
+      await deleteById(doc['_id'] as String);
+    }
   }
 
   Future<void> deleteMany(Map<String, dynamic> filter) async {
-      await client.client.deleteMany(
-          DeleteManyRequest(
-              database: database,
-              collection: name,
-              filter: toProtoFilter(filter),
-          ),
-          options: client.options,
-      );
+    await client.client.deleteMany(
+      DeleteManyRequest(
+        database: database,
+        collection: name,
+        filter: toProtoFilter(filter),
+      ),
+      options: client.options,
+    );
   }
 
   Future<int> countDocuments(Map<String, dynamic> filter) async {
@@ -156,12 +162,12 @@ class Collection {
     return response.count.toInt();
   }
 
-  Future<List<Map<String, dynamic>>> aggregate(List<Map<String, dynamic>> pipeline) async {
+  Future<List<Map<String, dynamic>>> aggregate(
+    List<Map<String, dynamic>> pipeline,
+  ) async {
     final stages = pipeline.map((stage) {
       final mapValue = pb.MapValue();
-      mapValue.fields.addAll(
-        stage.map((k, v) => MapEntry(k, toProtoValue(v))),
-      );
+      mapValue.fields.addAll(stage.map((k, v) => MapEntry(k, toProtoValue(v))));
       return agg.PipelineStage(raw: mapValue);
     }).toList();
 
@@ -190,19 +196,18 @@ class Collection {
     int? batchSize,
     String? fullDocument,
   }) async* {
-    final req = WatchRequest(
-      database: database,
-      collection: name,
-    );
+    final req = WatchRequest(database: database, collection: name);
 
     if (pipeline != null) {
-      req.pipeline.addAll(pipeline.map((stage) {
-        final mapValue = pb.MapValue();
-        mapValue.fields.addAll(
-          stage.map((k, v) => MapEntry(k, toProtoValue(v))),
-        );
-        return agg.PipelineStage(raw: mapValue);
-      }));
+      req.pipeline.addAll(
+        pipeline.map((stage) {
+          final mapValue = pb.MapValue();
+          mapValue.fields.addAll(
+            stage.map((k, v) => MapEntry(k, toProtoValue(v))),
+          );
+          return agg.PipelineStage(raw: mapValue);
+        }),
+      );
     }
 
     if (batchSize != null || fullDocument != null) {
@@ -233,38 +238,50 @@ class Collection {
           'operationType': _opTypeToString(resp.event.operationType),
         };
         if (resp.event.hasDocumentKey()) {
-            event['documentKey'] = {'_id': resp.event.documentKey.hex};
-            event['_id'] = {'_id': resp.event.documentKey.hex}; // Approximate
+          event['documentKey'] = {'_id': resp.event.documentKey.hex};
+          event['_id'] = {'_id': resp.event.documentKey.hex}; // Approximate
         }
         if (resp.event.hasFullDocument()) {
-            event['fullDocument'] = fromProtoDocument(resp.event.fullDocument);
+          event['fullDocument'] = fromProtoDocument(resp.event.fullDocument);
         }
-        event['ns'] = {'db': resp.event.database, 'coll': resp.event.collection};
-        
+        event['ns'] = {
+          'db': resp.event.database,
+          'coll': resp.event.collection,
+        };
+
         yield event;
       }
     }
   }
 
   String _opTypeToString(ChangeEventType type) {
-      switch (type) {
-          case ChangeEventType.INSERT: return 'insert';
-          case ChangeEventType.UPDATE: return 'update';
-          case ChangeEventType.REPLACE: return 'replace';
-          case ChangeEventType.DELETE: return 'delete';
-          case ChangeEventType.DROP: return 'drop';
-          case ChangeEventType.RENAME: return 'rename';
-          case ChangeEventType.DROP_DATABASE: return 'dropDatabase';
-          case ChangeEventType.INVALIDATE: return 'invalidate';
-          default: return 'unknown';
-      }
+    switch (type) {
+      case ChangeEventType.INSERT:
+        return 'insert';
+      case ChangeEventType.UPDATE:
+        return 'update';
+      case ChangeEventType.REPLACE:
+        return 'replace';
+      case ChangeEventType.DELETE:
+        return 'delete';
+      case ChangeEventType.DROP:
+        return 'drop';
+      case ChangeEventType.RENAME:
+        return 'rename';
+      case ChangeEventType.DROP_DATABASE:
+        return 'dropDatabase';
+      case ChangeEventType.INVALIDATE:
+        return 'invalidate';
+      default:
+        return 'unknown';
+    }
   }
 
   /// Streams real-time updates for a specific document.
-  /// 
+  ///
   /// First emits the current state of the document, then emits updates
   /// whenever the document is modified, replaced, or deleted.
-  /// 
+  ///
   /// Example:
   /// ```dart
   /// final stream = collection.onSnapshot('docId');
@@ -279,7 +296,9 @@ class Collection {
   Stream<DocumentSnapshot> onSnapshot(String docId) async* {
     // Validate docId (24 character hex string)
     if (docId.length != 24 || !RegExp(r'^[a-fA-F0-9]+$').hasMatch(docId)) {
-      throw ArgumentError('Invalid document ID: must be 24 character hex string');
+      throw ArgumentError(
+        'Invalid document ID: must be 24 character hex string',
+      );
     }
 
     // Fetch initial state
@@ -309,7 +328,7 @@ class Collection {
 
     await for (final event in watch(pipeline: pipeline)) {
       final opType = event['operationType'] as String?;
-      
+
       switch (opType) {
         case 'insert':
         case 'update':
@@ -322,18 +341,10 @@ class Collection {
           );
           break;
         case 'delete':
-          yield DocumentSnapshot(
-            id: docId,
-            data: null,
-            exists: false,
-          );
+          yield DocumentSnapshot(id: docId, data: null, exists: false);
           break;
         case 'invalidate':
-          yield DocumentSnapshot(
-            id: docId,
-            data: null,
-            exists: false,
-          );
+          yield DocumentSnapshot(id: docId, data: null, exists: false);
           return; // Stream ends on invalidate
         default:
           // Ignore unknown event types
@@ -347,10 +358,10 @@ class Collection {
 class DocumentSnapshot {
   /// The document's unique identifier.
   final String id;
-  
+
   /// The document's data. Null if the document doesn't exist.
   final Map<String, dynamic>? data;
-  
+
   /// Whether the document exists.
   final bool exists;
 
@@ -368,7 +379,7 @@ class DocumentSnapshot {
 class QuerySnapshot {
   /// Documents currently matching the query.
   final List<Map<String, dynamic>> documents;
-  
+
   /// Number of documents in the result.
   int get count => documents.length;
 
@@ -380,12 +391,12 @@ class QuerySnapshot {
 
 extension QuerySnapshotExtension on Collection {
   /// Streams real-time updates for a filtered query.
-  /// 
+  ///
   /// First emits the initial matching documents, then emits updates
   /// whenever documents enter or leave the result set.
-  /// 
+  ///
   /// Note: Uses broad watch with client-side filtering for accuracy.
-  /// 
+  ///
   /// Example:
   /// ```dart
   /// final stream = collection.onQuerySnapshot({'status': 'active'});
@@ -417,14 +428,14 @@ extension QuerySnapshotExtension on Collection {
       final opType = event['operationType'] as String?;
       final fullDoc = event['fullDocument'] as Map<String, dynamic>?;
       final docKey = event['documentKey'] as Map<String, dynamic>?;
-      
+
       String? docId;
       if (fullDoc != null) {
         docId = fullDoc['_id'] as String?;
       } else if (docKey != null) {
         docId = docKey['_id'] as String?;
       }
-      
+
       if (docId == null) continue;
 
       bool stateChanged = false;
@@ -462,7 +473,7 @@ extension QuerySnapshotExtension on Collection {
   /// Simple filter matching for top-level field equality.
   bool _matchesFilter(Map<String, dynamic> doc, Map<String, dynamic> filter) {
     if (filter.isEmpty) return true;
-    
+
     for (final entry in filter.entries) {
       if (!doc.containsKey(entry.key)) return false;
       if (doc[entry.key].toString() != entry.value.toString()) return false;
