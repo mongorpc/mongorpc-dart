@@ -268,6 +268,7 @@ class Collection {
       reconnect: reconnect,
       onResumeToken: onResumeToken,
       isClosed: () => client.isClosed,
+      onReset: () => req.options.clearStartAfter(),
       toEvent: _toEvent,
     );
   }

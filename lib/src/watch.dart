@@ -61,7 +61,9 @@ class _Ended {
 ///
 /// [open] opens one server stream starting after `token` (null: from now).
 /// [isClosed] says whether the client was closed, which ends the stream
-/// instead of retrying. Cancelling the returned stream cancels the server
+/// instead of retrying. [onReset] runs after `OUT_OF_RANGE`, before the
+/// fresh stream opens, so the caller can drop any other start point (such as
+/// `startAfter`) that the server rejected. Cancelling the returned stream cancels the server
 /// call at once.
 Stream<Map<String, dynamic>> resumableWatch(
   Stream<WatchResponse> Function(List<int>? token) open, {
@@ -70,6 +72,7 @@ Stream<Map<String, dynamic>> resumableWatch(
   bool reconnect = true,
   void Function(List<int> token)? onResumeToken,
   bool Function()? isClosed,
+  void Function()? onReset,
   Duration initialDelay = const Duration(milliseconds: 500),
   Duration maxDelay = const Duration(seconds: 30),
   int? maxAttempts,
@@ -119,6 +122,7 @@ Stream<Map<String, dynamic>> resumableWatch(
       token = null;
       attempt = 0;
       pendingResync = true;
+      onReset?.call();
       unacked = null;
       connect();
       return;

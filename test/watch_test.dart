@@ -187,4 +187,23 @@ void main() {
     await expectLater(events.toList(), throwsA(isA<GrpcError>()));
     expect(opens, 1);
   });
+
+  test('OUT_OF_RANGE calls onReset before the fresh open', () async {
+    final s = Script([
+      ([], GrpcError.outOfRange('gone')),
+      ([heartbeat(5)], null),
+    ]);
+    var resets = 0;
+    final first = await resumableWatch(
+      (t) {
+        if (s.starts.isNotEmpty) expect(resets, 1);
+        return s.open(t);
+      },
+      toEvent: toEvent,
+      initialDelay: const Duration(milliseconds: 1),
+      onReset: () => resets++,
+    ).first;
+    expect(first['operationType'], 'resync');
+    expect(resets, 1);
+  });
 }
