@@ -62,24 +62,36 @@ class Collection {
     return results.first;
   }
 
-  Future<String> insertOne(Map<String, dynamic> document) async {
+  /// Writes take an optional [idempotencyKey]: a v2.0 server applies a write
+  /// with a given key at most once and returns the first result to retries,
+  /// so `\$inc` and `\$push` are safe to retry. Use a new random key per
+  /// logical write and resend it on retry.
+  Future<String> insertOne(
+    Map<String, dynamic> document, {
+    String? idempotencyKey,
+  }) async {
     final response = await client.client.createDocument(
       CreateDocumentRequest(
         database: database,
         collection: name,
         document: toProtoDocument(document),
+        idempotencyKey: idempotencyKey,
       ),
       options: client.options,
     );
     return response.document.id.hex;
   }
 
-  Future<List<String>> insertMany(List<Map<String, dynamic>> documents) async {
+  Future<List<String>> insertMany(
+    List<Map<String, dynamic>> documents, {
+    String? idempotencyKey,
+  }) async {
     final response = await client.client.insertMany(
       InsertManyRequest(
         database: database,
         collection: name,
         documents: documents.map((d) => toProtoDocument(d)),
+        idempotencyKey: idempotencyKey,
       ),
       options: client.options,
     );
@@ -88,24 +100,34 @@ class Collection {
 
   Future<void> updateOne(
     Map<String, dynamic> filter,
-    Map<String, dynamic> update,
-  ) async {
+    Map<String, dynamic> update, {
+    String? idempotencyKey,
+  }) async {
     // Naive implementation: find first, then update by ID.
     // Real implementation should probably use UpdateMany with limit if supported,
     // or FindOne then UpdateDocument.
     final doc = await findOne(filter);
     if (doc != null && doc.containsKey('_id')) {
-      await updateById(doc['_id'] as String, update);
+      await updateById(
+        doc['_id'] as String,
+        update,
+        idempotencyKey: idempotencyKey,
+      );
     }
   }
 
-  Future<void> updateById(String id, Map<String, dynamic> update) async {
+  Future<void> updateById(
+    String id,
+    Map<String, dynamic> update, {
+    String? idempotencyKey,
+  }) async {
     await client.client.updateDocument(
       UpdateDocumentRequest(
         database: database,
         collection: name,
         id: pb.ObjectId(hex: id),
         update: toProtoUpdate(update),
+        idempotencyKey: idempotencyKey,
       ),
       options: client.options,
     );
@@ -113,43 +135,53 @@ class Collection {
 
   Future<void> updateMany(
     Map<String, dynamic> filter,
-    Map<String, dynamic> update,
-  ) async {
+    Map<String, dynamic> update, {
+    String? idempotencyKey,
+  }) async {
     await client.client.updateMany(
       UpdateManyRequest(
         database: database,
         collection: name,
         filter: toProtoFilter(filter),
         update: toProtoUpdate(update),
+        idempotencyKey: idempotencyKey,
       ),
       options: client.options,
     );
   }
 
-  Future<void> deleteById(String id) async {
+  Future<void> deleteById(String id, {String? idempotencyKey}) async {
     await client.client.deleteDocument(
       DeleteDocumentRequest(
         database: database,
         collection: name,
         id: pb.ObjectId(hex: id),
+        idempotencyKey: idempotencyKey,
       ),
       options: client.options,
     );
   }
 
-  Future<void> deleteOne(Map<String, dynamic> filter) async {
+  Future<void> deleteOne(
+    Map<String, dynamic> filter, {
+    String? idempotencyKey,
+  }) async {
     final doc = await findOne(filter);
     if (doc != null && doc.containsKey('_id')) {
-      await deleteById(doc['_id'] as String);
+      await deleteById(doc['_id'] as String, idempotencyKey: idempotencyKey);
     }
   }
 
-  Future<void> deleteMany(Map<String, dynamic> filter) async {
+  Future<void> deleteMany(
+    Map<String, dynamic> filter, {
+    String? idempotencyKey,
+  }) async {
     await client.client.deleteMany(
       DeleteManyRequest(
         database: database,
         collection: name,
         filter: toProtoFilter(filter),
+        idempotencyKey: idempotencyKey,
       ),
       options: client.options,
     );

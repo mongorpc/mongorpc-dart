@@ -39,7 +39,7 @@ class GetDocumentRequest extends $pb.GeneratedMessage {
     $core.List<$core.int>? transaction,
     $4.ReadPreference? readPreference,
   }) {
-    final result = create();
+    final result = GetDocumentRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (id != null) result.id = id;
@@ -53,25 +53,25 @@ class GetDocumentRequest extends $pb.GeneratedMessage {
 
   factory GetDocumentRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetDocumentRequest()..mergeFromBuffer(data, registry);
   factory GetDocumentRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetDocumentRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetDocumentRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetDocumentRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$2.ObjectId>(3, _omitFieldNames ? '' : 'id',
-        subBuilder: $2.ObjectId.create)
+        subBuilder: $2.ObjectId.$_createMessage)
     ..aOM<$3.Projection>(4, _omitFieldNames ? '' : 'projection',
-        subBuilder: $3.Projection.create)
+        subBuilder: $3.Projection.$_createMessage)
     ..a<$core.List<$core.int>>(
         5, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..aOM<$4.ReadPreference>(6, _omitFieldNames ? '' : 'readPreference',
-        subBuilder: $4.ReadPreference.create)
+        subBuilder: $4.ReadPreference.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -85,12 +85,15 @@ class GetDocumentRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetDocumentRequest() / GetDocumentRequest.new instead')
   static GetDocumentRequest create() => GetDocumentRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetDocumentRequest._();
   @$core.override
-  GetDocumentRequest createEmptyInstance() => create();
+  GetDocumentRequest createEmptyInstance() => GetDocumentRequest._();
   @$core.pragma('dart2js:noInline')
   static GetDocumentRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetDocumentRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetDocumentRequest>(
+          GetDocumentRequest.$_createMessage);
   static GetDocumentRequest? _defaultInstance;
 
   /// The database name.
@@ -166,7 +169,7 @@ class GetDocumentResponse extends $pb.GeneratedMessage {
     $3.Document? document,
     $core.bool? found,
   }) {
-    final result = create();
+    final result = GetDocumentResponse._();
     if (document != null) result.document = document;
     if (found != null) result.found = found;
     return result;
@@ -176,17 +179,17 @@ class GetDocumentResponse extends $pb.GeneratedMessage {
 
   factory GetDocumentResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      GetDocumentResponse()..mergeFromBuffer(data, registry);
   factory GetDocumentResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      GetDocumentResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'GetDocumentResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: GetDocumentResponse.$_createMessage)
     ..aOM<$3.Document>(1, _omitFieldNames ? '' : 'document',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOB(2, _omitFieldNames ? '' : 'found')
     ..hasRequiredFields = false;
 
@@ -201,12 +204,16 @@ class GetDocumentResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use GetDocumentResponse() / GetDocumentResponse.new instead')
   static GetDocumentResponse create() => GetDocumentResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetDocumentResponse._();
   @$core.override
-  GetDocumentResponse createEmptyInstance() => create();
+  GetDocumentResponse createEmptyInstance() => GetDocumentResponse._();
   @$core.pragma('dart2js:noInline')
   static GetDocumentResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<GetDocumentResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<GetDocumentResponse>(
+          GetDocumentResponse.$_createMessage);
   static GetDocumentResponse? _defaultInstance;
 
   /// The document, or empty if not found.
@@ -244,7 +251,7 @@ class ListDocumentsRequest extends $pb.GeneratedMessage {
     $core.String? pageToken,
     $core.List<$core.int>? transaction,
   }) {
-    final result = create();
+    final result = ListDocumentsRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (filter != null) result.filter = filter;
@@ -260,23 +267,23 @@ class ListDocumentsRequest extends $pb.GeneratedMessage {
 
   factory ListDocumentsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ListDocumentsRequest()..mergeFromBuffer(data, registry);
   factory ListDocumentsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ListDocumentsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ListDocumentsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ListDocumentsRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$4.Filter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $4.Filter.create)
+        subBuilder: $4.Filter.$_createMessage)
     ..aOM<$3.Projection>(4, _omitFieldNames ? '' : 'projection',
-        subBuilder: $3.Projection.create)
+        subBuilder: $3.Projection.$_createMessage)
     ..pPM<$3.SortOrder>(5, _omitFieldNames ? '' : 'sort',
-        subBuilder: $3.SortOrder.create)
+        subBuilder: $3.SortOrder.$_createMessage)
     ..aI(6, _omitFieldNames ? '' : 'pageSize')
     ..aOS(7, _omitFieldNames ? '' : 'pageToken')
     ..a<$core.List<$core.int>>(
@@ -294,12 +301,16 @@ class ListDocumentsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListDocumentsRequest() / ListDocumentsRequest.new instead')
   static ListDocumentsRequest create() => ListDocumentsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ListDocumentsRequest._();
   @$core.override
-  ListDocumentsRequest createEmptyInstance() => create();
+  ListDocumentsRequest createEmptyInstance() => ListDocumentsRequest._();
   @$core.pragma('dart2js:noInline')
   static ListDocumentsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ListDocumentsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ListDocumentsRequest>(
+          ListDocumentsRequest.$_createMessage);
   static ListDocumentsRequest? _defaultInstance;
 
   /// The database name.
@@ -388,7 +399,7 @@ class ListDocumentsResponse extends $pb.GeneratedMessage {
     $core.String? nextPageToken,
     $fixnum.Int64? totalCount,
   }) {
-    final result = create();
+    final result = ListDocumentsResponse._();
     if (documents != null) result.documents.addAll(documents);
     if (nextPageToken != null) result.nextPageToken = nextPageToken;
     if (totalCount != null) result.totalCount = totalCount;
@@ -399,17 +410,17 @@ class ListDocumentsResponse extends $pb.GeneratedMessage {
 
   factory ListDocumentsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ListDocumentsResponse()..mergeFromBuffer(data, registry);
   factory ListDocumentsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ListDocumentsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ListDocumentsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ListDocumentsResponse.$_createMessage)
     ..pPM<$3.Document>(1, _omitFieldNames ? '' : 'documents',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'nextPageToken')
     ..aInt64(3, _omitFieldNames ? '' : 'totalCount')
     ..hasRequiredFields = false;
@@ -426,12 +437,16 @@ class ListDocumentsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListDocumentsResponse() / ListDocumentsResponse.new instead')
   static ListDocumentsResponse create() => ListDocumentsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ListDocumentsResponse._();
   @$core.override
-  ListDocumentsResponse createEmptyInstance() => create();
+  ListDocumentsResponse createEmptyInstance() => ListDocumentsResponse._();
   @$core.pragma('dart2js:noInline')
   static ListDocumentsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ListDocumentsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ListDocumentsResponse>(
+          ListDocumentsResponse.$_createMessage);
   static ListDocumentsResponse? _defaultInstance;
 
   /// The documents.
@@ -467,14 +482,16 @@ class CreateDocumentRequest extends $pb.GeneratedMessage {
     $3.Document? document,
     $core.List<$core.int>? transaction,
     $core.bool? bypassDocumentValidation,
+    $core.String? idempotencyKey,
   }) {
-    final result = create();
+    final result = CreateDocumentRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (document != null) result.document = document;
     if (transaction != null) result.transaction = transaction;
     if (bypassDocumentValidation != null)
       result.bypassDocumentValidation = bypassDocumentValidation;
+    if (idempotencyKey != null) result.idempotencyKey = idempotencyKey;
     return result;
   }
 
@@ -482,22 +499,23 @@ class CreateDocumentRequest extends $pb.GeneratedMessage {
 
   factory CreateDocumentRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateDocumentRequest()..mergeFromBuffer(data, registry);
   factory CreateDocumentRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateDocumentRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateDocumentRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateDocumentRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$3.Document>(3, _omitFieldNames ? '' : 'document',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..a<$core.List<$core.int>>(
         4, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..aOB(5, _omitFieldNames ? '' : 'bypassDocumentValidation')
+    ..aOS(6, _omitFieldNames ? '' : 'idempotencyKey')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -512,12 +530,16 @@ class CreateDocumentRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateDocumentRequest() / CreateDocumentRequest.new instead')
   static CreateDocumentRequest create() => CreateDocumentRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CreateDocumentRequest._();
   @$core.override
-  CreateDocumentRequest createEmptyInstance() => create();
+  CreateDocumentRequest createEmptyInstance() => CreateDocumentRequest._();
   @$core.pragma('dart2js:noInline')
   static CreateDocumentRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateDocumentRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateDocumentRequest>(
+          CreateDocumentRequest.$_createMessage);
   static CreateDocumentRequest? _defaultInstance;
 
   /// The database name.
@@ -571,6 +593,21 @@ class CreateDocumentRequest extends $pb.GeneratedMessage {
   $core.bool hasBypassDocumentValidation() => $_has(4);
   @$pb.TagNumber(5)
   void clearBypassDocumentValidation() => $_clearField(5);
+
+  /// Optional key that makes this write safe to retry. A repeat of the same
+  /// request with the same key by the same caller, within the server's
+  /// retention window (24 hours by default), returns the first result
+  /// without writing again. Reusing a key for a different request returns
+  /// FAILED_PRECONDITION. At most 128 characters; not allowed together with
+  /// transaction.
+  @$pb.TagNumber(6)
+  $core.String get idempotencyKey => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set idempotencyKey($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasIdempotencyKey() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearIdempotencyKey() => $_clearField(6);
 }
 
 /// Response for CreateDocument.
@@ -579,7 +616,7 @@ class CreateDocumentResponse extends $pb.GeneratedMessage {
     $3.Document? document,
     $5.WriteResult? writeResult,
   }) {
-    final result = create();
+    final result = CreateDocumentResponse._();
     if (document != null) result.document = document;
     if (writeResult != null) result.writeResult = writeResult;
     return result;
@@ -589,19 +626,19 @@ class CreateDocumentResponse extends $pb.GeneratedMessage {
 
   factory CreateDocumentResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateDocumentResponse()..mergeFromBuffer(data, registry);
   factory CreateDocumentResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateDocumentResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateDocumentResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateDocumentResponse.$_createMessage)
     ..aOM<$3.Document>(1, _omitFieldNames ? '' : 'document',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOM<$5.WriteResult>(2, _omitFieldNames ? '' : 'writeResult',
-        subBuilder: $5.WriteResult.create)
+        subBuilder: $5.WriteResult.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -616,12 +653,16 @@ class CreateDocumentResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateDocumentResponse() / CreateDocumentResponse.new instead')
   static CreateDocumentResponse create() => CreateDocumentResponse._();
+  static $pb.GeneratedMessage $_createMessage() => CreateDocumentResponse._();
   @$core.override
-  CreateDocumentResponse createEmptyInstance() => create();
+  CreateDocumentResponse createEmptyInstance() => CreateDocumentResponse._();
   @$core.pragma('dart2js:noInline')
   static CreateDocumentResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateDocumentResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateDocumentResponse>(
+          CreateDocumentResponse.$_createMessage);
   static CreateDocumentResponse? _defaultInstance;
 
   /// The created document with its assigned _id.
@@ -661,8 +702,9 @@ class UpdateDocumentRequest extends $pb.GeneratedMessage {
     $core.List<$core.int>? transaction,
     $core.Iterable<$2.MapValue>? arrayFilters,
     $core.bool? returnDocument,
+    $core.String? idempotencyKey,
   }) {
-    final result = create();
+    final result = UpdateDocumentRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (id != null) result.id = id;
@@ -672,6 +714,7 @@ class UpdateDocumentRequest extends $pb.GeneratedMessage {
     if (transaction != null) result.transaction = transaction;
     if (arrayFilters != null) result.arrayFilters.addAll(arrayFilters);
     if (returnDocument != null) result.returnDocument = returnDocument;
+    if (idempotencyKey != null) result.idempotencyKey = idempotencyKey;
     return result;
   }
 
@@ -679,29 +722,30 @@ class UpdateDocumentRequest extends $pb.GeneratedMessage {
 
   factory UpdateDocumentRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateDocumentRequest()..mergeFromBuffer(data, registry);
   factory UpdateDocumentRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateDocumentRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateDocumentRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateDocumentRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$2.ObjectId>(3, _omitFieldNames ? '' : 'id',
-        subBuilder: $2.ObjectId.create)
+        subBuilder: $2.ObjectId.$_createMessage)
     ..aOM<$5.UpdateSpec>(4, _omitFieldNames ? '' : 'update',
-        subBuilder: $5.UpdateSpec.create)
+        subBuilder: $5.UpdateSpec.$_createMessage)
     ..aOM<$3.Precondition>(5, _omitFieldNames ? '' : 'precondition',
-        subBuilder: $3.Precondition.create)
+        subBuilder: $3.Precondition.$_createMessage)
     ..aOB(6, _omitFieldNames ? '' : 'upsert')
     ..a<$core.List<$core.int>>(
         7, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..pPM<$2.MapValue>(8, _omitFieldNames ? '' : 'arrayFilters',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..aOB(9, _omitFieldNames ? '' : 'returnDocument')
+    ..aOS(10, _omitFieldNames ? '' : 'idempotencyKey')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -716,12 +760,16 @@ class UpdateDocumentRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpdateDocumentRequest() / UpdateDocumentRequest.new instead')
   static UpdateDocumentRequest create() => UpdateDocumentRequest._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateDocumentRequest._();
   @$core.override
-  UpdateDocumentRequest createEmptyInstance() => create();
+  UpdateDocumentRequest createEmptyInstance() => UpdateDocumentRequest._();
   @$core.pragma('dart2js:noInline')
   static UpdateDocumentRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateDocumentRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<UpdateDocumentRequest>(
+          UpdateDocumentRequest.$_createMessage);
   static UpdateDocumentRequest? _defaultInstance;
 
   /// The database name.
@@ -813,6 +861,21 @@ class UpdateDocumentRequest extends $pb.GeneratedMessage {
   $core.bool hasReturnDocument() => $_has(8);
   @$pb.TagNumber(9)
   void clearReturnDocument() => $_clearField(9);
+
+  /// Optional key that makes this write safe to retry. A repeat of the same
+  /// request with the same key by the same caller, within the server's
+  /// retention window (24 hours by default), returns the first result
+  /// without writing again. Reusing a key for a different request returns
+  /// FAILED_PRECONDITION. At most 128 characters; not allowed together with
+  /// transaction.
+  @$pb.TagNumber(10)
+  $core.String get idempotencyKey => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set idempotencyKey($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasIdempotencyKey() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearIdempotencyKey() => $_clearField(10);
 }
 
 /// Response for UpdateDocument.
@@ -821,7 +884,7 @@ class UpdateDocumentResponse extends $pb.GeneratedMessage {
     $3.Document? document,
     $5.WriteResult? writeResult,
   }) {
-    final result = create();
+    final result = UpdateDocumentResponse._();
     if (document != null) result.document = document;
     if (writeResult != null) result.writeResult = writeResult;
     return result;
@@ -831,19 +894,19 @@ class UpdateDocumentResponse extends $pb.GeneratedMessage {
 
   factory UpdateDocumentResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateDocumentResponse()..mergeFromBuffer(data, registry);
   factory UpdateDocumentResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateDocumentResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateDocumentResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateDocumentResponse.$_createMessage)
     ..aOM<$3.Document>(1, _omitFieldNames ? '' : 'document',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOM<$5.WriteResult>(2, _omitFieldNames ? '' : 'writeResult',
-        subBuilder: $5.WriteResult.create)
+        subBuilder: $5.WriteResult.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -858,12 +921,16 @@ class UpdateDocumentResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpdateDocumentResponse() / UpdateDocumentResponse.new instead')
   static UpdateDocumentResponse create() => UpdateDocumentResponse._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateDocumentResponse._();
   @$core.override
-  UpdateDocumentResponse createEmptyInstance() => create();
+  UpdateDocumentResponse createEmptyInstance() => UpdateDocumentResponse._();
   @$core.pragma('dart2js:noInline')
   static UpdateDocumentResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateDocumentResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<UpdateDocumentResponse>(
+          UpdateDocumentResponse.$_createMessage);
   static UpdateDocumentResponse? _defaultInstance;
 
   /// The updated document (if return_document was true).
@@ -899,13 +966,15 @@ class DeleteDocumentRequest extends $pb.GeneratedMessage {
     $2.ObjectId? id,
     $3.Precondition? precondition,
     $core.List<$core.int>? transaction,
+    $core.String? idempotencyKey,
   }) {
-    final result = create();
+    final result = DeleteDocumentRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (id != null) result.id = id;
     if (precondition != null) result.precondition = precondition;
     if (transaction != null) result.transaction = transaction;
+    if (idempotencyKey != null) result.idempotencyKey = idempotencyKey;
     return result;
   }
 
@@ -913,23 +982,24 @@ class DeleteDocumentRequest extends $pb.GeneratedMessage {
 
   factory DeleteDocumentRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteDocumentRequest()..mergeFromBuffer(data, registry);
   factory DeleteDocumentRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteDocumentRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteDocumentRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteDocumentRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$2.ObjectId>(3, _omitFieldNames ? '' : 'id',
-        subBuilder: $2.ObjectId.create)
+        subBuilder: $2.ObjectId.$_createMessage)
     ..aOM<$3.Precondition>(4, _omitFieldNames ? '' : 'precondition',
-        subBuilder: $3.Precondition.create)
+        subBuilder: $3.Precondition.$_createMessage)
     ..a<$core.List<$core.int>>(
         5, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
+    ..aOS(6, _omitFieldNames ? '' : 'idempotencyKey')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -944,12 +1014,16 @@ class DeleteDocumentRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteDocumentRequest() / DeleteDocumentRequest.new instead')
   static DeleteDocumentRequest create() => DeleteDocumentRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteDocumentRequest._();
   @$core.override
-  DeleteDocumentRequest createEmptyInstance() => create();
+  DeleteDocumentRequest createEmptyInstance() => DeleteDocumentRequest._();
   @$core.pragma('dart2js:noInline')
   static DeleteDocumentRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteDocumentRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<DeleteDocumentRequest>(
+          DeleteDocumentRequest.$_createMessage);
   static DeleteDocumentRequest? _defaultInstance;
 
   /// The database name.
@@ -1005,6 +1079,21 @@ class DeleteDocumentRequest extends $pb.GeneratedMessage {
   $core.bool hasTransaction() => $_has(4);
   @$pb.TagNumber(5)
   void clearTransaction() => $_clearField(5);
+
+  /// Optional key that makes this write safe to retry. A repeat of the same
+  /// request with the same key by the same caller, within the server's
+  /// retention window (24 hours by default), returns the first result
+  /// without writing again. Reusing a key for a different request returns
+  /// FAILED_PRECONDITION. At most 128 characters; not allowed together with
+  /// transaction.
+  @$pb.TagNumber(6)
+  $core.String get idempotencyKey => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set idempotencyKey($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasIdempotencyKey() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearIdempotencyKey() => $_clearField(6);
 }
 
 /// Response for DeleteDocument.
@@ -1012,7 +1101,7 @@ class DeleteDocumentResponse extends $pb.GeneratedMessage {
   factory DeleteDocumentResponse({
     $5.WriteResult? writeResult,
   }) {
-    final result = create();
+    final result = DeleteDocumentResponse._();
     if (writeResult != null) result.writeResult = writeResult;
     return result;
   }
@@ -1021,17 +1110,17 @@ class DeleteDocumentResponse extends $pb.GeneratedMessage {
 
   factory DeleteDocumentResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteDocumentResponse()..mergeFromBuffer(data, registry);
   factory DeleteDocumentResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteDocumentResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteDocumentResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteDocumentResponse.$_createMessage)
     ..aOM<$5.WriteResult>(1, _omitFieldNames ? '' : 'writeResult',
-        subBuilder: $5.WriteResult.create)
+        subBuilder: $5.WriteResult.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1046,12 +1135,16 @@ class DeleteDocumentResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteDocumentResponse() / DeleteDocumentResponse.new instead')
   static DeleteDocumentResponse create() => DeleteDocumentResponse._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteDocumentResponse._();
   @$core.override
-  DeleteDocumentResponse createEmptyInstance() => create();
+  DeleteDocumentResponse createEmptyInstance() => DeleteDocumentResponse._();
   @$core.pragma('dart2js:noInline')
   static DeleteDocumentResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteDocumentResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<DeleteDocumentResponse>(
+          DeleteDocumentResponse.$_createMessage);
   static DeleteDocumentResponse? _defaultInstance;
 
   /// The write result.
@@ -1076,7 +1169,7 @@ class BatchGetDocumentsRequest extends $pb.GeneratedMessage {
     $3.Projection? projection,
     $core.List<$core.int>? transaction,
   }) {
-    final result = create();
+    final result = BatchGetDocumentsRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (ids != null) result.ids.addAll(ids);
@@ -1089,21 +1182,21 @@ class BatchGetDocumentsRequest extends $pb.GeneratedMessage {
 
   factory BatchGetDocumentsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BatchGetDocumentsRequest()..mergeFromBuffer(data, registry);
   factory BatchGetDocumentsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BatchGetDocumentsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BatchGetDocumentsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BatchGetDocumentsRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..pPM<$2.ObjectId>(3, _omitFieldNames ? '' : 'ids',
-        subBuilder: $2.ObjectId.create)
+        subBuilder: $2.ObjectId.$_createMessage)
     ..aOM<$3.Projection>(4, _omitFieldNames ? '' : 'projection',
-        subBuilder: $3.Projection.create)
+        subBuilder: $3.Projection.$_createMessage)
     ..a<$core.List<$core.int>>(
         5, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -1120,12 +1213,17 @@ class BatchGetDocumentsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use BatchGetDocumentsRequest() / BatchGetDocumentsRequest.new instead')
   static BatchGetDocumentsRequest create() => BatchGetDocumentsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => BatchGetDocumentsRequest._();
   @$core.override
-  BatchGetDocumentsRequest createEmptyInstance() => create();
+  BatchGetDocumentsRequest createEmptyInstance() =>
+      BatchGetDocumentsRequest._();
   @$core.pragma('dart2js:noInline')
   static BatchGetDocumentsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BatchGetDocumentsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<BatchGetDocumentsRequest>(
+          BatchGetDocumentsRequest.$_createMessage);
   static BatchGetDocumentsRequest? _defaultInstance;
 
   /// The database name.
@@ -1183,7 +1281,7 @@ class BatchGetDocumentsResponse extends $pb.GeneratedMessage {
     $3.Document? found,
     $2.ObjectId? missing,
   }) {
-    final result = create();
+    final result = BatchGetDocumentsResponse._();
     if (found != null) result.found = found;
     if (missing != null) result.missing = missing;
     return result;
@@ -1193,10 +1291,10 @@ class BatchGetDocumentsResponse extends $pb.GeneratedMessage {
 
   factory BatchGetDocumentsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BatchGetDocumentsResponse()..mergeFromBuffer(data, registry);
   factory BatchGetDocumentsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BatchGetDocumentsResponse()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, BatchGetDocumentsResponse_Result>
       _BatchGetDocumentsResponse_ResultByTag = {
@@ -1207,12 +1305,12 @@ class BatchGetDocumentsResponse extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BatchGetDocumentsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BatchGetDocumentsResponse.$_createMessage)
     ..oo(0, [1, 2])
     ..aOM<$3.Document>(1, _omitFieldNames ? '' : 'found',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOM<$2.ObjectId>(2, _omitFieldNames ? '' : 'missing',
-        subBuilder: $2.ObjectId.create)
+        subBuilder: $2.ObjectId.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1227,12 +1325,18 @@ class BatchGetDocumentsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use BatchGetDocumentsResponse() / BatchGetDocumentsResponse.new instead')
   static BatchGetDocumentsResponse create() => BatchGetDocumentsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      BatchGetDocumentsResponse._();
   @$core.override
-  BatchGetDocumentsResponse createEmptyInstance() => create();
+  BatchGetDocumentsResponse createEmptyInstance() =>
+      BatchGetDocumentsResponse._();
   @$core.pragma('dart2js:noInline')
   static BatchGetDocumentsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BatchGetDocumentsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<BatchGetDocumentsResponse>(
+          BatchGetDocumentsResponse.$_createMessage);
   static BatchGetDocumentsResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -1275,7 +1379,7 @@ class RunQueryRequest extends $pb.GeneratedMessage {
     $core.List<$core.int>? transaction,
     $core.int? batchSize,
   }) {
-    final result = create();
+    final result = RunQueryRequest._();
     if (query != null) result.query = query;
     if (transaction != null) result.transaction = transaction;
     if (batchSize != null) result.batchSize = batchSize;
@@ -1286,17 +1390,17 @@ class RunQueryRequest extends $pb.GeneratedMessage {
 
   factory RunQueryRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      RunQueryRequest()..mergeFromBuffer(data, registry);
   factory RunQueryRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      RunQueryRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'RunQueryRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: RunQueryRequest.$_createMessage)
     ..aOM<$4.Query>(1, _omitFieldNames ? '' : 'query',
-        subBuilder: $4.Query.create)
+        subBuilder: $4.Query.$_createMessage)
     ..a<$core.List<$core.int>>(
         2, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..aI(3, _omitFieldNames ? '' : 'batchSize')
@@ -1313,12 +1417,15 @@ class RunQueryRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RunQueryRequest() / RunQueryRequest.new instead')
   static RunQueryRequest create() => RunQueryRequest._();
+  static $pb.GeneratedMessage $_createMessage() => RunQueryRequest._();
   @$core.override
-  RunQueryRequest createEmptyInstance() => create();
+  RunQueryRequest createEmptyInstance() => RunQueryRequest._();
   @$core.pragma('dart2js:noInline')
-  static RunQueryRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<RunQueryRequest>(create);
+  static RunQueryRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<RunQueryRequest>(
+          RunQueryRequest.$_createMessage);
   static RunQueryRequest? _defaultInstance;
 
   /// The query to execute.
@@ -1360,7 +1467,7 @@ class RunQueryResponse extends $pb.GeneratedMessage {
     $3.Document? document,
     $6.Timestamp? readTime,
   }) {
-    final result = create();
+    final result = RunQueryResponse._();
     if (document != null) result.document = document;
     if (readTime != null) result.readTime = readTime;
     return result;
@@ -1370,19 +1477,19 @@ class RunQueryResponse extends $pb.GeneratedMessage {
 
   factory RunQueryResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      RunQueryResponse()..mergeFromBuffer(data, registry);
   factory RunQueryResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      RunQueryResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'RunQueryResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: RunQueryResponse.$_createMessage)
     ..aOM<$3.Document>(1, _omitFieldNames ? '' : 'document',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOM<$6.Timestamp>(2, _omitFieldNames ? '' : 'readTime',
-        subBuilder: $6.Timestamp.create)
+        subBuilder: $6.Timestamp.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1396,12 +1503,15 @@ class RunQueryResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RunQueryResponse() / RunQueryResponse.new instead')
   static RunQueryResponse create() => RunQueryResponse._();
+  static $pb.GeneratedMessage $_createMessage() => RunQueryResponse._();
   @$core.override
-  RunQueryResponse createEmptyInstance() => create();
+  RunQueryResponse createEmptyInstance() => RunQueryResponse._();
   @$core.pragma('dart2js:noInline')
-  static RunQueryResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<RunQueryResponse>(create);
+  static RunQueryResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<RunQueryResponse>(
+          RunQueryResponse.$_createMessage);
   static RunQueryResponse? _defaultInstance;
 
   /// A matching document.
@@ -1436,7 +1546,7 @@ class AggregateRequest extends $pb.GeneratedMessage {
     $core.List<$core.int>? transaction,
     $core.int? batchSize,
   }) {
-    final result = create();
+    final result = AggregateRequest._();
     if (pipeline != null) result.pipeline = pipeline;
     if (transaction != null) result.transaction = transaction;
     if (batchSize != null) result.batchSize = batchSize;
@@ -1447,17 +1557,17 @@ class AggregateRequest extends $pb.GeneratedMessage {
 
   factory AggregateRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AggregateRequest()..mergeFromBuffer(data, registry);
   factory AggregateRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AggregateRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AggregateRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: AggregateRequest.$_createMessage)
     ..aOM<$7.AggregationPipeline>(1, _omitFieldNames ? '' : 'pipeline',
-        subBuilder: $7.AggregationPipeline.create)
+        subBuilder: $7.AggregationPipeline.$_createMessage)
     ..a<$core.List<$core.int>>(
         2, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..aI(3, _omitFieldNames ? '' : 'batchSize')
@@ -1474,12 +1584,15 @@ class AggregateRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AggregateRequest() / AggregateRequest.new instead')
   static AggregateRequest create() => AggregateRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AggregateRequest._();
   @$core.override
-  AggregateRequest createEmptyInstance() => create();
+  AggregateRequest createEmptyInstance() => AggregateRequest._();
   @$core.pragma('dart2js:noInline')
-  static AggregateRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AggregateRequest>(create);
+  static AggregateRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AggregateRequest>(
+          AggregateRequest.$_createMessage);
   static AggregateRequest? _defaultInstance;
 
   /// The aggregation pipeline.
@@ -1520,7 +1633,7 @@ class AggregateResponse extends $pb.GeneratedMessage {
   factory AggregateResponse({
     $3.Document? document,
   }) {
-    final result = create();
+    final result = AggregateResponse._();
     if (document != null) result.document = document;
     return result;
   }
@@ -1529,17 +1642,17 @@ class AggregateResponse extends $pb.GeneratedMessage {
 
   factory AggregateResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AggregateResponse()..mergeFromBuffer(data, registry);
   factory AggregateResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AggregateResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AggregateResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: AggregateResponse.$_createMessage)
     ..aOM<$3.Document>(1, _omitFieldNames ? '' : 'document',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1553,12 +1666,15 @@ class AggregateResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use AggregateResponse() / AggregateResponse.new instead')
   static AggregateResponse create() => AggregateResponse._();
+  static $pb.GeneratedMessage $_createMessage() => AggregateResponse._();
   @$core.override
-  AggregateResponse createEmptyInstance() => create();
+  AggregateResponse createEmptyInstance() => AggregateResponse._();
   @$core.pragma('dart2js:noInline')
-  static AggregateResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AggregateResponse>(create);
+  static AggregateResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<AggregateResponse>(
+          AggregateResponse.$_createMessage);
   static AggregateResponse? _defaultInstance;
 
   /// A result document from the aggregation.
@@ -1584,7 +1700,7 @@ class CountDocumentsRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? limit,
     $fixnum.Int64? skip,
   }) {
-    final result = create();
+    final result = CountDocumentsRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (filter != null) result.filter = filter;
@@ -1598,19 +1714,19 @@ class CountDocumentsRequest extends $pb.GeneratedMessage {
 
   factory CountDocumentsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CountDocumentsRequest()..mergeFromBuffer(data, registry);
   factory CountDocumentsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CountDocumentsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CountDocumentsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CountDocumentsRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$4.Filter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $4.Filter.create)
+        subBuilder: $4.Filter.$_createMessage)
     ..a<$core.List<$core.int>>(
         4, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..aInt64(5, _omitFieldNames ? '' : 'limit')
@@ -1629,12 +1745,16 @@ class CountDocumentsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CountDocumentsRequest() / CountDocumentsRequest.new instead')
   static CountDocumentsRequest create() => CountDocumentsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CountDocumentsRequest._();
   @$core.override
-  CountDocumentsRequest createEmptyInstance() => create();
+  CountDocumentsRequest createEmptyInstance() => CountDocumentsRequest._();
   @$core.pragma('dart2js:noInline')
   static CountDocumentsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CountDocumentsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CountDocumentsRequest>(
+          CountDocumentsRequest.$_createMessage);
   static CountDocumentsRequest? _defaultInstance;
 
   /// The database name.
@@ -1705,7 +1825,7 @@ class CountDocumentsResponse extends $pb.GeneratedMessage {
   factory CountDocumentsResponse({
     $fixnum.Int64? count,
   }) {
-    final result = create();
+    final result = CountDocumentsResponse._();
     if (count != null) result.count = count;
     return result;
   }
@@ -1714,15 +1834,15 @@ class CountDocumentsResponse extends $pb.GeneratedMessage {
 
   factory CountDocumentsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CountDocumentsResponse()..mergeFromBuffer(data, registry);
   factory CountDocumentsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CountDocumentsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CountDocumentsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CountDocumentsResponse.$_createMessage)
     ..aInt64(1, _omitFieldNames ? '' : 'count')
     ..hasRequiredFields = false;
 
@@ -1738,12 +1858,16 @@ class CountDocumentsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CountDocumentsResponse() / CountDocumentsResponse.new instead')
   static CountDocumentsResponse create() => CountDocumentsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => CountDocumentsResponse._();
   @$core.override
-  CountDocumentsResponse createEmptyInstance() => create();
+  CountDocumentsResponse createEmptyInstance() => CountDocumentsResponse._();
   @$core.pragma('dart2js:noInline')
   static CountDocumentsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CountDocumentsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<CountDocumentsResponse>(
+          CountDocumentsResponse.$_createMessage);
   static CountDocumentsResponse? _defaultInstance;
 
   /// The count of matching documents.
@@ -1767,7 +1891,7 @@ class DistinctRequest extends $pb.GeneratedMessage {
     $core.List<$core.int>? transaction,
     $4.Collation? collation,
   }) {
-    final result = create();
+    final result = DistinctRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (field_3 != null) result.field_3 = field_3;
@@ -1781,24 +1905,24 @@ class DistinctRequest extends $pb.GeneratedMessage {
 
   factory DistinctRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DistinctRequest()..mergeFromBuffer(data, registry);
   factory DistinctRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DistinctRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DistinctRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DistinctRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOS(3, _omitFieldNames ? '' : 'field')
     ..aOM<$4.Filter>(4, _omitFieldNames ? '' : 'filter',
-        subBuilder: $4.Filter.create)
+        subBuilder: $4.Filter.$_createMessage)
     ..a<$core.List<$core.int>>(
         5, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..aOM<$4.Collation>(6, _omitFieldNames ? '' : 'collation',
-        subBuilder: $4.Collation.create)
+        subBuilder: $4.Collation.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1812,12 +1936,15 @@ class DistinctRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DistinctRequest() / DistinctRequest.new instead')
   static DistinctRequest create() => DistinctRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DistinctRequest._();
   @$core.override
-  DistinctRequest createEmptyInstance() => create();
+  DistinctRequest createEmptyInstance() => DistinctRequest._();
   @$core.pragma('dart2js:noInline')
-  static DistinctRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DistinctRequest>(create);
+  static DistinctRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DistinctRequest>(
+          DistinctRequest.$_createMessage);
   static DistinctRequest? _defaultInstance;
 
   /// The database name.
@@ -1890,7 +2017,7 @@ class DistinctResponse extends $pb.GeneratedMessage {
   factory DistinctResponse({
     $core.Iterable<$2.Value>? values,
   }) {
-    final result = create();
+    final result = DistinctResponse._();
     if (values != null) result.values.addAll(values);
     return result;
   }
@@ -1899,17 +2026,17 @@ class DistinctResponse extends $pb.GeneratedMessage {
 
   factory DistinctResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DistinctResponse()..mergeFromBuffer(data, registry);
   factory DistinctResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DistinctResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DistinctResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DistinctResponse.$_createMessage)
     ..pPM<$2.Value>(1, _omitFieldNames ? '' : 'values',
-        subBuilder: $2.Value.create)
+        subBuilder: $2.Value.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1923,12 +2050,15 @@ class DistinctResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DistinctResponse() / DistinctResponse.new instead')
   static DistinctResponse create() => DistinctResponse._();
+  static $pb.GeneratedMessage $_createMessage() => DistinctResponse._();
   @$core.override
-  DistinctResponse createEmptyInstance() => create();
+  DistinctResponse createEmptyInstance() => DistinctResponse._();
   @$core.pragma('dart2js:noInline')
-  static DistinctResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DistinctResponse>(create);
+  static DistinctResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DistinctResponse>(
+          DistinctResponse.$_createMessage);
   static DistinctResponse? _defaultInstance;
 
   /// The distinct values.
@@ -1945,8 +2075,9 @@ class InsertManyRequest extends $pb.GeneratedMessage {
     $core.bool? ordered,
     $core.List<$core.int>? transaction,
     $core.bool? bypassDocumentValidation,
+    $core.String? idempotencyKey,
   }) {
-    final result = create();
+    final result = InsertManyRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (documents != null) result.documents.addAll(documents);
@@ -1954,6 +2085,7 @@ class InsertManyRequest extends $pb.GeneratedMessage {
     if (transaction != null) result.transaction = transaction;
     if (bypassDocumentValidation != null)
       result.bypassDocumentValidation = bypassDocumentValidation;
+    if (idempotencyKey != null) result.idempotencyKey = idempotencyKey;
     return result;
   }
 
@@ -1961,23 +2093,24 @@ class InsertManyRequest extends $pb.GeneratedMessage {
 
   factory InsertManyRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      InsertManyRequest()..mergeFromBuffer(data, registry);
   factory InsertManyRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      InsertManyRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'InsertManyRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: InsertManyRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..pPM<$3.Document>(3, _omitFieldNames ? '' : 'documents',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOB(4, _omitFieldNames ? '' : 'ordered')
     ..a<$core.List<$core.int>>(
         5, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..aOB(6, _omitFieldNames ? '' : 'bypassDocumentValidation')
+    ..aOS(7, _omitFieldNames ? '' : 'idempotencyKey')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1991,12 +2124,15 @@ class InsertManyRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use InsertManyRequest() / InsertManyRequest.new instead')
   static InsertManyRequest create() => InsertManyRequest._();
+  static $pb.GeneratedMessage $_createMessage() => InsertManyRequest._();
   @$core.override
-  InsertManyRequest createEmptyInstance() => create();
+  InsertManyRequest createEmptyInstance() => InsertManyRequest._();
   @$core.pragma('dart2js:noInline')
-  static InsertManyRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<InsertManyRequest>(create);
+  static InsertManyRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<InsertManyRequest>(
+          InsertManyRequest.$_createMessage);
   static InsertManyRequest? _defaultInstance;
 
   /// The database name.
@@ -2052,6 +2188,21 @@ class InsertManyRequest extends $pb.GeneratedMessage {
   $core.bool hasBypassDocumentValidation() => $_has(5);
   @$pb.TagNumber(6)
   void clearBypassDocumentValidation() => $_clearField(6);
+
+  /// Optional key that makes this write safe to retry. A repeat of the same
+  /// request with the same key by the same caller, within the server's
+  /// retention window (24 hours by default), returns the first result
+  /// without writing again. Reusing a key for a different request returns
+  /// FAILED_PRECONDITION. At most 128 characters; not allowed together with
+  /// transaction.
+  @$pb.TagNumber(7)
+  $core.String get idempotencyKey => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set idempotencyKey($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasIdempotencyKey() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIdempotencyKey() => $_clearField(7);
 }
 
 /// Response for InsertMany.
@@ -2060,7 +2211,7 @@ class InsertManyResponse extends $pb.GeneratedMessage {
     $core.Iterable<$2.ObjectId>? insertedIds,
     $5.WriteResult? writeResult,
   }) {
-    final result = create();
+    final result = InsertManyResponse._();
     if (insertedIds != null) result.insertedIds.addAll(insertedIds);
     if (writeResult != null) result.writeResult = writeResult;
     return result;
@@ -2070,19 +2221,19 @@ class InsertManyResponse extends $pb.GeneratedMessage {
 
   factory InsertManyResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      InsertManyResponse()..mergeFromBuffer(data, registry);
   factory InsertManyResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      InsertManyResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'InsertManyResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: InsertManyResponse.$_createMessage)
     ..pPM<$2.ObjectId>(1, _omitFieldNames ? '' : 'insertedIds',
-        subBuilder: $2.ObjectId.create)
+        subBuilder: $2.ObjectId.$_createMessage)
     ..aOM<$5.WriteResult>(2, _omitFieldNames ? '' : 'writeResult',
-        subBuilder: $5.WriteResult.create)
+        subBuilder: $5.WriteResult.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2096,12 +2247,15 @@ class InsertManyResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use InsertManyResponse() / InsertManyResponse.new instead')
   static InsertManyResponse create() => InsertManyResponse._();
+  static $pb.GeneratedMessage $_createMessage() => InsertManyResponse._();
   @$core.override
-  InsertManyResponse createEmptyInstance() => create();
+  InsertManyResponse createEmptyInstance() => InsertManyResponse._();
   @$core.pragma('dart2js:noInline')
   static InsertManyResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<InsertManyResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<InsertManyResponse>(
+          InsertManyResponse.$_createMessage);
   static InsertManyResponse? _defaultInstance;
 
   /// The IDs of inserted documents.
@@ -2131,8 +2285,9 @@ class UpdateManyRequest extends $pb.GeneratedMessage {
     $core.bool? upsert,
     $core.List<$core.int>? transaction,
     $core.Iterable<$2.MapValue>? arrayFilters,
+    $core.String? idempotencyKey,
   }) {
-    final result = create();
+    final result = UpdateManyRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (filter != null) result.filter = filter;
@@ -2140,6 +2295,7 @@ class UpdateManyRequest extends $pb.GeneratedMessage {
     if (upsert != null) result.upsert = upsert;
     if (transaction != null) result.transaction = transaction;
     if (arrayFilters != null) result.arrayFilters.addAll(arrayFilters);
+    if (idempotencyKey != null) result.idempotencyKey = idempotencyKey;
     return result;
   }
 
@@ -2147,26 +2303,27 @@ class UpdateManyRequest extends $pb.GeneratedMessage {
 
   factory UpdateManyRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateManyRequest()..mergeFromBuffer(data, registry);
   factory UpdateManyRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateManyRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateManyRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateManyRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$4.Filter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $4.Filter.create)
+        subBuilder: $4.Filter.$_createMessage)
     ..aOM<$5.UpdateSpec>(4, _omitFieldNames ? '' : 'update',
-        subBuilder: $5.UpdateSpec.create)
+        subBuilder: $5.UpdateSpec.$_createMessage)
     ..aOB(5, _omitFieldNames ? '' : 'upsert')
     ..a<$core.List<$core.int>>(
         6, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..pPM<$2.MapValue>(7, _omitFieldNames ? '' : 'arrayFilters',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
+    ..aOS(8, _omitFieldNames ? '' : 'idempotencyKey')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2180,12 +2337,15 @@ class UpdateManyRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UpdateManyRequest() / UpdateManyRequest.new instead')
   static UpdateManyRequest create() => UpdateManyRequest._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateManyRequest._();
   @$core.override
-  UpdateManyRequest createEmptyInstance() => create();
+  UpdateManyRequest createEmptyInstance() => UpdateManyRequest._();
   @$core.pragma('dart2js:noInline')
-  static UpdateManyRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateManyRequest>(create);
+  static UpdateManyRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UpdateManyRequest>(
+          UpdateManyRequest.$_createMessage);
   static UpdateManyRequest? _defaultInstance;
 
   /// The database name.
@@ -2255,6 +2415,21 @@ class UpdateManyRequest extends $pb.GeneratedMessage {
   /// Array filters.
   @$pb.TagNumber(7)
   $pb.PbList<$2.MapValue> get arrayFilters => $_getList(6);
+
+  /// Optional key that makes this write safe to retry. A repeat of the same
+  /// request with the same key by the same caller, within the server's
+  /// retention window (24 hours by default), returns the first result
+  /// without writing again. Reusing a key for a different request returns
+  /// FAILED_PRECONDITION. At most 128 characters; not allowed together with
+  /// transaction.
+  @$pb.TagNumber(8)
+  $core.String get idempotencyKey => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set idempotencyKey($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasIdempotencyKey() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearIdempotencyKey() => $_clearField(8);
 }
 
 /// Response for UpdateMany.
@@ -2262,7 +2437,7 @@ class UpdateManyResponse extends $pb.GeneratedMessage {
   factory UpdateManyResponse({
     $5.WriteResult? writeResult,
   }) {
-    final result = create();
+    final result = UpdateManyResponse._();
     if (writeResult != null) result.writeResult = writeResult;
     return result;
   }
@@ -2271,17 +2446,17 @@ class UpdateManyResponse extends $pb.GeneratedMessage {
 
   factory UpdateManyResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateManyResponse()..mergeFromBuffer(data, registry);
   factory UpdateManyResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateManyResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateManyResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateManyResponse.$_createMessage)
     ..aOM<$5.WriteResult>(1, _omitFieldNames ? '' : 'writeResult',
-        subBuilder: $5.WriteResult.create)
+        subBuilder: $5.WriteResult.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2295,12 +2470,15 @@ class UpdateManyResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UpdateManyResponse() / UpdateManyResponse.new instead')
   static UpdateManyResponse create() => UpdateManyResponse._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateManyResponse._();
   @$core.override
-  UpdateManyResponse createEmptyInstance() => create();
+  UpdateManyResponse createEmptyInstance() => UpdateManyResponse._();
   @$core.pragma('dart2js:noInline')
   static UpdateManyResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateManyResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<UpdateManyResponse>(
+          UpdateManyResponse.$_createMessage);
   static UpdateManyResponse? _defaultInstance;
 
   /// The write result.
@@ -2323,12 +2501,14 @@ class DeleteManyRequest extends $pb.GeneratedMessage {
     $core.String? collection,
     $4.Filter? filter,
     $core.List<$core.int>? transaction,
+    $core.String? idempotencyKey,
   }) {
-    final result = create();
+    final result = DeleteManyRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (filter != null) result.filter = filter;
     if (transaction != null) result.transaction = transaction;
+    if (idempotencyKey != null) result.idempotencyKey = idempotencyKey;
     return result;
   }
 
@@ -2336,21 +2516,22 @@ class DeleteManyRequest extends $pb.GeneratedMessage {
 
   factory DeleteManyRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteManyRequest()..mergeFromBuffer(data, registry);
   factory DeleteManyRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteManyRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteManyRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteManyRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$4.Filter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $4.Filter.create)
+        subBuilder: $4.Filter.$_createMessage)
     ..a<$core.List<$core.int>>(
         4, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
+    ..aOS(5, _omitFieldNames ? '' : 'idempotencyKey')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2364,12 +2545,15 @@ class DeleteManyRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DeleteManyRequest() / DeleteManyRequest.new instead')
   static DeleteManyRequest create() => DeleteManyRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteManyRequest._();
   @$core.override
-  DeleteManyRequest createEmptyInstance() => create();
+  DeleteManyRequest createEmptyInstance() => DeleteManyRequest._();
   @$core.pragma('dart2js:noInline')
-  static DeleteManyRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteManyRequest>(create);
+  static DeleteManyRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DeleteManyRequest>(
+          DeleteManyRequest.$_createMessage);
   static DeleteManyRequest? _defaultInstance;
 
   /// The database name.
@@ -2413,6 +2597,21 @@ class DeleteManyRequest extends $pb.GeneratedMessage {
   $core.bool hasTransaction() => $_has(3);
   @$pb.TagNumber(4)
   void clearTransaction() => $_clearField(4);
+
+  /// Optional key that makes this write safe to retry. A repeat of the same
+  /// request with the same key by the same caller, within the server's
+  /// retention window (24 hours by default), returns the first result
+  /// without writing again. Reusing a key for a different request returns
+  /// FAILED_PRECONDITION. At most 128 characters; not allowed together with
+  /// transaction.
+  @$pb.TagNumber(5)
+  $core.String get idempotencyKey => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set idempotencyKey($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasIdempotencyKey() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearIdempotencyKey() => $_clearField(5);
 }
 
 /// Response for DeleteMany.
@@ -2420,7 +2619,7 @@ class DeleteManyResponse extends $pb.GeneratedMessage {
   factory DeleteManyResponse({
     $5.WriteResult? writeResult,
   }) {
-    final result = create();
+    final result = DeleteManyResponse._();
     if (writeResult != null) result.writeResult = writeResult;
     return result;
   }
@@ -2429,17 +2628,17 @@ class DeleteManyResponse extends $pb.GeneratedMessage {
 
   factory DeleteManyResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DeleteManyResponse()..mergeFromBuffer(data, registry);
   factory DeleteManyResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DeleteManyResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DeleteManyResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DeleteManyResponse.$_createMessage)
     ..aOM<$5.WriteResult>(1, _omitFieldNames ? '' : 'writeResult',
-        subBuilder: $5.WriteResult.create)
+        subBuilder: $5.WriteResult.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2453,12 +2652,15 @@ class DeleteManyResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DeleteManyResponse() / DeleteManyResponse.new instead')
   static DeleteManyResponse create() => DeleteManyResponse._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteManyResponse._();
   @$core.override
-  DeleteManyResponse createEmptyInstance() => create();
+  DeleteManyResponse createEmptyInstance() => DeleteManyResponse._();
   @$core.pragma('dart2js:noInline')
   static DeleteManyResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DeleteManyResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<DeleteManyResponse>(
+          DeleteManyResponse.$_createMessage);
   static DeleteManyResponse? _defaultInstance;
 
   /// The write result.
@@ -2480,7 +2682,7 @@ class BulkWriteRequest extends $pb.GeneratedMessage {
     $5.BulkWrite? bulkWrite,
     $core.List<$core.int>? transaction,
   }) {
-    final result = create();
+    final result = BulkWriteRequest._();
     if (bulkWrite != null) result.bulkWrite = bulkWrite;
     if (transaction != null) result.transaction = transaction;
     return result;
@@ -2490,17 +2692,17 @@ class BulkWriteRequest extends $pb.GeneratedMessage {
 
   factory BulkWriteRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BulkWriteRequest()..mergeFromBuffer(data, registry);
   factory BulkWriteRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BulkWriteRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BulkWriteRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BulkWriteRequest.$_createMessage)
     ..aOM<$5.BulkWrite>(1, _omitFieldNames ? '' : 'bulkWrite',
-        subBuilder: $5.BulkWrite.create)
+        subBuilder: $5.BulkWrite.$_createMessage)
     ..a<$core.List<$core.int>>(
         2, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -2516,12 +2718,15 @@ class BulkWriteRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BulkWriteRequest() / BulkWriteRequest.new instead')
   static BulkWriteRequest create() => BulkWriteRequest._();
+  static $pb.GeneratedMessage $_createMessage() => BulkWriteRequest._();
   @$core.override
-  BulkWriteRequest createEmptyInstance() => create();
+  BulkWriteRequest createEmptyInstance() => BulkWriteRequest._();
   @$core.pragma('dart2js:noInline')
-  static BulkWriteRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BulkWriteRequest>(create);
+  static BulkWriteRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<BulkWriteRequest>(
+          BulkWriteRequest.$_createMessage);
   static BulkWriteRequest? _defaultInstance;
 
   /// The bulk write specification.
@@ -2552,7 +2757,7 @@ class BulkWriteResponse extends $pb.GeneratedMessage {
   factory BulkWriteResponse({
     $5.BulkWriteResult? result,
   }) {
-    final result$ = create();
+    final result$ = BulkWriteResponse._();
     if (result != null) result$.result = result;
     return result$;
   }
@@ -2561,17 +2766,17 @@ class BulkWriteResponse extends $pb.GeneratedMessage {
 
   factory BulkWriteResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BulkWriteResponse()..mergeFromBuffer(data, registry);
   factory BulkWriteResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BulkWriteResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BulkWriteResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BulkWriteResponse.$_createMessage)
     ..aOM<$5.BulkWriteResult>(1, _omitFieldNames ? '' : 'result',
-        subBuilder: $5.BulkWriteResult.create)
+        subBuilder: $5.BulkWriteResult.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2585,12 +2790,15 @@ class BulkWriteResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use BulkWriteResponse() / BulkWriteResponse.new instead')
   static BulkWriteResponse create() => BulkWriteResponse._();
+  static $pb.GeneratedMessage $_createMessage() => BulkWriteResponse._();
   @$core.override
-  BulkWriteResponse createEmptyInstance() => create();
+  BulkWriteResponse createEmptyInstance() => BulkWriteResponse._();
   @$core.pragma('dart2js:noInline')
-  static BulkWriteResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BulkWriteResponse>(create);
+  static BulkWriteResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<BulkWriteResponse>(
+          BulkWriteResponse.$_createMessage);
   static BulkWriteResponse? _defaultInstance;
 
   /// The bulk write result.
@@ -2620,7 +2828,7 @@ class FindOneAndUpdateRequest extends $pb.GeneratedMessage {
     $core.List<$core.int>? transaction,
     $core.Iterable<$2.MapValue>? arrayFilters,
   }) {
-    final result = create();
+    final result = FindOneAndUpdateRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (filter != null) result.filter = filter;
@@ -2638,32 +2846,32 @@ class FindOneAndUpdateRequest extends $pb.GeneratedMessage {
 
   factory FindOneAndUpdateRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      FindOneAndUpdateRequest()..mergeFromBuffer(data, registry);
   factory FindOneAndUpdateRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      FindOneAndUpdateRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'FindOneAndUpdateRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: FindOneAndUpdateRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$4.Filter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $4.Filter.create)
+        subBuilder: $4.Filter.$_createMessage)
     ..aOM<$5.UpdateSpec>(4, _omitFieldNames ? '' : 'update',
-        subBuilder: $5.UpdateSpec.create)
+        subBuilder: $5.UpdateSpec.$_createMessage)
     ..aOM<$3.Projection>(5, _omitFieldNames ? '' : 'projection',
-        subBuilder: $3.Projection.create)
+        subBuilder: $3.Projection.$_createMessage)
     ..pPM<$3.SortOrder>(6, _omitFieldNames ? '' : 'sort',
-        subBuilder: $3.SortOrder.create)
+        subBuilder: $3.SortOrder.$_createMessage)
     ..aOB(7, _omitFieldNames ? '' : 'upsert')
     ..aE<ReturnDocument>(8, _omitFieldNames ? '' : 'returnDocument',
         enumValues: ReturnDocument.values)
     ..a<$core.List<$core.int>>(
         9, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..pPM<$2.MapValue>(10, _omitFieldNames ? '' : 'arrayFilters',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2678,12 +2886,16 @@ class FindOneAndUpdateRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use FindOneAndUpdateRequest() / FindOneAndUpdateRequest.new instead')
   static FindOneAndUpdateRequest create() => FindOneAndUpdateRequest._();
+  static $pb.GeneratedMessage $_createMessage() => FindOneAndUpdateRequest._();
   @$core.override
-  FindOneAndUpdateRequest createEmptyInstance() => create();
+  FindOneAndUpdateRequest createEmptyInstance() => FindOneAndUpdateRequest._();
   @$core.pragma('dart2js:noInline')
   static FindOneAndUpdateRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<FindOneAndUpdateRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<FindOneAndUpdateRequest>(
+          FindOneAndUpdateRequest.$_createMessage);
   static FindOneAndUpdateRequest? _defaultInstance;
 
   /// The database name.
@@ -2787,7 +2999,7 @@ class FindOneAndUpdateResponse extends $pb.GeneratedMessage {
     $3.Document? document,
     $core.bool? found,
   }) {
-    final result = create();
+    final result = FindOneAndUpdateResponse._();
     if (document != null) result.document = document;
     if (found != null) result.found = found;
     return result;
@@ -2797,17 +3009,17 @@ class FindOneAndUpdateResponse extends $pb.GeneratedMessage {
 
   factory FindOneAndUpdateResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      FindOneAndUpdateResponse()..mergeFromBuffer(data, registry);
   factory FindOneAndUpdateResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      FindOneAndUpdateResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'FindOneAndUpdateResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: FindOneAndUpdateResponse.$_createMessage)
     ..aOM<$3.Document>(1, _omitFieldNames ? '' : 'document',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOB(2, _omitFieldNames ? '' : 'found')
     ..hasRequiredFields = false;
 
@@ -2823,12 +3035,17 @@ class FindOneAndUpdateResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use FindOneAndUpdateResponse() / FindOneAndUpdateResponse.new instead')
   static FindOneAndUpdateResponse create() => FindOneAndUpdateResponse._();
+  static $pb.GeneratedMessage $_createMessage() => FindOneAndUpdateResponse._();
   @$core.override
-  FindOneAndUpdateResponse createEmptyInstance() => create();
+  FindOneAndUpdateResponse createEmptyInstance() =>
+      FindOneAndUpdateResponse._();
   @$core.pragma('dart2js:noInline')
   static FindOneAndUpdateResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<FindOneAndUpdateResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<FindOneAndUpdateResponse>(
+          FindOneAndUpdateResponse.$_createMessage);
   static FindOneAndUpdateResponse? _defaultInstance;
 
   /// The document (before or after update based on return_document).
@@ -2867,7 +3084,7 @@ class FindOneAndReplaceRequest extends $pb.GeneratedMessage {
     ReturnDocument? returnDocument,
     $core.List<$core.int>? transaction,
   }) {
-    final result = create();
+    final result = FindOneAndReplaceRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (filter != null) result.filter = filter;
@@ -2884,25 +3101,25 @@ class FindOneAndReplaceRequest extends $pb.GeneratedMessage {
 
   factory FindOneAndReplaceRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      FindOneAndReplaceRequest()..mergeFromBuffer(data, registry);
   factory FindOneAndReplaceRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      FindOneAndReplaceRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'FindOneAndReplaceRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: FindOneAndReplaceRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$4.Filter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $4.Filter.create)
+        subBuilder: $4.Filter.$_createMessage)
     ..aOM<$3.Document>(4, _omitFieldNames ? '' : 'replacement',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOM<$3.Projection>(5, _omitFieldNames ? '' : 'projection',
-        subBuilder: $3.Projection.create)
+        subBuilder: $3.Projection.$_createMessage)
     ..pPM<$3.SortOrder>(6, _omitFieldNames ? '' : 'sort',
-        subBuilder: $3.SortOrder.create)
+        subBuilder: $3.SortOrder.$_createMessage)
     ..aOB(7, _omitFieldNames ? '' : 'upsert')
     ..aE<ReturnDocument>(8, _omitFieldNames ? '' : 'returnDocument',
         enumValues: ReturnDocument.values)
@@ -2922,12 +3139,17 @@ class FindOneAndReplaceRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use FindOneAndReplaceRequest() / FindOneAndReplaceRequest.new instead')
   static FindOneAndReplaceRequest create() => FindOneAndReplaceRequest._();
+  static $pb.GeneratedMessage $_createMessage() => FindOneAndReplaceRequest._();
   @$core.override
-  FindOneAndReplaceRequest createEmptyInstance() => create();
+  FindOneAndReplaceRequest createEmptyInstance() =>
+      FindOneAndReplaceRequest._();
   @$core.pragma('dart2js:noInline')
   static FindOneAndReplaceRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<FindOneAndReplaceRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<FindOneAndReplaceRequest>(
+          FindOneAndReplaceRequest.$_createMessage);
   static FindOneAndReplaceRequest? _defaultInstance;
 
   /// The database name.
@@ -3027,7 +3249,7 @@ class FindOneAndReplaceResponse extends $pb.GeneratedMessage {
     $3.Document? document,
     $core.bool? found,
   }) {
-    final result = create();
+    final result = FindOneAndReplaceResponse._();
     if (document != null) result.document = document;
     if (found != null) result.found = found;
     return result;
@@ -3037,17 +3259,17 @@ class FindOneAndReplaceResponse extends $pb.GeneratedMessage {
 
   factory FindOneAndReplaceResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      FindOneAndReplaceResponse()..mergeFromBuffer(data, registry);
   factory FindOneAndReplaceResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      FindOneAndReplaceResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'FindOneAndReplaceResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: FindOneAndReplaceResponse.$_createMessage)
     ..aOM<$3.Document>(1, _omitFieldNames ? '' : 'document',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOB(2, _omitFieldNames ? '' : 'found')
     ..hasRequiredFields = false;
 
@@ -3063,12 +3285,18 @@ class FindOneAndReplaceResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use FindOneAndReplaceResponse() / FindOneAndReplaceResponse.new instead')
   static FindOneAndReplaceResponse create() => FindOneAndReplaceResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      FindOneAndReplaceResponse._();
   @$core.override
-  FindOneAndReplaceResponse createEmptyInstance() => create();
+  FindOneAndReplaceResponse createEmptyInstance() =>
+      FindOneAndReplaceResponse._();
   @$core.pragma('dart2js:noInline')
   static FindOneAndReplaceResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<FindOneAndReplaceResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<FindOneAndReplaceResponse>(
+          FindOneAndReplaceResponse.$_createMessage);
   static FindOneAndReplaceResponse? _defaultInstance;
 
   /// The document.
@@ -3104,7 +3332,7 @@ class FindOneAndDeleteRequest extends $pb.GeneratedMessage {
     $core.Iterable<$3.SortOrder>? sort,
     $core.List<$core.int>? transaction,
   }) {
-    final result = create();
+    final result = FindOneAndDeleteRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (filter != null) result.filter = filter;
@@ -3118,23 +3346,23 @@ class FindOneAndDeleteRequest extends $pb.GeneratedMessage {
 
   factory FindOneAndDeleteRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      FindOneAndDeleteRequest()..mergeFromBuffer(data, registry);
   factory FindOneAndDeleteRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      FindOneAndDeleteRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'FindOneAndDeleteRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: FindOneAndDeleteRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<$4.Filter>(3, _omitFieldNames ? '' : 'filter',
-        subBuilder: $4.Filter.create)
+        subBuilder: $4.Filter.$_createMessage)
     ..aOM<$3.Projection>(4, _omitFieldNames ? '' : 'projection',
-        subBuilder: $3.Projection.create)
+        subBuilder: $3.Projection.$_createMessage)
     ..pPM<$3.SortOrder>(5, _omitFieldNames ? '' : 'sort',
-        subBuilder: $3.SortOrder.create)
+        subBuilder: $3.SortOrder.$_createMessage)
     ..a<$core.List<$core.int>>(
         6, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -3151,12 +3379,16 @@ class FindOneAndDeleteRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use FindOneAndDeleteRequest() / FindOneAndDeleteRequest.new instead')
   static FindOneAndDeleteRequest create() => FindOneAndDeleteRequest._();
+  static $pb.GeneratedMessage $_createMessage() => FindOneAndDeleteRequest._();
   @$core.override
-  FindOneAndDeleteRequest createEmptyInstance() => create();
+  FindOneAndDeleteRequest createEmptyInstance() => FindOneAndDeleteRequest._();
   @$core.pragma('dart2js:noInline')
   static FindOneAndDeleteRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<FindOneAndDeleteRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<FindOneAndDeleteRequest>(
+          FindOneAndDeleteRequest.$_createMessage);
   static FindOneAndDeleteRequest? _defaultInstance;
 
   /// The database name.
@@ -3224,7 +3456,7 @@ class FindOneAndDeleteResponse extends $pb.GeneratedMessage {
     $3.Document? document,
     $core.bool? found,
   }) {
-    final result = create();
+    final result = FindOneAndDeleteResponse._();
     if (document != null) result.document = document;
     if (found != null) result.found = found;
     return result;
@@ -3234,17 +3466,17 @@ class FindOneAndDeleteResponse extends $pb.GeneratedMessage {
 
   factory FindOneAndDeleteResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      FindOneAndDeleteResponse()..mergeFromBuffer(data, registry);
   factory FindOneAndDeleteResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      FindOneAndDeleteResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'FindOneAndDeleteResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: FindOneAndDeleteResponse.$_createMessage)
     ..aOM<$3.Document>(1, _omitFieldNames ? '' : 'document',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOB(2, _omitFieldNames ? '' : 'found')
     ..hasRequiredFields = false;
 
@@ -3260,12 +3492,17 @@ class FindOneAndDeleteResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use FindOneAndDeleteResponse() / FindOneAndDeleteResponse.new instead')
   static FindOneAndDeleteResponse create() => FindOneAndDeleteResponse._();
+  static $pb.GeneratedMessage $_createMessage() => FindOneAndDeleteResponse._();
   @$core.override
-  FindOneAndDeleteResponse createEmptyInstance() => create();
+  FindOneAndDeleteResponse createEmptyInstance() =>
+      FindOneAndDeleteResponse._();
   @$core.pragma('dart2js:noInline')
   static FindOneAndDeleteResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<FindOneAndDeleteResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<FindOneAndDeleteResponse>(
+          FindOneAndDeleteResponse.$_createMessage);
   static FindOneAndDeleteResponse? _defaultInstance;
 
   /// The deleted document.
@@ -3297,7 +3534,7 @@ class BeginTransactionRequest extends $pb.GeneratedMessage {
     $8.TransactionOptions? options,
     $8.SessionOptions? sessionOptions,
   }) {
-    final result = create();
+    final result = BeginTransactionRequest._();
     if (options != null) result.options = options;
     if (sessionOptions != null) result.sessionOptions = sessionOptions;
     return result;
@@ -3307,19 +3544,19 @@ class BeginTransactionRequest extends $pb.GeneratedMessage {
 
   factory BeginTransactionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BeginTransactionRequest()..mergeFromBuffer(data, registry);
   factory BeginTransactionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BeginTransactionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BeginTransactionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BeginTransactionRequest.$_createMessage)
     ..aOM<$8.TransactionOptions>(1, _omitFieldNames ? '' : 'options',
-        subBuilder: $8.TransactionOptions.create)
+        subBuilder: $8.TransactionOptions.$_createMessage)
     ..aOM<$8.SessionOptions>(2, _omitFieldNames ? '' : 'sessionOptions',
-        subBuilder: $8.SessionOptions.create)
+        subBuilder: $8.SessionOptions.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3334,12 +3571,16 @@ class BeginTransactionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use BeginTransactionRequest() / BeginTransactionRequest.new instead')
   static BeginTransactionRequest create() => BeginTransactionRequest._();
+  static $pb.GeneratedMessage $_createMessage() => BeginTransactionRequest._();
   @$core.override
-  BeginTransactionRequest createEmptyInstance() => create();
+  BeginTransactionRequest createEmptyInstance() => BeginTransactionRequest._();
   @$core.pragma('dart2js:noInline')
   static BeginTransactionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BeginTransactionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<BeginTransactionRequest>(
+          BeginTransactionRequest.$_createMessage);
   static BeginTransactionRequest? _defaultInstance;
 
   /// Transaction options.
@@ -3372,7 +3613,7 @@ class BeginTransactionResponse extends $pb.GeneratedMessage {
   factory BeginTransactionResponse({
     $core.List<$core.int>? transaction,
   }) {
-    final result = create();
+    final result = BeginTransactionResponse._();
     if (transaction != null) result.transaction = transaction;
     return result;
   }
@@ -3381,15 +3622,15 @@ class BeginTransactionResponse extends $pb.GeneratedMessage {
 
   factory BeginTransactionResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      BeginTransactionResponse()..mergeFromBuffer(data, registry);
   factory BeginTransactionResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      BeginTransactionResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BeginTransactionResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: BeginTransactionResponse.$_createMessage)
     ..a<$core.List<$core.int>>(
         1, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -3406,12 +3647,17 @@ class BeginTransactionResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use BeginTransactionResponse() / BeginTransactionResponse.new instead')
   static BeginTransactionResponse create() => BeginTransactionResponse._();
+  static $pb.GeneratedMessage $_createMessage() => BeginTransactionResponse._();
   @$core.override
-  BeginTransactionResponse createEmptyInstance() => create();
+  BeginTransactionResponse createEmptyInstance() =>
+      BeginTransactionResponse._();
   @$core.pragma('dart2js:noInline')
   static BeginTransactionResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<BeginTransactionResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<BeginTransactionResponse>(
+          BeginTransactionResponse.$_createMessage);
   static BeginTransactionResponse? _defaultInstance;
 
   /// The transaction ID.
@@ -3430,7 +3676,7 @@ class CommitTransactionRequest extends $pb.GeneratedMessage {
   factory CommitTransactionRequest({
     $core.List<$core.int>? transaction,
   }) {
-    final result = create();
+    final result = CommitTransactionRequest._();
     if (transaction != null) result.transaction = transaction;
     return result;
   }
@@ -3439,15 +3685,15 @@ class CommitTransactionRequest extends $pb.GeneratedMessage {
 
   factory CommitTransactionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CommitTransactionRequest()..mergeFromBuffer(data, registry);
   factory CommitTransactionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CommitTransactionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CommitTransactionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CommitTransactionRequest.$_createMessage)
     ..a<$core.List<$core.int>>(
         1, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -3464,12 +3710,17 @@ class CommitTransactionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CommitTransactionRequest() / CommitTransactionRequest.new instead')
   static CommitTransactionRequest create() => CommitTransactionRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CommitTransactionRequest._();
   @$core.override
-  CommitTransactionRequest createEmptyInstance() => create();
+  CommitTransactionRequest createEmptyInstance() =>
+      CommitTransactionRequest._();
   @$core.pragma('dart2js:noInline')
   static CommitTransactionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CommitTransactionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CommitTransactionRequest>(
+          CommitTransactionRequest.$_createMessage);
   static CommitTransactionRequest? _defaultInstance;
 
   /// The transaction to commit.
@@ -3488,7 +3739,7 @@ class CommitTransactionResponse extends $pb.GeneratedMessage {
   factory CommitTransactionResponse({
     $6.Timestamp? commitTime,
   }) {
-    final result = create();
+    final result = CommitTransactionResponse._();
     if (commitTime != null) result.commitTime = commitTime;
     return result;
   }
@@ -3497,17 +3748,17 @@ class CommitTransactionResponse extends $pb.GeneratedMessage {
 
   factory CommitTransactionResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CommitTransactionResponse()..mergeFromBuffer(data, registry);
   factory CommitTransactionResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CommitTransactionResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CommitTransactionResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CommitTransactionResponse.$_createMessage)
     ..aOM<$6.Timestamp>(1, _omitFieldNames ? '' : 'commitTime',
-        subBuilder: $6.Timestamp.create)
+        subBuilder: $6.Timestamp.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3522,12 +3773,18 @@ class CommitTransactionResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CommitTransactionResponse() / CommitTransactionResponse.new instead')
   static CommitTransactionResponse create() => CommitTransactionResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CommitTransactionResponse._();
   @$core.override
-  CommitTransactionResponse createEmptyInstance() => create();
+  CommitTransactionResponse createEmptyInstance() =>
+      CommitTransactionResponse._();
   @$core.pragma('dart2js:noInline')
   static CommitTransactionResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CommitTransactionResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<CommitTransactionResponse>(
+          CommitTransactionResponse.$_createMessage);
   static CommitTransactionResponse? _defaultInstance;
 
   /// The commit time.
@@ -3548,7 +3805,7 @@ class AbortTransactionRequest extends $pb.GeneratedMessage {
   factory AbortTransactionRequest({
     $core.List<$core.int>? transaction,
   }) {
-    final result = create();
+    final result = AbortTransactionRequest._();
     if (transaction != null) result.transaction = transaction;
     return result;
   }
@@ -3557,15 +3814,15 @@ class AbortTransactionRequest extends $pb.GeneratedMessage {
 
   factory AbortTransactionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AbortTransactionRequest()..mergeFromBuffer(data, registry);
   factory AbortTransactionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AbortTransactionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AbortTransactionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: AbortTransactionRequest.$_createMessage)
     ..a<$core.List<$core.int>>(
         1, _omitFieldNames ? '' : 'transaction', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -3582,12 +3839,16 @@ class AbortTransactionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AbortTransactionRequest() / AbortTransactionRequest.new instead')
   static AbortTransactionRequest create() => AbortTransactionRequest._();
+  static $pb.GeneratedMessage $_createMessage() => AbortTransactionRequest._();
   @$core.override
-  AbortTransactionRequest createEmptyInstance() => create();
+  AbortTransactionRequest createEmptyInstance() => AbortTransactionRequest._();
   @$core.pragma('dart2js:noInline')
   static AbortTransactionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AbortTransactionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<AbortTransactionRequest>(
+          AbortTransactionRequest.$_createMessage);
   static AbortTransactionRequest? _defaultInstance;
 
   /// The transaction to abort.
@@ -3603,21 +3864,21 @@ class AbortTransactionRequest extends $pb.GeneratedMessage {
 
 /// Response for AbortTransaction.
 class AbortTransactionResponse extends $pb.GeneratedMessage {
-  factory AbortTransactionResponse() => create();
+  factory AbortTransactionResponse() => AbortTransactionResponse._();
 
   AbortTransactionResponse._();
 
   factory AbortTransactionResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      AbortTransactionResponse()..mergeFromBuffer(data, registry);
   factory AbortTransactionResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      AbortTransactionResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'AbortTransactionResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: AbortTransactionResponse.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3632,12 +3893,17 @@ class AbortTransactionResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AbortTransactionResponse() / AbortTransactionResponse.new instead')
   static AbortTransactionResponse create() => AbortTransactionResponse._();
+  static $pb.GeneratedMessage $_createMessage() => AbortTransactionResponse._();
   @$core.override
-  AbortTransactionResponse createEmptyInstance() => create();
+  AbortTransactionResponse createEmptyInstance() =>
+      AbortTransactionResponse._();
   @$core.pragma('dart2js:noInline')
   static AbortTransactionResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<AbortTransactionResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<AbortTransactionResponse>(
+          AbortTransactionResponse.$_createMessage);
   static AbortTransactionResponse? _defaultInstance;
 }
 
@@ -3649,7 +3915,7 @@ class WatchRequest extends $pb.GeneratedMessage {
     $core.Iterable<$7.PipelineStage>? pipeline,
     ChangeStreamOptions? options,
   }) {
-    final result = create();
+    final result = WatchRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (pipeline != null) result.pipeline.addAll(pipeline);
@@ -3661,21 +3927,21 @@ class WatchRequest extends $pb.GeneratedMessage {
 
   factory WatchRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      WatchRequest()..mergeFromBuffer(data, registry);
   factory WatchRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      WatchRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'WatchRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: WatchRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..pPM<$7.PipelineStage>(3, _omitFieldNames ? '' : 'pipeline',
-        subBuilder: $7.PipelineStage.create)
+        subBuilder: $7.PipelineStage.$_createMessage)
     ..aOM<ChangeStreamOptions>(4, _omitFieldNames ? '' : 'options',
-        subBuilder: ChangeStreamOptions.create)
+        subBuilder: ChangeStreamOptions.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3689,12 +3955,15 @@ class WatchRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use WatchRequest() / WatchRequest.new instead')
   static WatchRequest create() => WatchRequest._();
+  static $pb.GeneratedMessage $_createMessage() => WatchRequest._();
   @$core.override
-  WatchRequest createEmptyInstance() => create();
+  WatchRequest createEmptyInstance() => WatchRequest._();
   @$core.pragma('dart2js:noInline')
-  static WatchRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<WatchRequest>(create);
+  static WatchRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<WatchRequest>(
+          WatchRequest.$_createMessage);
   static WatchRequest? _defaultInstance;
 
   /// The database name.
@@ -3741,7 +4010,7 @@ class WatchDatabaseRequest extends $pb.GeneratedMessage {
     $core.Iterable<$7.PipelineStage>? pipeline,
     ChangeStreamOptions? options,
   }) {
-    final result = create();
+    final result = WatchDatabaseRequest._();
     if (database != null) result.database = database;
     if (pipeline != null) result.pipeline.addAll(pipeline);
     if (options != null) result.options = options;
@@ -3752,20 +4021,20 @@ class WatchDatabaseRequest extends $pb.GeneratedMessage {
 
   factory WatchDatabaseRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      WatchDatabaseRequest()..mergeFromBuffer(data, registry);
   factory WatchDatabaseRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      WatchDatabaseRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'WatchDatabaseRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: WatchDatabaseRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..pPM<$7.PipelineStage>(2, _omitFieldNames ? '' : 'pipeline',
-        subBuilder: $7.PipelineStage.create)
+        subBuilder: $7.PipelineStage.$_createMessage)
     ..aOM<ChangeStreamOptions>(3, _omitFieldNames ? '' : 'options',
-        subBuilder: ChangeStreamOptions.create)
+        subBuilder: ChangeStreamOptions.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3779,12 +4048,16 @@ class WatchDatabaseRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use WatchDatabaseRequest() / WatchDatabaseRequest.new instead')
   static WatchDatabaseRequest create() => WatchDatabaseRequest._();
+  static $pb.GeneratedMessage $_createMessage() => WatchDatabaseRequest._();
   @$core.override
-  WatchDatabaseRequest createEmptyInstance() => create();
+  WatchDatabaseRequest createEmptyInstance() => WatchDatabaseRequest._();
   @$core.pragma('dart2js:noInline')
   static WatchDatabaseRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<WatchDatabaseRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<WatchDatabaseRequest>(
+          WatchDatabaseRequest.$_createMessage);
   static WatchDatabaseRequest? _defaultInstance;
 
   /// The database name.
@@ -3826,7 +4099,7 @@ class ChangeStreamOptions extends $pb.GeneratedMessage {
     $fixnum.Int64? maxAwaitTimeMs,
     $4.Collation? collation,
   }) {
-    final result = create();
+    final result = ChangeStreamOptions._();
     if (fullDocument != null) result.fullDocument = fullDocument;
     if (fullDocumentBeforeChange != null)
       result.fullDocumentBeforeChange = fullDocumentBeforeChange;
@@ -3844,15 +4117,15 @@ class ChangeStreamOptions extends $pb.GeneratedMessage {
 
   factory ChangeStreamOptions.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChangeStreamOptions()..mergeFromBuffer(data, registry);
   factory ChangeStreamOptions.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChangeStreamOptions()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChangeStreamOptions',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChangeStreamOptions.$_createMessage)
     ..aE<FullDocument>(1, _omitFieldNames ? '' : 'fullDocument',
         enumValues: FullDocument.values)
     ..aE<FullDocumentBeforeChange>(
@@ -3863,11 +4136,11 @@ class ChangeStreamOptions extends $pb.GeneratedMessage {
     ..a<$core.List<$core.int>>(
         4, _omitFieldNames ? '' : 'startAfter', $pb.PbFieldType.OY)
     ..aOM<$6.Timestamp>(5, _omitFieldNames ? '' : 'startAtOperationTime',
-        subBuilder: $6.Timestamp.create)
+        subBuilder: $6.Timestamp.$_createMessage)
     ..aI(6, _omitFieldNames ? '' : 'batchSize')
     ..aInt64(7, _omitFieldNames ? '' : 'maxAwaitTimeMs')
     ..aOM<$4.Collation>(8, _omitFieldNames ? '' : 'collation',
-        subBuilder: $4.Collation.create)
+        subBuilder: $4.Collation.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3881,12 +4154,16 @@ class ChangeStreamOptions extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use ChangeStreamOptions() / ChangeStreamOptions.new instead')
   static ChangeStreamOptions create() => ChangeStreamOptions._();
+  static $pb.GeneratedMessage $_createMessage() => ChangeStreamOptions._();
   @$core.override
-  ChangeStreamOptions createEmptyInstance() => create();
+  ChangeStreamOptions createEmptyInstance() => ChangeStreamOptions._();
   @$core.pragma('dart2js:noInline')
   static ChangeStreamOptions getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChangeStreamOptions>(create);
+      $pb.GeneratedMessage.$_defaultFor<ChangeStreamOptions>(
+          ChangeStreamOptions.$_createMessage);
   static ChangeStreamOptions? _defaultInstance;
 
   /// Include full document for update events.
@@ -3981,7 +4258,7 @@ class WatchResponse extends $pb.GeneratedMessage {
     ChangeEvent? event,
     $core.List<$core.int>? resumeToken,
   }) {
-    final result = create();
+    final result = WatchResponse._();
     if (event != null) result.event = event;
     if (resumeToken != null) result.resumeToken = resumeToken;
     return result;
@@ -3991,17 +4268,17 @@ class WatchResponse extends $pb.GeneratedMessage {
 
   factory WatchResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      WatchResponse()..mergeFromBuffer(data, registry);
   factory WatchResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      WatchResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'WatchResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: WatchResponse.$_createMessage)
     ..aOM<ChangeEvent>(1, _omitFieldNames ? '' : 'event',
-        subBuilder: ChangeEvent.create)
+        subBuilder: ChangeEvent.$_createMessage)
     ..a<$core.List<$core.int>>(
         2, _omitFieldNames ? '' : 'resumeToken', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -4017,12 +4294,15 @@ class WatchResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use WatchResponse() / WatchResponse.new instead')
   static WatchResponse create() => WatchResponse._();
+  static $pb.GeneratedMessage $_createMessage() => WatchResponse._();
   @$core.override
-  WatchResponse createEmptyInstance() => create();
+  WatchResponse createEmptyInstance() => WatchResponse._();
   @$core.pragma('dart2js:noInline')
-  static WatchResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<WatchResponse>(create);
+  static WatchResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<WatchResponse>(
+          WatchResponse.$_createMessage);
   static WatchResponse? _defaultInstance;
 
   /// The change event.
@@ -4062,7 +4342,7 @@ class ChangeEvent extends $pb.GeneratedMessage {
     $fixnum.Int64? txnNumber,
     $core.List<$core.int>? lsid,
   }) {
-    final result = create();
+    final result = ChangeEvent._();
     if (operationType != null) result.operationType = operationType;
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
@@ -4081,29 +4361,29 @@ class ChangeEvent extends $pb.GeneratedMessage {
 
   factory ChangeEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ChangeEvent()..mergeFromBuffer(data, registry);
   factory ChangeEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ChangeEvent()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ChangeEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ChangeEvent.$_createMessage)
     ..aE<ChangeEventType>(1, _omitFieldNames ? '' : 'operationType',
         enumValues: ChangeEventType.values)
     ..aOS(2, _omitFieldNames ? '' : 'database')
     ..aOS(3, _omitFieldNames ? '' : 'collection')
     ..aOM<$2.ObjectId>(4, _omitFieldNames ? '' : 'documentKey',
-        subBuilder: $2.ObjectId.create)
+        subBuilder: $2.ObjectId.$_createMessage)
     ..aOM<$3.Document>(5, _omitFieldNames ? '' : 'fullDocument',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOM<$3.Document>(6, _omitFieldNames ? '' : 'fullDocumentBeforeChange',
-        subBuilder: $3.Document.create)
+        subBuilder: $3.Document.$_createMessage)
     ..aOM<UpdateDescription>(7, _omitFieldNames ? '' : 'updateDescription',
-        subBuilder: UpdateDescription.create)
+        subBuilder: UpdateDescription.$_createMessage)
     ..aOM<$6.Timestamp>(8, _omitFieldNames ? '' : 'clusterTime',
-        subBuilder: $6.Timestamp.create)
+        subBuilder: $6.Timestamp.$_createMessage)
     ..aInt64(9, _omitFieldNames ? '' : 'txnNumber')
     ..a<$core.List<$core.int>>(
         10, _omitFieldNames ? '' : 'lsid', $pb.PbFieldType.OY)
@@ -4120,12 +4400,15 @@ class ChangeEvent extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ChangeEvent() / ChangeEvent.new instead')
   static ChangeEvent create() => ChangeEvent._();
+  static $pb.GeneratedMessage $_createMessage() => ChangeEvent._();
   @$core.override
-  ChangeEvent createEmptyInstance() => create();
+  ChangeEvent createEmptyInstance() => ChangeEvent._();
   @$core.pragma('dart2js:noInline')
-  static ChangeEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ChangeEvent>(create);
+  static ChangeEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ChangeEvent>(
+          ChangeEvent.$_createMessage);
   static ChangeEvent? _defaultInstance;
 
   /// The type of change.
@@ -4246,7 +4529,7 @@ class UpdateDescription extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? removedFields,
     $core.Iterable<TruncatedArray>? truncatedArrays,
   }) {
-    final result = create();
+    final result = UpdateDescription._();
     if (updatedFields != null) result.updatedFields = updatedFields;
     if (removedFields != null) result.removedFields.addAll(removedFields);
     if (truncatedArrays != null) result.truncatedArrays.addAll(truncatedArrays);
@@ -4257,20 +4540,20 @@ class UpdateDescription extends $pb.GeneratedMessage {
 
   factory UpdateDescription.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      UpdateDescription()..mergeFromBuffer(data, registry);
   factory UpdateDescription.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      UpdateDescription()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'UpdateDescription',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: UpdateDescription.$_createMessage)
     ..aOM<$2.MapValue>(1, _omitFieldNames ? '' : 'updatedFields',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..pPS(2, _omitFieldNames ? '' : 'removedFields')
     ..pPM<TruncatedArray>(3, _omitFieldNames ? '' : 'truncatedArrays',
-        subBuilder: TruncatedArray.create)
+        subBuilder: TruncatedArray.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4284,12 +4567,15 @@ class UpdateDescription extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use UpdateDescription() / UpdateDescription.new instead')
   static UpdateDescription create() => UpdateDescription._();
+  static $pb.GeneratedMessage $_createMessage() => UpdateDescription._();
   @$core.override
-  UpdateDescription createEmptyInstance() => create();
+  UpdateDescription createEmptyInstance() => UpdateDescription._();
   @$core.pragma('dart2js:noInline')
-  static UpdateDescription getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<UpdateDescription>(create);
+  static UpdateDescription getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UpdateDescription>(
+          UpdateDescription.$_createMessage);
   static UpdateDescription? _defaultInstance;
 
   /// Fields that were updated.
@@ -4319,7 +4605,7 @@ class TruncatedArray extends $pb.GeneratedMessage {
     $core.String? field_1,
     $core.int? newSize,
   }) {
-    final result = create();
+    final result = TruncatedArray._();
     if (field_1 != null) result.field_1 = field_1;
     if (newSize != null) result.newSize = newSize;
     return result;
@@ -4329,15 +4615,15 @@ class TruncatedArray extends $pb.GeneratedMessage {
 
   factory TruncatedArray.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TruncatedArray()..mergeFromBuffer(data, registry);
   factory TruncatedArray.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TruncatedArray()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TruncatedArray',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: TruncatedArray.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aI(2, _omitFieldNames ? '' : 'newSize')
     ..hasRequiredFields = false;
@@ -4353,12 +4639,15 @@ class TruncatedArray extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TruncatedArray() / TruncatedArray.new instead')
   static TruncatedArray create() => TruncatedArray._();
+  static $pb.GeneratedMessage $_createMessage() => TruncatedArray._();
   @$core.override
-  TruncatedArray createEmptyInstance() => create();
+  TruncatedArray createEmptyInstance() => TruncatedArray._();
   @$core.pragma('dart2js:noInline')
-  static TruncatedArray getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TruncatedArray>(create);
+  static TruncatedArray getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TruncatedArray>(
+          TruncatedArray.$_createMessage);
   static TruncatedArray? _defaultInstance;
 
   /// The field path.
@@ -4389,7 +4678,7 @@ class ListCollectionsRequest extends $pb.GeneratedMessage {
     $core.String? nameFilter,
     $core.bool? includeSystem,
   }) {
-    final result = create();
+    final result = ListCollectionsRequest._();
     if (database != null) result.database = database;
     if (nameFilter != null) result.nameFilter = nameFilter;
     if (includeSystem != null) result.includeSystem = includeSystem;
@@ -4400,15 +4689,15 @@ class ListCollectionsRequest extends $pb.GeneratedMessage {
 
   factory ListCollectionsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ListCollectionsRequest()..mergeFromBuffer(data, registry);
   factory ListCollectionsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ListCollectionsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ListCollectionsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ListCollectionsRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'nameFilter')
     ..aOB(3, _omitFieldNames ? '' : 'includeSystem')
@@ -4426,12 +4715,16 @@ class ListCollectionsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListCollectionsRequest() / ListCollectionsRequest.new instead')
   static ListCollectionsRequest create() => ListCollectionsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ListCollectionsRequest._();
   @$core.override
-  ListCollectionsRequest createEmptyInstance() => create();
+  ListCollectionsRequest createEmptyInstance() => ListCollectionsRequest._();
   @$core.pragma('dart2js:noInline')
   static ListCollectionsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ListCollectionsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ListCollectionsRequest>(
+          ListCollectionsRequest.$_createMessage);
   static ListCollectionsRequest? _defaultInstance;
 
   /// The database name.
@@ -4470,7 +4763,7 @@ class ListCollectionsResponse extends $pb.GeneratedMessage {
   factory ListCollectionsResponse({
     $core.Iterable<CollectionInfo>? collections,
   }) {
-    final result = create();
+    final result = ListCollectionsResponse._();
     if (collections != null) result.collections.addAll(collections);
     return result;
   }
@@ -4479,17 +4772,17 @@ class ListCollectionsResponse extends $pb.GeneratedMessage {
 
   factory ListCollectionsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ListCollectionsResponse()..mergeFromBuffer(data, registry);
   factory ListCollectionsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ListCollectionsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ListCollectionsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ListCollectionsResponse.$_createMessage)
     ..pPM<CollectionInfo>(1, _omitFieldNames ? '' : 'collections',
-        subBuilder: CollectionInfo.create)
+        subBuilder: CollectionInfo.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4504,12 +4797,16 @@ class ListCollectionsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListCollectionsResponse() / ListCollectionsResponse.new instead')
   static ListCollectionsResponse create() => ListCollectionsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ListCollectionsResponse._();
   @$core.override
-  ListCollectionsResponse createEmptyInstance() => create();
+  ListCollectionsResponse createEmptyInstance() => ListCollectionsResponse._();
   @$core.pragma('dart2js:noInline')
   static ListCollectionsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ListCollectionsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ListCollectionsResponse>(
+          ListCollectionsResponse.$_createMessage);
   static ListCollectionsResponse? _defaultInstance;
 
   /// The collections.
@@ -4525,7 +4822,7 @@ class CollectionInfo extends $pb.GeneratedMessage {
     CollectionOptions? options,
     CollectionIndexInfo? indexInfo,
   }) {
-    final result = create();
+    final result = CollectionInfo._();
     if (name != null) result.name = name;
     if (type != null) result.type = type;
     if (options != null) result.options = options;
@@ -4537,21 +4834,21 @@ class CollectionInfo extends $pb.GeneratedMessage {
 
   factory CollectionInfo.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CollectionInfo()..mergeFromBuffer(data, registry);
   factory CollectionInfo.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CollectionInfo()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CollectionInfo',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CollectionInfo.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aOS(2, _omitFieldNames ? '' : 'type')
     ..aOM<CollectionOptions>(3, _omitFieldNames ? '' : 'options',
-        subBuilder: CollectionOptions.create)
+        subBuilder: CollectionOptions.$_createMessage)
     ..aOM<CollectionIndexInfo>(4, _omitFieldNames ? '' : 'indexInfo',
-        subBuilder: CollectionIndexInfo.create)
+        subBuilder: CollectionIndexInfo.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4565,12 +4862,15 @@ class CollectionInfo extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use CollectionInfo() / CollectionInfo.new instead')
   static CollectionInfo create() => CollectionInfo._();
+  static $pb.GeneratedMessage $_createMessage() => CollectionInfo._();
   @$core.override
-  CollectionInfo createEmptyInstance() => create();
+  CollectionInfo createEmptyInstance() => CollectionInfo._();
   @$core.pragma('dart2js:noInline')
-  static CollectionInfo getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CollectionInfo>(create);
+  static CollectionInfo getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<CollectionInfo>(
+          CollectionInfo.$_createMessage);
   static CollectionInfo? _defaultInstance;
 
   /// The collection name.
@@ -4631,7 +4931,7 @@ class CollectionOptions extends $pb.GeneratedMessage {
     TimeSeriesOptions? timeSeries,
     $fixnum.Int64? expireAfterSeconds,
   }) {
-    final result = create();
+    final result = CollectionOptions._();
     if (capped != null) result.capped = capped;
     if (size != null) result.size = size;
     if (max != null) result.max = max;
@@ -4649,26 +4949,26 @@ class CollectionOptions extends $pb.GeneratedMessage {
 
   factory CollectionOptions.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CollectionOptions()..mergeFromBuffer(data, registry);
   factory CollectionOptions.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CollectionOptions()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CollectionOptions',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CollectionOptions.$_createMessage)
     ..aOB(1, _omitFieldNames ? '' : 'capped')
     ..aInt64(2, _omitFieldNames ? '' : 'size')
     ..aInt64(3, _omitFieldNames ? '' : 'max')
     ..aOM<$2.MapValue>(4, _omitFieldNames ? '' : 'validator',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..aOS(5, _omitFieldNames ? '' : 'validationLevel')
     ..aOS(6, _omitFieldNames ? '' : 'validationAction')
     ..aOM<$4.Collation>(7, _omitFieldNames ? '' : 'collation',
-        subBuilder: $4.Collation.create)
+        subBuilder: $4.Collation.$_createMessage)
     ..aOM<TimeSeriesOptions>(8, _omitFieldNames ? '' : 'timeSeries',
-        subBuilder: TimeSeriesOptions.create)
+        subBuilder: TimeSeriesOptions.$_createMessage)
     ..aInt64(9, _omitFieldNames ? '' : 'expireAfterSeconds')
     ..hasRequiredFields = false;
 
@@ -4683,12 +4983,15 @@ class CollectionOptions extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use CollectionOptions() / CollectionOptions.new instead')
   static CollectionOptions create() => CollectionOptions._();
+  static $pb.GeneratedMessage $_createMessage() => CollectionOptions._();
   @$core.override
-  CollectionOptions createEmptyInstance() => create();
+  CollectionOptions createEmptyInstance() => CollectionOptions._();
   @$core.pragma('dart2js:noInline')
-  static CollectionOptions getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CollectionOptions>(create);
+  static CollectionOptions getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<CollectionOptions>(
+          CollectionOptions.$_createMessage);
   static CollectionOptions? _defaultInstance;
 
   /// Whether the collection is capped.
@@ -4797,7 +5100,7 @@ class TimeSeriesOptions extends $pb.GeneratedMessage {
     $fixnum.Int64? bucketMaxSpanSeconds,
     $fixnum.Int64? bucketRoundingSeconds,
   }) {
-    final result = create();
+    final result = TimeSeriesOptions._();
     if (timeField != null) result.timeField = timeField;
     if (metaField != null) result.metaField = metaField;
     if (granularity != null) result.granularity = granularity;
@@ -4812,15 +5115,15 @@ class TimeSeriesOptions extends $pb.GeneratedMessage {
 
   factory TimeSeriesOptions.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TimeSeriesOptions()..mergeFromBuffer(data, registry);
   factory TimeSeriesOptions.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TimeSeriesOptions()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TimeSeriesOptions',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: TimeSeriesOptions.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'timeField')
     ..aOS(2, _omitFieldNames ? '' : 'metaField')
     ..aOS(3, _omitFieldNames ? '' : 'granularity')
@@ -4839,12 +5142,15 @@ class TimeSeriesOptions extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TimeSeriesOptions() / TimeSeriesOptions.new instead')
   static TimeSeriesOptions create() => TimeSeriesOptions._();
+  static $pb.GeneratedMessage $_createMessage() => TimeSeriesOptions._();
   @$core.override
-  TimeSeriesOptions createEmptyInstance() => create();
+  TimeSeriesOptions createEmptyInstance() => TimeSeriesOptions._();
   @$core.pragma('dart2js:noInline')
-  static TimeSeriesOptions getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TimeSeriesOptions>(create);
+  static TimeSeriesOptions getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TimeSeriesOptions>(
+          TimeSeriesOptions.$_createMessage);
   static TimeSeriesOptions? _defaultInstance;
 
   /// The time field.
@@ -4904,7 +5210,7 @@ class CollectionIndexInfo extends $pb.GeneratedMessage {
     $core.int? indexCount,
     $fixnum.Int64? totalIndexSize,
   }) {
-    final result = create();
+    final result = CollectionIndexInfo._();
     if (indexCount != null) result.indexCount = indexCount;
     if (totalIndexSize != null) result.totalIndexSize = totalIndexSize;
     return result;
@@ -4914,15 +5220,15 @@ class CollectionIndexInfo extends $pb.GeneratedMessage {
 
   factory CollectionIndexInfo.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CollectionIndexInfo()..mergeFromBuffer(data, registry);
   factory CollectionIndexInfo.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CollectionIndexInfo()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CollectionIndexInfo',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CollectionIndexInfo.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'indexCount')
     ..aInt64(2, _omitFieldNames ? '' : 'totalIndexSize')
     ..hasRequiredFields = false;
@@ -4938,12 +5244,16 @@ class CollectionIndexInfo extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use CollectionIndexInfo() / CollectionIndexInfo.new instead')
   static CollectionIndexInfo create() => CollectionIndexInfo._();
+  static $pb.GeneratedMessage $_createMessage() => CollectionIndexInfo._();
   @$core.override
-  CollectionIndexInfo createEmptyInstance() => create();
+  CollectionIndexInfo createEmptyInstance() => CollectionIndexInfo._();
   @$core.pragma('dart2js:noInline')
   static CollectionIndexInfo getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CollectionIndexInfo>(create);
+      $pb.GeneratedMessage.$_defaultFor<CollectionIndexInfo>(
+          CollectionIndexInfo.$_createMessage);
   static CollectionIndexInfo? _defaultInstance;
 
   /// Number of indexes.
@@ -4974,7 +5284,7 @@ class CreateCollectionRequest extends $pb.GeneratedMessage {
     $core.String? collection,
     CollectionOptions? options,
   }) {
-    final result = create();
+    final result = CreateCollectionRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (options != null) result.options = options;
@@ -4985,19 +5295,19 @@ class CreateCollectionRequest extends $pb.GeneratedMessage {
 
   factory CreateCollectionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateCollectionRequest()..mergeFromBuffer(data, registry);
   factory CreateCollectionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateCollectionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateCollectionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateCollectionRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOM<CollectionOptions>(3, _omitFieldNames ? '' : 'options',
-        subBuilder: CollectionOptions.create)
+        subBuilder: CollectionOptions.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5012,12 +5322,16 @@ class CreateCollectionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateCollectionRequest() / CreateCollectionRequest.new instead')
   static CreateCollectionRequest create() => CreateCollectionRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CreateCollectionRequest._();
   @$core.override
-  CreateCollectionRequest createEmptyInstance() => create();
+  CreateCollectionRequest createEmptyInstance() => CreateCollectionRequest._();
   @$core.pragma('dart2js:noInline')
   static CreateCollectionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateCollectionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateCollectionRequest>(
+          CreateCollectionRequest.$_createMessage);
   static CreateCollectionRequest? _defaultInstance;
 
   /// The database name.
@@ -5059,7 +5373,7 @@ class DropCollectionRequest extends $pb.GeneratedMessage {
     $core.String? database,
     $core.String? collection,
   }) {
-    final result = create();
+    final result = DropCollectionRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     return result;
@@ -5069,15 +5383,15 @@ class DropCollectionRequest extends $pb.GeneratedMessage {
 
   factory DropCollectionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DropCollectionRequest()..mergeFromBuffer(data, registry);
   factory DropCollectionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DropCollectionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DropCollectionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DropCollectionRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..hasRequiredFields = false;
@@ -5094,12 +5408,16 @@ class DropCollectionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DropCollectionRequest() / DropCollectionRequest.new instead')
   static DropCollectionRequest create() => DropCollectionRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DropCollectionRequest._();
   @$core.override
-  DropCollectionRequest createEmptyInstance() => create();
+  DropCollectionRequest createEmptyInstance() => DropCollectionRequest._();
   @$core.pragma('dart2js:noInline')
   static DropCollectionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DropCollectionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<DropCollectionRequest>(
+          DropCollectionRequest.$_createMessage);
   static DropCollectionRequest? _defaultInstance;
 
   /// The database name.
@@ -5131,7 +5449,7 @@ class RenameCollectionRequest extends $pb.GeneratedMessage {
     $core.String? newName,
     $core.bool? dropTarget,
   }) {
-    final result = create();
+    final result = RenameCollectionRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (newName != null) result.newName = newName;
@@ -5143,15 +5461,15 @@ class RenameCollectionRequest extends $pb.GeneratedMessage {
 
   factory RenameCollectionRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      RenameCollectionRequest()..mergeFromBuffer(data, registry);
   factory RenameCollectionRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      RenameCollectionRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'RenameCollectionRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: RenameCollectionRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOS(3, _omitFieldNames ? '' : 'newName')
@@ -5170,12 +5488,16 @@ class RenameCollectionRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RenameCollectionRequest() / RenameCollectionRequest.new instead')
   static RenameCollectionRequest create() => RenameCollectionRequest._();
+  static $pb.GeneratedMessage $_createMessage() => RenameCollectionRequest._();
   @$core.override
-  RenameCollectionRequest createEmptyInstance() => create();
+  RenameCollectionRequest createEmptyInstance() => RenameCollectionRequest._();
   @$core.pragma('dart2js:noInline')
   static RenameCollectionRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<RenameCollectionRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<RenameCollectionRequest>(
+          RenameCollectionRequest.$_createMessage);
   static RenameCollectionRequest? _defaultInstance;
 
   /// The database name.
@@ -5225,7 +5547,7 @@ class ListIndexesRequest extends $pb.GeneratedMessage {
     $core.String? database,
     $core.String? collection,
   }) {
-    final result = create();
+    final result = ListIndexesRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     return result;
@@ -5235,15 +5557,15 @@ class ListIndexesRequest extends $pb.GeneratedMessage {
 
   factory ListIndexesRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ListIndexesRequest()..mergeFromBuffer(data, registry);
   factory ListIndexesRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ListIndexesRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ListIndexesRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ListIndexesRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..hasRequiredFields = false;
@@ -5259,12 +5581,15 @@ class ListIndexesRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ListIndexesRequest() / ListIndexesRequest.new instead')
   static ListIndexesRequest create() => ListIndexesRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ListIndexesRequest._();
   @$core.override
-  ListIndexesRequest createEmptyInstance() => create();
+  ListIndexesRequest createEmptyInstance() => ListIndexesRequest._();
   @$core.pragma('dart2js:noInline')
   static ListIndexesRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ListIndexesRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ListIndexesRequest>(
+          ListIndexesRequest.$_createMessage);
   static ListIndexesRequest? _defaultInstance;
 
   /// The database name.
@@ -5293,7 +5618,7 @@ class ListIndexesResponse extends $pb.GeneratedMessage {
   factory ListIndexesResponse({
     $core.Iterable<IndexInfo>? indexes,
   }) {
-    final result = create();
+    final result = ListIndexesResponse._();
     if (indexes != null) result.indexes.addAll(indexes);
     return result;
   }
@@ -5302,17 +5627,17 @@ class ListIndexesResponse extends $pb.GeneratedMessage {
 
   factory ListIndexesResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ListIndexesResponse()..mergeFromBuffer(data, registry);
   factory ListIndexesResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ListIndexesResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ListIndexesResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ListIndexesResponse.$_createMessage)
     ..pPM<IndexInfo>(1, _omitFieldNames ? '' : 'indexes',
-        subBuilder: IndexInfo.create)
+        subBuilder: IndexInfo.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5326,12 +5651,16 @@ class ListIndexesResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use ListIndexesResponse() / ListIndexesResponse.new instead')
   static ListIndexesResponse create() => ListIndexesResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ListIndexesResponse._();
   @$core.override
-  ListIndexesResponse createEmptyInstance() => create();
+  ListIndexesResponse createEmptyInstance() => ListIndexesResponse._();
   @$core.pragma('dart2js:noInline')
   static ListIndexesResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ListIndexesResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ListIndexesResponse>(
+          ListIndexesResponse.$_createMessage);
   static ListIndexesResponse? _defaultInstance;
 
   /// The indexes.
@@ -5356,7 +5685,7 @@ class IndexInfo extends $pb.GeneratedMessage {
     $core.bool? geo2dSphere,
     $core.bool? hashed,
   }) {
-    final result = create();
+    final result = IndexInfo._();
     if (name != null) result.name = name;
     if (keys != null) result.keys.addAll(keys);
     if (unique != null) result.unique = unique;
@@ -5379,27 +5708,27 @@ class IndexInfo extends $pb.GeneratedMessage {
 
   factory IndexInfo.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      IndexInfo()..mergeFromBuffer(data, registry);
   factory IndexInfo.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      IndexInfo()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'IndexInfo',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: IndexInfo.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..pPM<IndexKey>(2, _omitFieldNames ? '' : 'keys',
-        subBuilder: IndexKey.create)
+        subBuilder: IndexKey.$_createMessage)
     ..aOB(3, _omitFieldNames ? '' : 'unique')
     ..aOB(4, _omitFieldNames ? '' : 'sparse')
     ..aOB(5, _omitFieldNames ? '' : 'partial')
     ..aOM<$2.MapValue>(6, _omitFieldNames ? '' : 'partialFilterExpression',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..aInt64(7, _omitFieldNames ? '' : 'expireAfterSeconds')
     ..aInt64(8, _omitFieldNames ? '' : 'size')
     ..aOM<$4.Collation>(9, _omitFieldNames ? '' : 'collation',
-        subBuilder: $4.Collation.create)
+        subBuilder: $4.Collation.$_createMessage)
     ..aI(10, _omitFieldNames ? '' : 'version')
     ..aOB(11, _omitFieldNames ? '' : 'text')
     ..aOB(12, _omitFieldNames ? '' : 'geo2dSphere', protoName: 'geo_2d_sphere')
@@ -5416,12 +5745,14 @@ class IndexInfo extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use IndexInfo() / IndexInfo.new instead')
   static IndexInfo create() => IndexInfo._();
+  static $pb.GeneratedMessage $_createMessage() => IndexInfo._();
   @$core.override
-  IndexInfo createEmptyInstance() => create();
+  IndexInfo createEmptyInstance() => IndexInfo._();
   @$core.pragma('dart2js:noInline')
-  static IndexInfo getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<IndexInfo>(create);
+  static IndexInfo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<IndexInfo>(IndexInfo.$_createMessage);
   static IndexInfo? _defaultInstance;
 
   /// The index name.
@@ -5562,7 +5893,7 @@ class IndexKey extends $pb.GeneratedMessage {
     $3.SortDirection? direction,
     $core.String? type,
   }) {
-    final result = create();
+    final result = IndexKey._();
     if (field_1 != null) result.field_1 = field_1;
     if (direction != null) result.direction = direction;
     if (type != null) result.type = type;
@@ -5573,10 +5904,10 @@ class IndexKey extends $pb.GeneratedMessage {
 
   factory IndexKey.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      IndexKey()..mergeFromBuffer(data, registry);
   factory IndexKey.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      IndexKey()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, IndexKey_KeyType> _IndexKey_KeyTypeByTag = {
     2: IndexKey_KeyType.direction,
@@ -5586,7 +5917,7 @@ class IndexKey extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'IndexKey',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: IndexKey.$_createMessage)
     ..oo(0, [2, 3])
     ..aOS(1, _omitFieldNames ? '' : 'field')
     ..aE<$3.SortDirection>(2, _omitFieldNames ? '' : 'direction',
@@ -5604,12 +5935,14 @@ class IndexKey extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use IndexKey() / IndexKey.new instead')
   static IndexKey create() => IndexKey._();
+  static $pb.GeneratedMessage $_createMessage() => IndexKey._();
   @$core.override
-  IndexKey createEmptyInstance() => create();
+  IndexKey createEmptyInstance() => IndexKey._();
   @$core.pragma('dart2js:noInline')
-  static IndexKey getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<IndexKey>(create);
+  static IndexKey getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<IndexKey>(IndexKey.$_createMessage);
   static IndexKey? _defaultInstance;
 
   @$pb.TagNumber(2)
@@ -5658,7 +5991,7 @@ class CreateIndexRequest extends $pb.GeneratedMessage {
     $core.Iterable<IndexKey>? keys,
     IndexOptions? options,
   }) {
-    final result = create();
+    final result = CreateIndexRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (keys != null) result.keys.addAll(keys);
@@ -5670,21 +6003,21 @@ class CreateIndexRequest extends $pb.GeneratedMessage {
 
   factory CreateIndexRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateIndexRequest()..mergeFromBuffer(data, registry);
   factory CreateIndexRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateIndexRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateIndexRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateIndexRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..pPM<IndexKey>(3, _omitFieldNames ? '' : 'keys',
-        subBuilder: IndexKey.create)
+        subBuilder: IndexKey.$_createMessage)
     ..aOM<IndexOptions>(4, _omitFieldNames ? '' : 'options',
-        subBuilder: IndexOptions.create)
+        subBuilder: IndexOptions.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5698,12 +6031,15 @@ class CreateIndexRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use CreateIndexRequest() / CreateIndexRequest.new instead')
   static CreateIndexRequest create() => CreateIndexRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CreateIndexRequest._();
   @$core.override
-  CreateIndexRequest createEmptyInstance() => create();
+  CreateIndexRequest createEmptyInstance() => CreateIndexRequest._();
   @$core.pragma('dart2js:noInline')
   static CreateIndexRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateIndexRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateIndexRequest>(
+          CreateIndexRequest.$_createMessage);
   static CreateIndexRequest? _defaultInstance;
 
   /// The database name.
@@ -5757,7 +6093,7 @@ class IndexOptions extends $pb.GeneratedMessage {
     TextIndexOptions? text,
     Geo2DSphereOptions? geo2dSphere,
   }) {
-    final result = create();
+    final result = IndexOptions._();
     if (name != null) result.name = name;
     if (unique != null) result.unique = unique;
     if (sparse != null) result.sparse = sparse;
@@ -5777,29 +6113,30 @@ class IndexOptions extends $pb.GeneratedMessage {
 
   factory IndexOptions.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      IndexOptions()..mergeFromBuffer(data, registry);
   factory IndexOptions.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      IndexOptions()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'IndexOptions',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: IndexOptions.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aOB(2, _omitFieldNames ? '' : 'unique')
     ..aOB(3, _omitFieldNames ? '' : 'sparse')
     ..aOM<$2.MapValue>(4, _omitFieldNames ? '' : 'partialFilterExpression',
-        subBuilder: $2.MapValue.create)
+        subBuilder: $2.MapValue.$_createMessage)
     ..aInt64(5, _omitFieldNames ? '' : 'expireAfterSeconds')
     ..aOM<$4.Collation>(6, _omitFieldNames ? '' : 'collation',
-        subBuilder: $4.Collation.create)
+        subBuilder: $4.Collation.$_createMessage)
     ..aOB(7, _omitFieldNames ? '' : 'background')
     ..aOB(8, _omitFieldNames ? '' : 'hidden')
     ..aOM<TextIndexOptions>(9, _omitFieldNames ? '' : 'text',
-        subBuilder: TextIndexOptions.create)
+        subBuilder: TextIndexOptions.$_createMessage)
     ..aOM<Geo2DSphereOptions>(10, _omitFieldNames ? '' : 'geo2dSphere',
-        protoName: 'geo_2d_sphere', subBuilder: Geo2DSphereOptions.create)
+        protoName: 'geo_2d_sphere',
+        subBuilder: Geo2DSphereOptions.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5813,12 +6150,15 @@ class IndexOptions extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use IndexOptions() / IndexOptions.new instead')
   static IndexOptions create() => IndexOptions._();
+  static $pb.GeneratedMessage $_createMessage() => IndexOptions._();
   @$core.override
-  IndexOptions createEmptyInstance() => create();
+  IndexOptions createEmptyInstance() => IndexOptions._();
   @$core.pragma('dart2js:noInline')
-  static IndexOptions getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<IndexOptions>(create);
+  static IndexOptions getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<IndexOptions>(
+          IndexOptions.$_createMessage);
   static IndexOptions? _defaultInstance;
 
   /// The index name.
@@ -5937,7 +6277,7 @@ class TextIndexOptions extends $pb.GeneratedMessage {
     $core.String? languageOverride,
     $core.Iterable<$core.MapEntry<$core.String, $core.int>>? weights,
   }) {
-    final result = create();
+    final result = TextIndexOptions._();
     if (defaultLanguage != null) result.defaultLanguage = defaultLanguage;
     if (languageOverride != null) result.languageOverride = languageOverride;
     if (weights != null) result.weights.addEntries(weights);
@@ -5948,15 +6288,15 @@ class TextIndexOptions extends $pb.GeneratedMessage {
 
   factory TextIndexOptions.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TextIndexOptions()..mergeFromBuffer(data, registry);
   factory TextIndexOptions.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TextIndexOptions()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TextIndexOptions',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: TextIndexOptions.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'defaultLanguage')
     ..aOS(2, _omitFieldNames ? '' : 'languageOverride')
     ..m<$core.String, $core.int>(3, _omitFieldNames ? '' : 'weights',
@@ -5977,12 +6317,15 @@ class TextIndexOptions extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TextIndexOptions() / TextIndexOptions.new instead')
   static TextIndexOptions create() => TextIndexOptions._();
+  static $pb.GeneratedMessage $_createMessage() => TextIndexOptions._();
   @$core.override
-  TextIndexOptions createEmptyInstance() => create();
+  TextIndexOptions createEmptyInstance() => TextIndexOptions._();
   @$core.pragma('dart2js:noInline')
-  static TextIndexOptions getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TextIndexOptions>(create);
+  static TextIndexOptions getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TextIndexOptions>(
+          TextIndexOptions.$_createMessage);
   static TextIndexOptions? _defaultInstance;
 
   /// Default language.
@@ -6015,7 +6358,7 @@ class Geo2DSphereOptions extends $pb.GeneratedMessage {
   factory Geo2DSphereOptions({
     $core.int? version,
   }) {
-    final result = create();
+    final result = Geo2DSphereOptions._();
     if (version != null) result.version = version;
     return result;
   }
@@ -6024,15 +6367,15 @@ class Geo2DSphereOptions extends $pb.GeneratedMessage {
 
   factory Geo2DSphereOptions.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      Geo2DSphereOptions()..mergeFromBuffer(data, registry);
   factory Geo2DSphereOptions.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      Geo2DSphereOptions()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'Geo2DSphereOptions',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: Geo2DSphereOptions.$_createMessage)
     ..aI(1, _omitFieldNames ? '' : 'version')
     ..hasRequiredFields = false;
 
@@ -6047,12 +6390,15 @@ class Geo2DSphereOptions extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use Geo2DSphereOptions() / Geo2DSphereOptions.new instead')
   static Geo2DSphereOptions create() => Geo2DSphereOptions._();
+  static $pb.GeneratedMessage $_createMessage() => Geo2DSphereOptions._();
   @$core.override
-  Geo2DSphereOptions createEmptyInstance() => create();
+  Geo2DSphereOptions createEmptyInstance() => Geo2DSphereOptions._();
   @$core.pragma('dart2js:noInline')
   static Geo2DSphereOptions getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<Geo2DSphereOptions>(create);
+      $pb.GeneratedMessage.$_defaultFor<Geo2DSphereOptions>(
+          Geo2DSphereOptions.$_createMessage);
   static Geo2DSphereOptions? _defaultInstance;
 
   /// 2dsphere index version.
@@ -6071,7 +6417,7 @@ class CreateIndexResponse extends $pb.GeneratedMessage {
   factory CreateIndexResponse({
     $core.String? indexName,
   }) {
-    final result = create();
+    final result = CreateIndexResponse._();
     if (indexName != null) result.indexName = indexName;
     return result;
   }
@@ -6080,15 +6426,15 @@ class CreateIndexResponse extends $pb.GeneratedMessage {
 
   factory CreateIndexResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CreateIndexResponse()..mergeFromBuffer(data, registry);
   factory CreateIndexResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CreateIndexResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CreateIndexResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CreateIndexResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'indexName')
     ..hasRequiredFields = false;
 
@@ -6103,12 +6449,16 @@ class CreateIndexResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use CreateIndexResponse() / CreateIndexResponse.new instead')
   static CreateIndexResponse create() => CreateIndexResponse._();
+  static $pb.GeneratedMessage $_createMessage() => CreateIndexResponse._();
   @$core.override
-  CreateIndexResponse createEmptyInstance() => create();
+  CreateIndexResponse createEmptyInstance() => CreateIndexResponse._();
   @$core.pragma('dart2js:noInline')
   static CreateIndexResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CreateIndexResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<CreateIndexResponse>(
+          CreateIndexResponse.$_createMessage);
   static CreateIndexResponse? _defaultInstance;
 
   /// The name of the created index.
@@ -6129,7 +6479,7 @@ class DropIndexRequest extends $pb.GeneratedMessage {
     $core.String? collection,
     $core.String? indexName,
   }) {
-    final result = create();
+    final result = DropIndexRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     if (indexName != null) result.indexName = indexName;
@@ -6140,15 +6490,15 @@ class DropIndexRequest extends $pb.GeneratedMessage {
 
   factory DropIndexRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DropIndexRequest()..mergeFromBuffer(data, registry);
   factory DropIndexRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DropIndexRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DropIndexRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DropIndexRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..aOS(3, _omitFieldNames ? '' : 'indexName')
@@ -6165,12 +6515,15 @@ class DropIndexRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DropIndexRequest() / DropIndexRequest.new instead')
   static DropIndexRequest create() => DropIndexRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DropIndexRequest._();
   @$core.override
-  DropIndexRequest createEmptyInstance() => create();
+  DropIndexRequest createEmptyInstance() => DropIndexRequest._();
   @$core.pragma('dart2js:noInline')
-  static DropIndexRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DropIndexRequest>(create);
+  static DropIndexRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DropIndexRequest>(
+          DropIndexRequest.$_createMessage);
   static DropIndexRequest? _defaultInstance;
 
   /// The database name.
@@ -6210,7 +6563,7 @@ class ListDatabasesRequest extends $pb.GeneratedMessage {
     $core.String? nameFilter,
     $core.bool? includeSystem,
   }) {
-    final result = create();
+    final result = ListDatabasesRequest._();
     if (nameFilter != null) result.nameFilter = nameFilter;
     if (includeSystem != null) result.includeSystem = includeSystem;
     return result;
@@ -6220,15 +6573,15 @@ class ListDatabasesRequest extends $pb.GeneratedMessage {
 
   factory ListDatabasesRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ListDatabasesRequest()..mergeFromBuffer(data, registry);
   factory ListDatabasesRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ListDatabasesRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ListDatabasesRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ListDatabasesRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'nameFilter')
     ..aOB(2, _omitFieldNames ? '' : 'includeSystem')
     ..hasRequiredFields = false;
@@ -6244,12 +6597,16 @@ class ListDatabasesRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListDatabasesRequest() / ListDatabasesRequest.new instead')
   static ListDatabasesRequest create() => ListDatabasesRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ListDatabasesRequest._();
   @$core.override
-  ListDatabasesRequest createEmptyInstance() => create();
+  ListDatabasesRequest createEmptyInstance() => ListDatabasesRequest._();
   @$core.pragma('dart2js:noInline')
   static ListDatabasesRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ListDatabasesRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<ListDatabasesRequest>(
+          ListDatabasesRequest.$_createMessage);
   static ListDatabasesRequest? _defaultInstance;
 
   /// Filter by name (regex).
@@ -6279,7 +6636,7 @@ class ListDatabasesResponse extends $pb.GeneratedMessage {
     $core.Iterable<DatabaseInfo>? databases,
     $fixnum.Int64? totalSize,
   }) {
-    final result = create();
+    final result = ListDatabasesResponse._();
     if (databases != null) result.databases.addAll(databases);
     if (totalSize != null) result.totalSize = totalSize;
     return result;
@@ -6289,17 +6646,17 @@ class ListDatabasesResponse extends $pb.GeneratedMessage {
 
   factory ListDatabasesResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ListDatabasesResponse()..mergeFromBuffer(data, registry);
   factory ListDatabasesResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ListDatabasesResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ListDatabasesResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ListDatabasesResponse.$_createMessage)
     ..pPM<DatabaseInfo>(1, _omitFieldNames ? '' : 'databases',
-        subBuilder: DatabaseInfo.create)
+        subBuilder: DatabaseInfo.$_createMessage)
     ..aInt64(2, _omitFieldNames ? '' : 'totalSize')
     ..hasRequiredFields = false;
 
@@ -6315,12 +6672,16 @@ class ListDatabasesResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListDatabasesResponse() / ListDatabasesResponse.new instead')
   static ListDatabasesResponse create() => ListDatabasesResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ListDatabasesResponse._();
   @$core.override
-  ListDatabasesResponse createEmptyInstance() => create();
+  ListDatabasesResponse createEmptyInstance() => ListDatabasesResponse._();
   @$core.pragma('dart2js:noInline')
   static ListDatabasesResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ListDatabasesResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<ListDatabasesResponse>(
+          ListDatabasesResponse.$_createMessage);
   static ListDatabasesResponse? _defaultInstance;
 
   /// The databases.
@@ -6345,7 +6706,7 @@ class DatabaseInfo extends $pb.GeneratedMessage {
     $fixnum.Int64? sizeOnDisk,
     $core.bool? empty,
   }) {
-    final result = create();
+    final result = DatabaseInfo._();
     if (name != null) result.name = name;
     if (sizeOnDisk != null) result.sizeOnDisk = sizeOnDisk;
     if (empty != null) result.empty = empty;
@@ -6356,15 +6717,15 @@ class DatabaseInfo extends $pb.GeneratedMessage {
 
   factory DatabaseInfo.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DatabaseInfo()..mergeFromBuffer(data, registry);
   factory DatabaseInfo.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DatabaseInfo()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DatabaseInfo',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DatabaseInfo.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..aInt64(2, _omitFieldNames ? '' : 'sizeOnDisk')
     ..aOB(3, _omitFieldNames ? '' : 'empty')
@@ -6381,12 +6742,15 @@ class DatabaseInfo extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DatabaseInfo() / DatabaseInfo.new instead')
   static DatabaseInfo create() => DatabaseInfo._();
+  static $pb.GeneratedMessage $_createMessage() => DatabaseInfo._();
   @$core.override
-  DatabaseInfo createEmptyInstance() => create();
+  DatabaseInfo createEmptyInstance() => DatabaseInfo._();
   @$core.pragma('dart2js:noInline')
-  static DatabaseInfo getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DatabaseInfo>(create);
+  static DatabaseInfo getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<DatabaseInfo>(
+          DatabaseInfo.$_createMessage);
   static DatabaseInfo? _defaultInstance;
 
   /// The database name.
@@ -6425,7 +6789,7 @@ class DropDatabaseRequest extends $pb.GeneratedMessage {
   factory DropDatabaseRequest({
     $core.String? database,
   }) {
-    final result = create();
+    final result = DropDatabaseRequest._();
     if (database != null) result.database = database;
     return result;
   }
@@ -6434,15 +6798,15 @@ class DropDatabaseRequest extends $pb.GeneratedMessage {
 
   factory DropDatabaseRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DropDatabaseRequest()..mergeFromBuffer(data, registry);
   factory DropDatabaseRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DropDatabaseRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DropDatabaseRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DropDatabaseRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..hasRequiredFields = false;
 
@@ -6457,12 +6821,16 @@ class DropDatabaseRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use DropDatabaseRequest() / DropDatabaseRequest.new instead')
   static DropDatabaseRequest create() => DropDatabaseRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DropDatabaseRequest._();
   @$core.override
-  DropDatabaseRequest createEmptyInstance() => create();
+  DropDatabaseRequest createEmptyInstance() => DropDatabaseRequest._();
   @$core.pragma('dart2js:noInline')
   static DropDatabaseRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DropDatabaseRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<DropDatabaseRequest>(
+          DropDatabaseRequest.$_createMessage);
   static DropDatabaseRequest? _defaultInstance;
 
   /// The database name.
@@ -6481,7 +6849,7 @@ class DatabaseStatsRequest extends $pb.GeneratedMessage {
   factory DatabaseStatsRequest({
     $core.String? database,
   }) {
-    final result = create();
+    final result = DatabaseStatsRequest._();
     if (database != null) result.database = database;
     return result;
   }
@@ -6490,15 +6858,15 @@ class DatabaseStatsRequest extends $pb.GeneratedMessage {
 
   factory DatabaseStatsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DatabaseStatsRequest()..mergeFromBuffer(data, registry);
   factory DatabaseStatsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DatabaseStatsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DatabaseStatsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DatabaseStatsRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..hasRequiredFields = false;
 
@@ -6513,12 +6881,16 @@ class DatabaseStatsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DatabaseStatsRequest() / DatabaseStatsRequest.new instead')
   static DatabaseStatsRequest create() => DatabaseStatsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DatabaseStatsRequest._();
   @$core.override
-  DatabaseStatsRequest createEmptyInstance() => create();
+  DatabaseStatsRequest createEmptyInstance() => DatabaseStatsRequest._();
   @$core.pragma('dart2js:noInline')
   static DatabaseStatsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DatabaseStatsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<DatabaseStatsRequest>(
+          DatabaseStatsRequest.$_createMessage);
   static DatabaseStatsRequest? _defaultInstance;
 
   /// The database name.
@@ -6547,7 +6919,7 @@ class DatabaseStatsResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? totalSize,
     $core.double? scaleFactor,
   }) {
-    final result = create();
+    final result = DatabaseStatsResponse._();
     if (database != null) result.database = database;
     if (collections != null) result.collections = collections;
     if (views != null) result.views = views;
@@ -6566,15 +6938,15 @@ class DatabaseStatsResponse extends $pb.GeneratedMessage {
 
   factory DatabaseStatsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      DatabaseStatsResponse()..mergeFromBuffer(data, registry);
   factory DatabaseStatsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      DatabaseStatsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'DatabaseStatsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: DatabaseStatsResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aInt64(2, _omitFieldNames ? '' : 'collections')
     ..aInt64(3, _omitFieldNames ? '' : 'views')
@@ -6600,12 +6972,16 @@ class DatabaseStatsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DatabaseStatsResponse() / DatabaseStatsResponse.new instead')
   static DatabaseStatsResponse create() => DatabaseStatsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => DatabaseStatsResponse._();
   @$core.override
-  DatabaseStatsResponse createEmptyInstance() => create();
+  DatabaseStatsResponse createEmptyInstance() => DatabaseStatsResponse._();
   @$core.pragma('dart2js:noInline')
   static DatabaseStatsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<DatabaseStatsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<DatabaseStatsResponse>(
+          DatabaseStatsResponse.$_createMessage);
   static DatabaseStatsResponse? _defaultInstance;
 
   /// The database name.
@@ -6725,7 +7101,7 @@ class CollectionStatsRequest extends $pb.GeneratedMessage {
     $core.String? database,
     $core.String? collection,
   }) {
-    final result = create();
+    final result = CollectionStatsRequest._();
     if (database != null) result.database = database;
     if (collection != null) result.collection = collection;
     return result;
@@ -6735,15 +7111,15 @@ class CollectionStatsRequest extends $pb.GeneratedMessage {
 
   factory CollectionStatsRequest.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CollectionStatsRequest()..mergeFromBuffer(data, registry);
   factory CollectionStatsRequest.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CollectionStatsRequest()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CollectionStatsRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CollectionStatsRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'database')
     ..aOS(2, _omitFieldNames ? '' : 'collection')
     ..hasRequiredFields = false;
@@ -6760,12 +7136,16 @@ class CollectionStatsRequest extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CollectionStatsRequest() / CollectionStatsRequest.new instead')
   static CollectionStatsRequest create() => CollectionStatsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CollectionStatsRequest._();
   @$core.override
-  CollectionStatsRequest createEmptyInstance() => create();
+  CollectionStatsRequest createEmptyInstance() => CollectionStatsRequest._();
   @$core.pragma('dart2js:noInline')
   static CollectionStatsRequest getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CollectionStatsRequest>(create);
+      $pb.GeneratedMessage.$_defaultFor<CollectionStatsRequest>(
+          CollectionStatsRequest.$_createMessage);
   static CollectionStatsRequest? _defaultInstance;
 
   /// The database name.
@@ -6804,7 +7184,7 @@ class CollectionStatsResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? max,
     $fixnum.Int64? maxSize,
   }) {
-    final result = create();
+    final result = CollectionStatsResponse._();
     if (ns != null) result.ns = ns;
     if (count != null) result.count = count;
     if (size != null) result.size = size;
@@ -6823,15 +7203,15 @@ class CollectionStatsResponse extends $pb.GeneratedMessage {
 
   factory CollectionStatsResponse.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      CollectionStatsResponse()..mergeFromBuffer(data, registry);
   factory CollectionStatsResponse.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      CollectionStatsResponse()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CollectionStatsResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: CollectionStatsResponse.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'ns')
     ..aInt64(2, _omitFieldNames ? '' : 'count')
     ..aInt64(3, _omitFieldNames ? '' : 'size')
@@ -6861,12 +7241,16 @@ class CollectionStatsResponse extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CollectionStatsResponse() / CollectionStatsResponse.new instead')
   static CollectionStatsResponse create() => CollectionStatsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => CollectionStatsResponse._();
   @$core.override
-  CollectionStatsResponse createEmptyInstance() => create();
+  CollectionStatsResponse createEmptyInstance() => CollectionStatsResponse._();
   @$core.pragma('dart2js:noInline')
   static CollectionStatsResponse getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<CollectionStatsResponse>(create);
+      $pb.GeneratedMessage.$_defaultFor<CollectionStatsResponse>(
+          CollectionStatsResponse.$_createMessage);
   static CollectionStatsResponse? _defaultInstance;
 
   /// The namespace (database.collection).

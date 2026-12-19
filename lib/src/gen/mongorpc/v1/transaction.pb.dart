@@ -32,7 +32,7 @@ class TransactionOptions extends $pb.GeneratedMessage {
     ReadWrite? readWrite,
     ReadOnly? readOnly,
   }) {
-    final result = create();
+    final result = TransactionOptions._();
     if (readWrite != null) result.readWrite = readWrite;
     if (readOnly != null) result.readOnly = readOnly;
     return result;
@@ -42,10 +42,10 @@ class TransactionOptions extends $pb.GeneratedMessage {
 
   factory TransactionOptions.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TransactionOptions()..mergeFromBuffer(data, registry);
   factory TransactionOptions.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TransactionOptions()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, TransactionOptions_Mode>
       _TransactionOptions_ModeByTag = {
@@ -56,12 +56,12 @@ class TransactionOptions extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TransactionOptions',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: TransactionOptions.$_createMessage)
     ..oo(0, [1, 2])
     ..aOM<ReadWrite>(1, _omitFieldNames ? '' : 'readWrite',
-        subBuilder: ReadWrite.create)
+        subBuilder: ReadWrite.$_createMessage)
     ..aOM<ReadOnly>(2, _omitFieldNames ? '' : 'readOnly',
-        subBuilder: ReadOnly.create)
+        subBuilder: ReadOnly.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -75,12 +75,15 @@ class TransactionOptions extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TransactionOptions() / TransactionOptions.new instead')
   static TransactionOptions create() => TransactionOptions._();
+  static $pb.GeneratedMessage $_createMessage() => TransactionOptions._();
   @$core.override
-  TransactionOptions createEmptyInstance() => create();
+  TransactionOptions createEmptyInstance() => TransactionOptions._();
   @$core.pragma('dart2js:noInline')
   static TransactionOptions getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TransactionOptions>(create);
+      $pb.GeneratedMessage.$_defaultFor<TransactionOptions>(
+          TransactionOptions.$_createMessage);
   static TransactionOptions? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -121,7 +124,7 @@ class ReadWrite extends $pb.GeneratedMessage {
   factory ReadWrite({
     $core.List<$core.int>? retryTransaction,
   }) {
-    final result = create();
+    final result = ReadWrite._();
     if (retryTransaction != null) result.retryTransaction = retryTransaction;
     return result;
   }
@@ -130,15 +133,15 @@ class ReadWrite extends $pb.GeneratedMessage {
 
   factory ReadWrite.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ReadWrite()..mergeFromBuffer(data, registry);
   factory ReadWrite.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ReadWrite()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ReadWrite',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ReadWrite.$_createMessage)
     ..a<$core.List<$core.int>>(
         1, _omitFieldNames ? '' : 'retryTransaction', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
@@ -153,12 +156,14 @@ class ReadWrite extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ReadWrite() / ReadWrite.new instead')
   static ReadWrite create() => ReadWrite._();
+  static $pb.GeneratedMessage $_createMessage() => ReadWrite._();
   @$core.override
-  ReadWrite createEmptyInstance() => create();
+  ReadWrite createEmptyInstance() => ReadWrite._();
   @$core.pragma('dart2js:noInline')
-  static ReadWrite getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReadWrite>(create);
+  static ReadWrite getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReadWrite>(ReadWrite.$_createMessage);
   static ReadWrite? _defaultInstance;
 
   /// An optional transaction to retry.
@@ -181,7 +186,7 @@ class ReadOnly extends $pb.GeneratedMessage {
     $0.Timestamp? readTime,
     $core.bool? strong,
   }) {
-    final result = create();
+    final result = ReadOnly._();
     if (readTime != null) result.readTime = readTime;
     if (strong != null) result.strong = strong;
     return result;
@@ -191,10 +196,10 @@ class ReadOnly extends $pb.GeneratedMessage {
 
   factory ReadOnly.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ReadOnly()..mergeFromBuffer(data, registry);
   factory ReadOnly.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ReadOnly()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, ReadOnly_ConsistencySelector>
       _ReadOnly_ConsistencySelectorByTag = {
@@ -205,10 +210,10 @@ class ReadOnly extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ReadOnly',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ReadOnly.$_createMessage)
     ..oo(0, [1, 2])
     ..aOM<$0.Timestamp>(1, _omitFieldNames ? '' : 'readTime',
-        subBuilder: $0.Timestamp.create)
+        subBuilder: $0.Timestamp.$_createMessage)
     ..aOB(2, _omitFieldNames ? '' : 'strong')
     ..hasRequiredFields = false;
 
@@ -222,12 +227,14 @@ class ReadOnly extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ReadOnly() / ReadOnly.new instead')
   static ReadOnly create() => ReadOnly._();
+  static $pb.GeneratedMessage $_createMessage() => ReadOnly._();
   @$core.override
-  ReadOnly createEmptyInstance() => create();
+  ReadOnly createEmptyInstance() => ReadOnly._();
   @$core.pragma('dart2js:noInline')
-  static ReadOnly getDefault() =>
-      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReadOnly>(create);
+  static ReadOnly getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReadOnly>(ReadOnly.$_createMessage);
   static ReadOnly? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -271,7 +278,7 @@ class SessionOptions extends $pb.GeneratedMessage {
     WriteConcern? writeConcern,
     $fixnum.Int64? maxCommitTimeMs,
   }) {
-    final result = create();
+    final result = SessionOptions._();
     if (causalConsistency != null) result.causalConsistency = causalConsistency;
     if (defaultTransactionOptions != null)
       result.defaultTransactionOptions = defaultTransactionOptions;
@@ -286,25 +293,25 @@ class SessionOptions extends $pb.GeneratedMessage {
 
   factory SessionOptions.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      SessionOptions()..mergeFromBuffer(data, registry);
   factory SessionOptions.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      SessionOptions()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SessionOptions',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: SessionOptions.$_createMessage)
     ..aOB(1, _omitFieldNames ? '' : 'causalConsistency')
     ..aOM<TransactionOptions>(
         2, _omitFieldNames ? '' : 'defaultTransactionOptions',
-        subBuilder: TransactionOptions.create)
+        subBuilder: TransactionOptions.$_createMessage)
     ..aOM<$1.ReadPreference>(3, _omitFieldNames ? '' : 'readPreference',
-        subBuilder: $1.ReadPreference.create)
+        subBuilder: $1.ReadPreference.$_createMessage)
     ..aOM<ReadConcern>(4, _omitFieldNames ? '' : 'readConcern',
-        subBuilder: ReadConcern.create)
+        subBuilder: ReadConcern.$_createMessage)
     ..aOM<WriteConcern>(5, _omitFieldNames ? '' : 'writeConcern',
-        subBuilder: WriteConcern.create)
+        subBuilder: WriteConcern.$_createMessage)
     ..aInt64(6, _omitFieldNames ? '' : 'maxCommitTimeMs')
     ..hasRequiredFields = false;
 
@@ -319,12 +326,15 @@ class SessionOptions extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SessionOptions() / SessionOptions.new instead')
   static SessionOptions create() => SessionOptions._();
+  static $pb.GeneratedMessage $_createMessage() => SessionOptions._();
   @$core.override
-  SessionOptions createEmptyInstance() => create();
+  SessionOptions createEmptyInstance() => SessionOptions._();
   @$core.pragma('dart2js:noInline')
-  static SessionOptions getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<SessionOptions>(create);
+  static SessionOptions getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SessionOptions>(
+          SessionOptions.$_createMessage);
   static SessionOptions? _defaultInstance;
 
   /// Causal consistency ensures that operations in a session see each other's results.
@@ -403,7 +413,7 @@ class ReadConcern extends $pb.GeneratedMessage {
     ReadConcern_Level? level,
     $0.Timestamp? afterClusterTime,
   }) {
-    final result = create();
+    final result = ReadConcern._();
     if (level != null) result.level = level;
     if (afterClusterTime != null) result.afterClusterTime = afterClusterTime;
     return result;
@@ -413,19 +423,19 @@ class ReadConcern extends $pb.GeneratedMessage {
 
   factory ReadConcern.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      ReadConcern()..mergeFromBuffer(data, registry);
   factory ReadConcern.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      ReadConcern()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ReadConcern',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: ReadConcern.$_createMessage)
     ..aE<ReadConcern_Level>(1, _omitFieldNames ? '' : 'level',
         enumValues: ReadConcern_Level.values)
     ..aOM<$0.Timestamp>(2, _omitFieldNames ? '' : 'afterClusterTime',
-        subBuilder: $0.Timestamp.create)
+        subBuilder: $0.Timestamp.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -439,12 +449,15 @@ class ReadConcern extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ReadConcern() / ReadConcern.new instead')
   static ReadConcern create() => ReadConcern._();
+  static $pb.GeneratedMessage $_createMessage() => ReadConcern._();
   @$core.override
-  ReadConcern createEmptyInstance() => create();
+  ReadConcern createEmptyInstance() => ReadConcern._();
   @$core.pragma('dart2js:noInline')
-  static ReadConcern getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<ReadConcern>(create);
+  static ReadConcern getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReadConcern>(
+          ReadConcern.$_createMessage);
   static ReadConcern? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -479,7 +492,7 @@ class WriteConcern extends $pb.GeneratedMessage {
     $core.bool? j,
     $fixnum.Int64? wTimeoutMs,
   }) {
-    final result = create();
+    final result = WriteConcern._();
     if (wNumber != null) result.wNumber = wNumber;
     if (wString != null) result.wString = wString;
     if (j != null) result.j = j;
@@ -491,10 +504,10 @@ class WriteConcern extends $pb.GeneratedMessage {
 
   factory WriteConcern.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      WriteConcern()..mergeFromBuffer(data, registry);
   factory WriteConcern.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      WriteConcern()..mergeFromJson(json, registry);
 
   static const $core.Map<$core.int, WriteConcern_W> _WriteConcern_WByTag = {
     1: WriteConcern_W.wNumber,
@@ -504,7 +517,7 @@ class WriteConcern extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'WriteConcern',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: WriteConcern.$_createMessage)
     ..oo(0, [1, 2])
     ..aI(1, _omitFieldNames ? '' : 'wNumber')
     ..aOS(2, _omitFieldNames ? '' : 'wString')
@@ -523,12 +536,15 @@ class WriteConcern extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use WriteConcern() / WriteConcern.new instead')
   static WriteConcern create() => WriteConcern._();
+  static $pb.GeneratedMessage $_createMessage() => WriteConcern._();
   @$core.override
-  WriteConcern createEmptyInstance() => create();
+  WriteConcern createEmptyInstance() => WriteConcern._();
   @$core.pragma('dart2js:noInline')
-  static WriteConcern getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<WriteConcern>(create);
+  static WriteConcern getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<WriteConcern>(
+          WriteConcern.$_createMessage);
   static WriteConcern? _defaultInstance;
 
   @$pb.TagNumber(1)
@@ -588,7 +604,7 @@ class TransactionInfo extends $pb.GeneratedMessage {
     $0.Timestamp? startTime,
     $core.int? operationCount,
   }) {
-    final result = create();
+    final result = TransactionInfo._();
     if (transactionId != null) result.transactionId = transactionId;
     if (sessionId != null) result.sessionId = sessionId;
     if (state != null) result.state = state;
@@ -601,15 +617,15 @@ class TransactionInfo extends $pb.GeneratedMessage {
 
   factory TransactionInfo.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromBuffer(data, registry);
+      TransactionInfo()..mergeFromBuffer(data, registry);
   factory TransactionInfo.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
-      create()..mergeFromJson(json, registry);
+      TransactionInfo()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'TransactionInfo',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'mongorpc.v1'),
-      createEmptyInstance: create)
+      createEmptyInstance: TransactionInfo.$_createMessage)
     ..a<$core.List<$core.int>>(
         1, _omitFieldNames ? '' : 'transactionId', $pb.PbFieldType.OY)
     ..a<$core.List<$core.int>>(
@@ -617,7 +633,7 @@ class TransactionInfo extends $pb.GeneratedMessage {
     ..aE<TransactionState>(3, _omitFieldNames ? '' : 'state',
         enumValues: TransactionState.values)
     ..aOM<$0.Timestamp>(4, _omitFieldNames ? '' : 'startTime',
-        subBuilder: $0.Timestamp.create)
+        subBuilder: $0.Timestamp.$_createMessage)
     ..aI(5, _omitFieldNames ? '' : 'operationCount')
     ..hasRequiredFields = false;
 
@@ -632,12 +648,15 @@ class TransactionInfo extends $pb.GeneratedMessage {
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TransactionInfo() / TransactionInfo.new instead')
   static TransactionInfo create() => TransactionInfo._();
+  static $pb.GeneratedMessage $_createMessage() => TransactionInfo._();
   @$core.override
-  TransactionInfo createEmptyInstance() => create();
+  TransactionInfo createEmptyInstance() => TransactionInfo._();
   @$core.pragma('dart2js:noInline')
-  static TransactionInfo getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<TransactionInfo>(create);
+  static TransactionInfo getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TransactionInfo>(
+          TransactionInfo.$_createMessage);
   static TransactionInfo? _defaultInstance;
 
   /// The transaction ID.

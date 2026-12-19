@@ -239,6 +239,7 @@ const CreateDocumentRequest$json = {
       '5': 8,
       '10': 'bypassDocumentValidation'
     },
+    {'1': 'idempotency_key', '3': 6, '4': 1, '5': 9, '10': 'idempotencyKey'},
   ],
 };
 
@@ -248,7 +249,7 @@ final $typed_data.Uint8List createDocumentRequestDescriptor = $convert.base64Dec
     'NvbGxlY3Rpb24YAiABKAlSCmNvbGxlY3Rpb24SMQoIZG9jdW1lbnQYAyABKAsyFS5tb25nb3Jw'
     'Yy52MS5Eb2N1bWVudFIIZG9jdW1lbnQSIAoLdHJhbnNhY3Rpb24YBCABKAxSC3RyYW5zYWN0aW'
     '9uEjwKGmJ5cGFzc19kb2N1bWVudF92YWxpZGF0aW9uGAUgASgIUhhieXBhc3NEb2N1bWVudFZh'
-    'bGlkYXRpb24=');
+    'bGlkYXRpb24SJwoPaWRlbXBvdGVuY3lfa2V5GAYgASgJUg5pZGVtcG90ZW5jeUtleQ==');
 
 @$core.Deprecated('Use createDocumentResponseDescriptor instead')
 const CreateDocumentResponse$json = {
@@ -320,6 +321,7 @@ const UpdateDocumentRequest$json = {
       '10': 'arrayFilters'
     },
     {'1': 'return_document', '3': 9, '4': 1, '5': 8, '10': 'returnDocument'},
+    {'1': 'idempotency_key', '3': 10, '4': 1, '5': 9, '10': 'idempotencyKey'},
   ],
 };
 
@@ -332,7 +334,7 @@ final $typed_data.Uint8List updateDocumentRequestDescriptor = $convert.base64Dec
     'cHJlY29uZGl0aW9uEhYKBnVwc2VydBgGIAEoCFIGdXBzZXJ0EiAKC3RyYW5zYWN0aW9uGAcgAS'
     'gMUgt0cmFuc2FjdGlvbhI6Cg1hcnJheV9maWx0ZXJzGAggAygLMhUubW9uZ29ycGMudjEuTWFw'
     'VmFsdWVSDGFycmF5RmlsdGVycxInCg9yZXR1cm5fZG9jdW1lbnQYCSABKAhSDnJldHVybkRvY3'
-    'VtZW50');
+    'VtZW50EicKD2lkZW1wb3RlbmN5X2tleRgKIAEoCVIOaWRlbXBvdGVuY3lLZXk=');
 
 @$core.Deprecated('Use updateDocumentResponseDescriptor instead')
 const UpdateDocumentResponse$json = {
@@ -386,6 +388,7 @@ const DeleteDocumentRequest$json = {
       '10': 'precondition'
     },
     {'1': 'transaction', '3': 5, '4': 1, '5': 12, '10': 'transaction'},
+    {'1': 'idempotency_key', '3': 6, '4': 1, '5': 9, '10': 'idempotencyKey'},
   ],
 };
 
@@ -394,7 +397,8 @@ final $typed_data.Uint8List deleteDocumentRequestDescriptor = $convert.base64Dec
     'ChVEZWxldGVEb2N1bWVudFJlcXVlc3QSGgoIZGF0YWJhc2UYASABKAlSCGRhdGFiYXNlEh4KCm'
     'NvbGxlY3Rpb24YAiABKAlSCmNvbGxlY3Rpb24SJQoCaWQYAyABKAsyFS5tb25nb3JwYy52MS5P'
     'YmplY3RJZFICaWQSPQoMcHJlY29uZGl0aW9uGAQgASgLMhkubW9uZ29ycGMudjEuUHJlY29uZG'
-    'l0aW9uUgxwcmVjb25kaXRpb24SIAoLdHJhbnNhY3Rpb24YBSABKAxSC3RyYW5zYWN0aW9u');
+    'l0aW9uUgxwcmVjb25kaXRpb24SIAoLdHJhbnNhY3Rpb24YBSABKAxSC3RyYW5zYWN0aW9uEicK'
+    'D2lkZW1wb3RlbmN5X2tleRgGIAEoCVIOaWRlbXBvdGVuY3lLZXk=');
 
 @$core.Deprecated('Use deleteDocumentResponseDescriptor instead')
 const DeleteDocumentResponse$json = {
@@ -697,6 +701,7 @@ const InsertManyRequest$json = {
       '5': 8,
       '10': 'bypassDocumentValidation'
     },
+    {'1': 'idempotency_key', '3': 7, '4': 1, '5': 9, '10': 'idempotencyKey'},
   ],
 };
 
@@ -706,7 +711,8 @@ final $typed_data.Uint8List insertManyRequestDescriptor = $convert.base64Decode(
     'VjdGlvbhgCIAEoCVIKY29sbGVjdGlvbhIzCglkb2N1bWVudHMYAyADKAsyFS5tb25nb3JwYy52'
     'MS5Eb2N1bWVudFIJZG9jdW1lbnRzEhgKB29yZGVyZWQYBCABKAhSB29yZGVyZWQSIAoLdHJhbn'
     'NhY3Rpb24YBSABKAxSC3RyYW5zYWN0aW9uEjwKGmJ5cGFzc19kb2N1bWVudF92YWxpZGF0aW9u'
-    'GAYgASgIUhhieXBhc3NEb2N1bWVudFZhbGlkYXRpb24=');
+    'GAYgASgIUhhieXBhc3NEb2N1bWVudFZhbGlkYXRpb24SJwoPaWRlbXBvdGVuY3lfa2V5GAcgAS'
+    'gJUg5pZGVtcG90ZW5jeUtleQ==');
 
 @$core.Deprecated('Use insertManyResponseDescriptor instead')
 const InsertManyResponse$json = {
@@ -769,6 +775,7 @@ const UpdateManyRequest$json = {
       '6': '.mongorpc.v1.MapValue',
       '10': 'arrayFilters'
     },
+    {'1': 'idempotency_key', '3': 8, '4': 1, '5': 9, '10': 'idempotencyKey'},
   ],
 };
 
@@ -779,7 +786,7 @@ final $typed_data.Uint8List updateManyRequestDescriptor = $convert.base64Decode(
     'aWx0ZXJSBmZpbHRlchIvCgZ1cGRhdGUYBCABKAsyFy5tb25nb3JwYy52MS5VcGRhdGVTcGVjUg'
     'Z1cGRhdGUSFgoGdXBzZXJ0GAUgASgIUgZ1cHNlcnQSIAoLdHJhbnNhY3Rpb24YBiABKAxSC3Ry'
     'YW5zYWN0aW9uEjoKDWFycmF5X2ZpbHRlcnMYByADKAsyFS5tb25nb3JwYy52MS5NYXBWYWx1ZV'
-    'IMYXJyYXlGaWx0ZXJz');
+    'IMYXJyYXlGaWx0ZXJzEicKD2lkZW1wb3RlbmN5X2tleRgIIAEoCVIOaWRlbXBvdGVuY3lLZXk=');
 
 @$core.Deprecated('Use updateManyResponseDescriptor instead')
 const UpdateManyResponse$json = {
@@ -816,6 +823,7 @@ const DeleteManyRequest$json = {
       '10': 'filter'
     },
     {'1': 'transaction', '3': 4, '4': 1, '5': 12, '10': 'transaction'},
+    {'1': 'idempotency_key', '3': 5, '4': 1, '5': 9, '10': 'idempotencyKey'},
   ],
 };
 
@@ -823,7 +831,8 @@ const DeleteManyRequest$json = {
 final $typed_data.Uint8List deleteManyRequestDescriptor = $convert.base64Decode(
     'ChFEZWxldGVNYW55UmVxdWVzdBIaCghkYXRhYmFzZRgBIAEoCVIIZGF0YWJhc2USHgoKY29sbG'
     'VjdGlvbhgCIAEoCVIKY29sbGVjdGlvbhIrCgZmaWx0ZXIYAyABKAsyEy5tb25nb3JwYy52MS5G'
-    'aWx0ZXJSBmZpbHRlchIgCgt0cmFuc2FjdGlvbhgEIAEoDFILdHJhbnNhY3Rpb24=');
+    'aWx0ZXJSBmZpbHRlchIgCgt0cmFuc2FjdGlvbhgEIAEoDFILdHJhbnNhY3Rpb24SJwoPaWRlbX'
+    'BvdGVuY3lfa2V5GAUgASgJUg5pZGVtcG90ZW5jeUtleQ==');
 
 @$core.Deprecated('Use deleteManyResponseDescriptor instead')
 const DeleteManyResponse$json = {
