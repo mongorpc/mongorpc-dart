@@ -9,7 +9,9 @@ Add dependencies to your `pubspec.yaml`:
 ```yaml
 dependencies:
   mongorpc_dart:
-    git: https://github.com/mongorpc/mongorpc-dart.git
+    git:
+      url: https://github.com/mongorpc/mongorpc-dart.git
+      ref: v1.0.0
 ```
 
 ## Quick Start
@@ -19,7 +21,7 @@ import 'package:mongorpc_dart/mongorpc_dart.dart';
 
 void main() async {
   // Connect
-  final client = MongoRPC('localhost', 50051);
+  final client = MongoRPC('localhost:50051');
 
   final users = client.database('mydb').collection('users');
 
