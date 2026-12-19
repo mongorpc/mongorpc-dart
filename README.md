@@ -9,7 +9,9 @@ Add dependencies to your `pubspec.yaml`:
 ```yaml
 dependencies:
   mongorpc_dart:
-    git: https://github.com/mongorpc/mongorpc-dart.git
+    git:
+      url: https://github.com/mongorpc/mongorpc-dart.git
+      ref: v1.0.0
 ```
 
 ## Quick Start
