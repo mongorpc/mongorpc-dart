@@ -54,24 +54,28 @@ void main() async {
 
 ## Real-time updates
 
-`watch()` reconnects on its own after network failures and resumes where it
-left off. Keep the last resume token to continue after a restart:
+`watch()` reconnects on its own after network failures and resumes from the
+last resume token it received. Keep that token to continue after a restart.
+Use `await for`, which waits for each change to be handled before taking the
+next one: `onResumeToken` then reports a token only after the change before
+it was fully handled, so a saved token never skips unfinished work.
 
 ```dart
-final sub = users
-    .watch(
-      resumeAfter: savedToken,                 // optional
-      onResumeToken: (t) => savedToken = t,    // persist durably
-    )
-    .listen((change) {
-      if (change['operationType'] == 'resync') {
-        reloadEverything(); // offline longer than the oplog window
-        return;
-      }
-      print('${change['operationType']} ${change['documentKey']}');
-    });
-
-await sub.cancel(); // stops the server stream at once
+await for (final change in users.watch(
+  resumeAfter: savedToken,                     // optional
+  onResumeToken: (t) => savedToken = t,        // persist durably
+)) {
+  if (change['operationType'] == 'resync') {
+    await reloadEverything(); // offline longer than the oplog window
+    continue;
+  }
+  await apply(change); // finish before the next change is delivered
+}
 ```
+
+Leaving the loop (or cancelling a `listen` subscription) stops the server
+stream at once, and `client.close()` ends any watch that is waiting to
+reconnect. With a plain `listen` callback, tokens are reported as changes are
+delivered, not when your async work finishes.
 
 A resumed stream can repeat the last change, so apply changes idempotently.

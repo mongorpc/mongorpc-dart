@@ -43,19 +43,33 @@ Stream<T> cancelWithoutWaiting<T>(ResponseStream<T> response) {
   return controller.stream;
 }
 
+/// Marks the end of one server stream in the response queue.
+class _Ended {
+  final Object? error;
+  _Ended(this.error);
+}
+
 /// Runs a change stream that survives disconnects, following the server's
 /// resume protocol: keep the latest token from every response, reconnect
 /// with backoff after transient failures, and emit
 /// `{'operationType': 'resync'}` when the server returns `OUT_OF_RANGE`.
 ///
+/// Items are handed over only while the listener is not paused, and a token
+/// is reported to [onResumeToken] only when the listener is ready for more:
+/// with `await for` (which pauses while its body runs) a reported token
+/// never skips a change whose handling had not finished.
+///
 /// [open] opens one server stream starting after `token` (null: from now).
-/// Cancelling the returned stream cancels the server call at once.
+/// [isClosed] says whether the client was closed, which ends the stream
+/// instead of retrying. Cancelling the returned stream cancels the server
+/// call at once.
 Stream<Map<String, dynamic>> resumableWatch(
   Stream<WatchResponse> Function(List<int>? token) open, {
   required Map<String, dynamic> Function(ChangeEvent) toEvent,
   List<int>? resumeAfter,
   bool reconnect = true,
   void Function(List<int> token)? onResumeToken,
+  bool Function()? isClosed,
   Duration initialDelay = const Duration(milliseconds: 500),
   Duration maxDelay = const Duration(seconds: 30),
   int? maxAttempts,
@@ -67,11 +81,21 @@ Stream<Map<String, dynamic>> resumableWatch(
   // has answered, so a re-read that follows it cannot miss changes made
   // while the new stream was opening.
   var pendingResync = false;
+  // The token of the last item handed over, reported once the listener is
+  // ready for the next one.
+  List<int>? unacked;
+  // Responses and stream ends not yet processed, in order.
+  final queue = <Object>[];
   StreamSubscription<WatchResponse>? current;
   Timer? retry;
   late final StreamController<Map<String, dynamic>> controller;
 
+  bool done() => cancelled || controller.isClosed;
+
   void finish([Object? error]) {
+    current?.cancel().ignore();
+    current = null;
+    queue.clear();
     if (controller.isClosed) return;
     if (error != null) controller.addError(error);
     controller.close();
@@ -80,8 +104,11 @@ Stream<Map<String, dynamic>> resumableWatch(
   late void Function() connect;
 
   void ended(Object? error) {
-    current = null;
-    if (cancelled || controller.isClosed) return;
+    if (done()) return;
+    if (isClosed?.call() ?? false) {
+      finish(error);
+      return;
+    }
     if (error is GrpcError && error.code == StatusCode.outOfRange) {
       if (!reconnect) {
         finish(error);
@@ -92,6 +119,7 @@ Stream<Map<String, dynamic>> resumableWatch(
       token = null;
       attempt = 0;
       pendingResync = true;
+      unacked = null;
       connect();
       return;
     }
@@ -118,51 +146,92 @@ Stream<Map<String, dynamic>> resumableWatch(
     );
   }
 
+  void process(WatchResponse resp) {
+    // Called only while the listener is ready, so it has finished the item
+    // before: that item's token is safe now.
+    if (unacked != null) {
+      onResumeToken?.call(unacked!);
+      unacked = null;
+    }
+    final hasToken = resp.resumeToken.isNotEmpty;
+    if (hasToken) token = resp.resumeToken;
+    if (pendingResync) {
+      pendingResync = false;
+      controller.add({'operationType': 'resync'});
+      if (resp.hasEvent()) {
+        queue.insert(0, resp); // deliver it after the resync marker
+      } else if (hasToken) {
+        unacked = resp.resumeToken; // safe once the re-read is done
+      }
+      return;
+    }
+    if (resp.hasEvent()) {
+      final event = toEvent(resp.event);
+      if (token != null) event['resumeToken'] = token;
+      if (hasToken) unacked = resp.resumeToken;
+      controller.add(event); // sync controller: delivered before we go on
+      if (resp.event.operationType == ChangeEventType.INVALIDATE) finish();
+    } else if (hasToken) {
+      onResumeToken?.call(resp.resumeToken);
+    }
+  }
+
+  void pump() {
+    while (queue.isNotEmpty && !controller.isPaused && !done()) {
+      final item = queue.removeAt(0);
+      if (item is _Ended) {
+        ended(item.error);
+      } else {
+        process(item as WatchResponse);
+      }
+    }
+  }
+
   connect = () {
     retry = null;
-    if (cancelled) return;
+    if (done()) return;
+    if (isClosed?.call() ?? false) {
+      finish();
+      return;
+    }
     late final StreamSubscription<WatchResponse> sub;
     sub = open(token).listen(
       (resp) {
         attempt = 0;
-        if (pendingResync) {
-          pendingResync = false;
-          controller.add({'operationType': 'resync'});
-          if (cancelled || controller.isClosed) return;
-        }
-        final hasToken = resp.resumeToken.isNotEmpty;
-        if (hasToken) token = resp.resumeToken;
-        if (resp.hasEvent()) {
-          final event = toEvent(resp.event);
-          if (token != null) event['resumeToken'] = token;
-          controller.add(event); // sync controller: delivered before we go on
-          if (hasToken) onResumeToken?.call(token!);
-          if (resp.event.operationType == ChangeEventType.INVALIDATE) {
-            sub.cancel().ignore();
-            current = null;
-            finish();
-          }
-        } else if (hasToken) {
-          onResumeToken?.call(token!);
-        }
+        queue.add(resp);
+        pump();
       },
-      onError: (Object e) => ended(e),
-      onDone: () => ended(null),
+      onError: (Object e) {
+        if (identical(current, sub)) current = null;
+        queue.add(_Ended(e));
+        pump();
+      },
+      onDone: () {
+        if (identical(current, sub)) current = null;
+        queue.add(_Ended(null));
+        pump();
+      },
       cancelOnError: true,
     );
     current = sub;
+    // Keep a paused listener paused across reconnects.
+    if (controller.isPaused) sub.pause();
   };
 
   controller = StreamController<Map<String, dynamic>>(
     sync: true,
     onListen: connect,
     onPause: () => current?.pause(),
-    onResume: () => current?.resume(),
+    onResume: () {
+      pump();
+      current?.resume();
+    },
     onCancel: () {
       cancelled = true;
       retry?.cancel();
       current?.cancel().ignore();
       current = null;
+      queue.clear();
     },
   );
   return controller.stream;

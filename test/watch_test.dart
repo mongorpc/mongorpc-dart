@@ -143,4 +143,48 @@ void main() {
     await sub.cancel().timeout(const Duration(seconds: 1));
     expect(cancelled, isTrue);
   });
+
+  test('reports a token only when an await-for body has finished', () async {
+    final server = StreamController<WatchResponse>();
+    final tokens = <int>[];
+    final handled = <int>[];
+    final release = Completer<void>();
+    final done = () async {
+      await for (final e in resumableWatch(
+        (_) => server.stream,
+        toEvent: toEvent,
+        onResumeToken: (t) => tokens.add(t.first),
+      )) {
+        await release.future; // still handling the event
+        handled.add((e['resumeToken'] as List<int>).first);
+        if (handled.length == 2) break;
+      }
+    }();
+    server.add(insert(1));
+    server.add(heartbeat(2));
+    server.add(insert(3));
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(tokens, isEmpty); // event 1 is still being handled
+    release.complete();
+    await done;
+    expect(handled, [1, 3]);
+    expect(tokens, [1, 2]); // 3 waits for the next item
+  });
+
+  test('closing the client ends the stream instead of retrying', () async {
+    var closed = false;
+    var opens = 0;
+    final events = resumableWatch(
+      (_) {
+        opens++;
+        closed = true;
+        return Stream<WatchResponse>.error(GrpcError.unavailable('down'));
+      },
+      toEvent: toEvent,
+      initialDelay: const Duration(milliseconds: 1),
+      isClosed: () => closed,
+    );
+    await expectLater(events.toList(), throwsA(isA<GrpcError>()));
+    expect(opens, 1);
+  });
 }

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:grpc/grpc.dart' show GrpcError, StatusCode;
+
 import 'package:mongorpc_dart/src/client.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/mongorpc.pbgrpc.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/value.pb.dart' as pb;
@@ -198,11 +200,11 @@ class Collection {
   ///
   /// The stream is resumable: after a network failure it reconnects with
   /// exponential backoff (0.5s doubling to 30s, with jitter) and continues
-  /// from the last resume token, so no change is missed. Each event carries
+  /// from the last resume token it received. Each event carries
   /// its `resumeToken`; pass one as [resumeAfter] to continue a stream from a
   /// previous session, and use [onResumeToken] to persist the latest token
-  /// (it also receives heartbeat tokens and is called after the event was
-  /// handled).
+  /// (it also receives heartbeat tokens). Consumed with `await for`, a token
+  /// is reported only once the change before it was handled.
   ///
   /// When the server can no longer resume (the client was away longer than
   /// the oplog window), the stream emits `{'operationType': 'resync'}`:
@@ -265,6 +267,7 @@ class Collection {
       resumeAfter: resumeAfter,
       reconnect: reconnect,
       onResumeToken: onResumeToken,
+      isClosed: () => client.isClosed,
       toEvent: _toEvent,
     );
   }
@@ -363,7 +366,10 @@ class Collection {
       Map<String, dynamic>? doc;
       try {
         doc = await findById(docId);
-      } catch (_) {
+      } on GrpcError catch (e) {
+        // Only a confirmed miss means the document is gone; other errors
+        // end the listener rather than report a false delete.
+        if (e.code != StatusCode.notFound) rethrow;
         doc = null;
       }
       return DocumentSnapshot(id: docId, data: doc, exists: doc != null);
@@ -409,13 +415,28 @@ class Collection {
     var ready = false;
     final held = <Map<String, dynamic>>[];
 
+    void fail(Object e) {
+      // A failed read leaves a gap we cannot fill: report it and stop.
+      sub?.cancel().ignore();
+      sub = null;
+      held.clear();
+      if (!controller.isClosed) {
+        controller.addError(e);
+        controller.close();
+      }
+    }
+
     void handle(Map<String, dynamic> event) {
       // Handle events one at a time, in order.
       chain = chain.then((_) async {
         if (controller.isClosed) return;
-        if (await onEvent(event, emit)) {
-          await sub?.cancel();
-          await controller.close();
+        try {
+          if (await onEvent(event, emit)) {
+            await sub?.cancel();
+            await controller.close();
+          }
+        } catch (e) {
+          fail(e);
         }
       });
     }
@@ -433,17 +454,12 @@ class Collection {
             });
           },
         );
-        initial().then(
-          (s) {
-            emit(s);
-            ready = true;
-            held.forEach(handle);
-            held.clear();
-          },
-          onError: (Object e) {
-            if (!controller.isClosed) controller.addError(e);
-          },
-        );
+        initial().then((s) {
+          emit(s);
+          ready = true;
+          held.forEach(handle);
+          held.clear();
+        }, onError: fail);
       },
       onPause: () => sub?.pause(),
       onResume: () => sub?.resume(),
