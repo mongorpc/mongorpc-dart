@@ -1,8 +1,13 @@
+import 'dart:async';
+
+import 'package:grpc/grpc.dart' show GrpcError, StatusCode;
+
 import 'package:mongorpc_dart/src/client.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/mongorpc.pbgrpc.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/value.pb.dart' as pb;
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/aggregation.pb.dart' as agg;
 import 'package:mongorpc_dart/src/utils.dart';
+import 'package:mongorpc_dart/src/watch.dart';
 
 class Collection {
   final MongoRPC client;
@@ -191,11 +196,29 @@ class Collection {
     return results;
   }
 
+  /// Watches the collection for changes.
+  ///
+  /// The stream is resumable: after a network failure it reconnects with
+  /// exponential backoff (0.5s doubling to 30s, with jitter) and continues
+  /// from the last resume token it received. Each event carries
+  /// its `resumeToken`; pass one as [resumeAfter] to continue a stream from a
+  /// previous session, and use [onResumeToken] to persist the latest token
+  /// (it also receives heartbeat tokens). Consumed with `await for`, a token
+  /// is reported only once the change before it was handled.
+  ///
+  /// When the server can no longer resume (the client was away longer than
+  /// the oplog window), the stream emits `{'operationType': 'resync'}`:
+  /// re-read your data. A resumed stream can repeat the last change, so
+  /// apply changes idempotently by `documentKey`.
   Stream<Map<String, dynamic>> watch({
     List<Map<String, dynamic>>? pipeline,
     int? batchSize,
     String? fullDocument,
-  }) async* {
+    List<int>? resumeAfter,
+    List<int>? startAfter,
+    bool reconnect = true,
+    void Function(List<int> token)? onResumeToken,
+  }) {
     final req = WatchRequest(database: database, collection: name);
 
     if (pipeline != null) {
@@ -210,48 +233,66 @@ class Collection {
       );
     }
 
-    if (batchSize != null || fullDocument != null) {
-      req.options = ChangeStreamOptions();
-      if (batchSize != null) req.options.batchSize = batchSize;
-      if (fullDocument != null) {
-        switch (fullDocument) {
-          case 'updateLookup':
-            req.options.fullDocument = FullDocument.UPDATE_LOOKUP;
-            break;
-          case 'whenAvailable':
-            req.options.fullDocument = FullDocument.WHEN_AVAILABLE;
-            break;
-          case 'required':
-            req.options.fullDocument = FullDocument.REQUIRED;
-            break;
-          default:
-            req.options.fullDocument = FullDocument.FULL_DOCUMENT_UNSPECIFIED;
-        }
+    req.options = ChangeStreamOptions();
+    if (batchSize != null) req.options.batchSize = batchSize;
+    if (fullDocument != null) {
+      switch (fullDocument) {
+        case 'updateLookup':
+          req.options.fullDocument = FullDocument.UPDATE_LOOKUP;
+          break;
+        case 'whenAvailable':
+          req.options.fullDocument = FullDocument.WHEN_AVAILABLE;
+          break;
+        case 'required':
+          req.options.fullDocument = FullDocument.REQUIRED;
+          break;
+        default:
+          req.options.fullDocument = FullDocument.FULL_DOCUMENT_UNSPECIFIED;
       }
     }
+    if (startAfter != null) req.options.startAfter = startAfter;
 
-    final stream = client.client.watch(req, options: client.options);
-
-    await for (final resp in stream) {
-      if (resp.hasEvent()) {
-        final event = <String, dynamic>{
-          'operationType': _opTypeToString(resp.event.operationType),
-        };
-        if (resp.event.hasDocumentKey()) {
-          event['documentKey'] = {'_id': resp.event.documentKey.hex};
-          event['_id'] = {'_id': resp.event.documentKey.hex}; // Approximate
+    return resumableWatch(
+      (token) {
+        if (token != null) {
+          req.options.resumeAfter = token;
+          req.options.clearStartAfter();
+        } else {
+          req.options.clearResumeAfter();
         }
-        if (resp.event.hasFullDocument()) {
-          event['fullDocument'] = fromProtoDocument(resp.event.fullDocument);
-        }
-        event['ns'] = {
-          'db': resp.event.database,
-          'coll': resp.event.collection,
-        };
+        return cancelWithoutWaiting(
+          client.client.watch(req, options: client.options),
+        );
+      },
+      resumeAfter: resumeAfter,
+      reconnect: reconnect,
+      onResumeToken: onResumeToken,
+      isClosed: () => client.isClosed,
+      onReset: () => req.options.clearStartAfter(),
+      toEvent: _toEvent,
+    );
+  }
 
-        yield event;
-      }
+  Map<String, dynamic> _toEvent(ChangeEvent e) {
+    final event = <String, dynamic>{
+      'operationType': _opTypeToString(e.operationType),
+    };
+    if (e.hasDocumentKey()) {
+      event['documentKey'] = {'_id': e.documentKey.hex};
+      event['_id'] = {'_id': e.documentKey.hex}; // Approximate
     }
+    if (e.hasFullDocument()) {
+      event['fullDocument'] = fromProtoDocument(e.fullDocument);
+    }
+    if (e.hasClusterTime()) {
+      // Seconds, with the oplog increment in nanos.
+      event['clusterTime'] = {
+        'seconds': e.clusterTime.seconds.toInt(),
+        'increment': e.clusterTime.nanos,
+      };
+    }
+    event['ns'] = {'db': e.database, 'coll': e.collection};
+    return event;
   }
 
   String _opTypeToString(ChangeEventType type) {
@@ -293,7 +334,7 @@ class Collection {
   ///   }
   /// }
   /// ```
-  Stream<DocumentSnapshot> onSnapshot(String docId) async* {
+  Stream<DocumentSnapshot> onSnapshot(String docId) {
     // Validate docId (24 character hex string)
     if (docId.length != 24 || !RegExp(r'^[a-fA-F0-9]+$').hasMatch(docId)) {
       throw ArgumentError(
@@ -301,56 +342,134 @@ class Collection {
       );
     }
 
-    // Fetch initial state
-    Map<String, dynamic>? initialDoc;
-    try {
-      initialDoc = await findById(docId);
-    } catch (e) {
-      // Document not found or error
-      initialDoc = null;
-    }
-
-    // Emit initial state
-    yield DocumentSnapshot(
-      id: docId,
-      data: initialDoc,
-      exists: initialDoc != null,
-    );
-
-    // Start watching with document ID filter
-    final pipeline = <Map<String, dynamic>>[
-      {
-        r'$match': {
-          'documentKey._id': {r'$oid': docId},
-        },
-      },
-    ];
-
-    await for (final event in watch(pipeline: pipeline)) {
+    DocumentSnapshot? fromEvent(Map<String, dynamic> event) {
       final opType = event['operationType'] as String?;
-
+      final key = event['documentKey'] as Map<String, dynamic>?;
+      if (opType != 'invalidate' && key?['_id'] != docId) return null;
       switch (opType) {
         case 'insert':
         case 'update':
         case 'replace':
           final fullDoc = event['fullDocument'] as Map<String, dynamic>?;
-          yield DocumentSnapshot(
+          return DocumentSnapshot(
             id: docId,
             data: fullDoc,
             exists: fullDoc != null,
           );
-          break;
         case 'delete':
-          yield DocumentSnapshot(id: docId, data: null, exists: false);
-          break;
         case 'invalidate':
-          yield DocumentSnapshot(id: docId, data: null, exists: false);
-          return; // Stream ends on invalidate
-        default:
-          // Ignore unknown event types
-          break;
+          return DocumentSnapshot(id: docId, data: null, exists: false);
+      }
+      return null;
+    }
+
+    Future<DocumentSnapshot> read() async {
+      Map<String, dynamic>? doc;
+      try {
+        doc = await findById(docId);
+      } on GrpcError catch (e) {
+        // Only a confirmed miss means the document is gone; other errors
+        // end the listener rather than report a false delete.
+        if (e.code != StatusCode.notFound) rethrow;
+        doc = null;
+      }
+      return DocumentSnapshot(id: docId, data: doc, exists: doc != null);
+    }
+
+    // Watch the collection and keep this document's changes. (A \$match on
+    // documentKey._id would need an ObjectId value, which a map cannot
+    // express.)
+    return _live<DocumentSnapshot>(
+      initial: read,
+      onEvent: (event, emit) async {
+        if (event['operationType'] == 'resync') {
+          // Changes may have been missed: re-read the document.
+          emit(await read());
+          return false;
+        }
+        final snap = fromEvent(event);
+        if (snap != null) emit(snap);
+        return event['operationType'] == 'invalidate';
+      },
+    );
+  }
+
+  /// Emits [initial]'s result, then lets [onEvent] turn change events into
+  /// snapshots. Events that arrive before the initial read are held until
+  /// it is emitted. [onEvent] returns true to end the stream. Cancelling the
+  /// returned stream stops the watch at once.
+  Stream<S> _live<S>({
+    required Future<S> Function() initial,
+    required Future<bool> Function(
+      Map<String, dynamic> event,
+      void Function(S) emit,
+    )
+    onEvent,
+  }) {
+    StreamSubscription<Map<String, dynamic>>? sub;
+    late final StreamController<S> controller;
+    void emit(S s) {
+      if (!controller.isClosed) controller.add(s);
+    }
+
+    var chain = Future<void>.value();
+    var ready = false;
+    final held = <Map<String, dynamic>>[];
+
+    void fail(Object e) {
+      // A failed read leaves a gap we cannot fill: report it and stop.
+      sub?.cancel().ignore();
+      sub = null;
+      held.clear();
+      if (!controller.isClosed) {
+        controller.addError(e);
+        controller.close();
       }
     }
+
+    void handle(Map<String, dynamic> event) {
+      // Handle events one at a time, in order.
+      chain = chain.then((_) async {
+        if (controller.isClosed) return;
+        try {
+          if (await onEvent(event, emit)) {
+            await sub?.cancel();
+            await controller.close();
+          }
+        } catch (e) {
+          fail(e);
+        }
+      });
+    }
+
+    controller = StreamController<S>(
+      onListen: () {
+        sub = watch(fullDocument: 'updateLookup').listen(
+          (event) => ready ? handle(event) : held.add(event),
+          onError: (Object e) {
+            if (!controller.isClosed) controller.addError(e);
+          },
+          onDone: () {
+            chain.then((_) {
+              if (!controller.isClosed) controller.close();
+            });
+          },
+        );
+        initial().then((s) {
+          emit(s);
+          ready = true;
+          held.forEach(handle);
+          held.clear();
+        }, onError: fail);
+      },
+      onPause: () => sub?.pause(),
+      onResume: () => sub?.resume(),
+      onCancel: () {
+        sub?.cancel().ignore();
+        sub = null;
+      },
+    );
+    return controller.stream;
   }
 }
 
@@ -407,67 +526,60 @@ extension QuerySnapshotExtension on Collection {
   ///   }
   /// }
   /// ```
-  Stream<QuerySnapshot> onQuerySnapshot(Map<String, dynamic> filter) async* {
+  Stream<QuerySnapshot> onQuerySnapshot(Map<String, dynamic> filter) {
     // Local state: map of ID -> Document
     final state = <String, Map<String, dynamic>>{};
 
-    // Fetch initial documents
-    final initialDocs = await find(filter);
-    for (final doc in initialDocs) {
-      final id = doc['_id'] as String?;
-      if (id != null) {
-        state[id] = doc;
+    Future<QuerySnapshot> load() async {
+      final docs = await find(filter);
+      state.clear();
+      for (final doc in docs) {
+        final id = doc['_id'] as String?;
+        if (id != null) state[id] = doc;
       }
+      return QuerySnapshot(documents: state.values.toList());
     }
 
-    // Emit initial state
-    yield QuerySnapshot(documents: state.values.toList());
+    return _live<QuerySnapshot>(
+      initial: load,
+      onEvent: (event, emit) async {
+        final opType = event['operationType'] as String?;
+        if (opType == 'resync') {
+          // Changes may have been missed: re-run the query.
+          emit(await load());
+          return false;
+        }
+        final fullDoc = event['fullDocument'] as Map<String, dynamic>?;
+        final docKey = event['documentKey'] as Map<String, dynamic>?;
+        final docId =
+            (docKey?['_id'] as String?) ?? (fullDoc?['_id'] as String?);
+        var changed = false;
 
-    // Watch entire collection (broad watch)
-    await for (final event in watch()) {
-      final opType = event['operationType'] as String?;
-      final fullDoc = event['fullDocument'] as Map<String, dynamic>?;
-      final docKey = event['documentKey'] as Map<String, dynamic>?;
-
-      String? docId;
-      if (fullDoc != null) {
-        docId = fullDoc['_id'] as String?;
-      } else if (docKey != null) {
-        docId = docKey['_id'] as String?;
-      }
-
-      if (docId == null) continue;
-
-      bool stateChanged = false;
-
-      switch (opType) {
-        case 'insert':
-        case 'update':
-        case 'replace':
-          if (fullDoc != null && _matchesFilter(fullDoc, filter)) {
-            state[docId] = fullDoc;
-            stateChanged = true;
-          } else if (state.containsKey(docId)) {
-            state.remove(docId);
-            stateChanged = true;
-          }
-          break;
-        case 'delete':
-          if (state.containsKey(docId)) {
-            state.remove(docId);
-            stateChanged = true;
-          }
-          break;
-        case 'invalidate':
-          state.clear();
-          stateChanged = true;
-          break;
-      }
-
-      if (stateChanged) {
-        yield QuerySnapshot(documents: state.values.toList());
-      }
-    }
+        switch (opType) {
+          case 'insert':
+          case 'update':
+          case 'replace':
+            if (docId == null) break;
+            if (fullDoc != null && _matchesFilter(fullDoc, filter)) {
+              state[docId] = fullDoc;
+              changed = true;
+            } else {
+              changed = state.remove(docId) != null;
+            }
+            break;
+          case 'delete':
+            if (docId != null) changed = state.remove(docId) != null;
+            break;
+          case 'drop':
+          case 'invalidate':
+            changed = state.isNotEmpty;
+            state.clear();
+            break;
+        }
+        if (changed) emit(QuerySnapshot(documents: state.values.toList()));
+        return opType == 'invalidate';
+      },
+    );
   }
 
   /// Simple filter matching for top-level field equality.

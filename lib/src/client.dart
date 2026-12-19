@@ -27,6 +27,11 @@ class MongoRPC {
     _client = MongoRPCClient(_channel);
   }
 
+  var _closed = false;
+
+  /// Whether [close] was called. Watches end instead of reconnecting.
+  bool get isClosed => _closed;
+
   MongoRPCClient get client => _client;
   CallOptions get options => _options;
 
@@ -35,6 +40,7 @@ class MongoRPC {
   }
 
   Future<void> close() async {
+    _closed = true;
     await _channel.shutdown();
   }
 }

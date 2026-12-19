@@ -1,9 +1,13 @@
+import 'dart:typed_data';
+
 import 'package:fixnum/fixnum.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/value.pb.dart' as pb;
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/document.pb.dart' as pb;
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/query.pb.dart' as pb;
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/write.pb.dart' as pb;
 // import 'package:protobuf/protobuf.dart' as $pb; // unused
+import 'package:protobuf/well_known_types/google/protobuf/timestamp.pb.dart'
+    show Timestamp;
 import 'package:protobuf/well_known_types/google/protobuf/struct.pbenum.dart'
     as $struct; // For NullValue
 
@@ -19,6 +23,9 @@ pb.Value toProtoValue(dynamic value) {
     return pb.Value(doubleValue: value);
   } else if (value is String) {
     return pb.Value(stringValue: value);
+  } else if (value is Uint8List) {
+    // Binary data (what fromProtoValue returns for bytes), not an array.
+    return pb.Value(bytesValue: value);
   } else if (value is List) {
     return pb.Value(
       arrayValue: pb.ArrayValue(values: value.map((v) => toProtoValue(v))),
@@ -30,8 +37,7 @@ pb.Value toProtoValue(dynamic value) {
     );
     return pb.Value(mapValue: mapValue);
   } else if (value is DateTime) {
-    // TODO: timestampValue
-    return pb.Value(stringValue: value.toIso8601String());
+    return pb.Value(timestampValue: Timestamp.fromDateTime(value));
   } else {
     return pb.Value(stringValue: value.toString());
   }
@@ -43,12 +49,18 @@ dynamic fromProtoValue(pb.Value value) {
     return null;
   } else if (value.hasBooleanValue()) {
     return value.booleanValue;
+  } else if (value.hasInt32Value()) {
+    return value.int32Value;
   } else if (value.hasInt64Value()) {
     return value.int64Value.toInt();
   } else if (value.hasDoubleValue()) {
     return value.doubleValue;
   } else if (value.hasStringValue()) {
     return value.stringValue;
+  } else if (value.hasBytesValue()) {
+    return Uint8List.fromList(value.bytesValue);
+  } else if (value.hasTimestampValue()) {
+    return value.timestampValue.toDateTime();
   } else if (value.hasArrayValue()) {
     return value.arrayValue.values.map((v) => fromProtoValue(v)).toList();
   } else if (value.hasMapValue()) {
