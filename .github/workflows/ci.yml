@@ -22,7 +22,7 @@ jobs:
         # Minimum SDK from pubspec.yaml, plus current stable.
         sdk: ["3.10", stable]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - uses: dart-lang/setup-dart@v1
         with:
