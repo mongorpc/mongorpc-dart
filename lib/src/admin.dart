@@ -8,6 +8,7 @@ import 'package:grpc/grpc.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/mongorpc.pbgrpc.dart';
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/mongorpc.pb.dart' as pb;
 import 'package:mongorpc_dart/src/gen/mongorpc/v1/document.pb.dart' as doc;
+import 'security.dart';
 
 /// Configuration for admin client.
 class AdminClientConfig {
@@ -15,14 +16,25 @@ class AdminClientConfig {
   final int port;
   final String adminKey;
   final String adminSecret;
-  final bool secure;
+
+  /// `true` forces TLS, `false` forces plaintext. When null (the default),
+  /// TLS is used unless [host] is a loopback address.
+  final bool? secure;
+
+  /// PEM bytes of a private CA to trust instead of the system store.
+  final List<int>? caCertificate;
+
+  /// Name to check the server certificate against, if not [host].
+  final String? serverName;
 
   AdminClientConfig({
     required this.host,
     required this.port,
     required this.adminKey,
     required this.adminSecret,
-    this.secure = false,
+    this.secure,
+    this.caCertificate,
+    this.serverName,
   });
 }
 
@@ -89,9 +101,12 @@ class MongoRPCAdminClient {
       config.host,
       port: config.port,
       options: ChannelOptions(
-        credentials: config.secure
-            ? const ChannelCredentials.secure()
-            : const ChannelCredentials.insecure(),
+        credentials: channelCredentials(
+          config.host,
+          secure: config.secure,
+          caCertificate: config.caCertificate,
+          serverName: config.serverName,
+        ),
       ),
     );
     _client = MongoRPCClient(_channel);

@@ -19,7 +19,7 @@ void main() async {
   // Connect. The JWT comes from your identity provider; the server
   // verifies it (--jwt-secret) and its `sub` is `auth.userId` in rules.
   final client = MongoRPC('localhost:50051', token: jwt);
-  // TLS: MongoRPC('api.example.com:443', secure: true, token: jwt)
+  // Remote hosts use TLS automatically: MongoRPC('api.example.com:443', token: jwt)
 
   final users = client.database('mydb').collection('users');
 
@@ -53,6 +53,28 @@ void main() async {
   await client.close();
 }
 ```
+
+## Connecting securely
+
+The client uses TLS with the system trust store for every host except loopback addresses (`localhost`, `127.0.0.1`, `::1`), so API keys and tokens are never sent in plaintext over the network. A local dev server needs no setup.
+
+```dart
+// Remote server: TLS by default.
+final client = MongoRPC('api.example.com:443', token: jwt);
+
+// Server with a private or self-signed CA.
+final client = MongoRPC(
+  'mongorpc.internal:50051',
+  caCertificate: File('/etc/mongorpc/ca.pem').readAsBytesSync(),
+  token: jwt,
+);
+
+// Plaintext to a non-loopback host, e.g. a dev server on your LAN.
+// Credentials travel unencrypted.
+final client = MongoRPC('192.168.1.20:50051', secure: false);
+```
+
+`secure: true` forces TLS on loopback too, and `serverName:` checks the certificate against a different name than the one you dial. `AdminClientConfig` takes the same `secure`, `caCertificate` and `serverName` options.
 
 ## Real-time updates
 

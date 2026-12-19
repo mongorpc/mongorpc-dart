@@ -1,5 +1,8 @@
 ## Unreleased
 
+- **Security: TLS by default.** `MongoRPC` and `MongoRPCAdminClient` defaulted to plaintext (`secure: false`), so tokens and admin secrets crossed the network unencrypted unless you opted in. `secure` is now nullable: left null, TLS is used for every host except loopback. `secure: false` is the explicit plaintext opt-in. **Behaviour change:** plaintext to a non-loopback host now needs `secure: false`.
+- Added `caCertificate` (PEM bytes of a private CA) and `serverName` to `MongoRPC` and `AdminClientConfig`.
+- Fixed: IPv6 addresses such as `[::1]:50051` are parsed correctly.
 - Fixed: `find()` ignored `sort` and `skip`. It now runs through `RunQuery`, which applies sort, skip and limit on every server version.
 - README: install from pub.dev, sign in with a JWT.
 
