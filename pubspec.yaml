@@ -2,7 +2,7 @@ name: mongorpc_dart
 description: >-
   Dart client for MongoRPC, a gRPC gateway for MongoDB with security rules,
   transactions, aggregation and real-time change streams.
-version: 1.0.0
+version: 2.0.0
 repository: https://github.com/mongorpc/mongorpc-dart
 issue_tracker: https://github.com/mongorpc/mongorpc-dart/issues
 topics: [mongodb, grpc, database, client]
