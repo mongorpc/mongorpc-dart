@@ -82,6 +82,31 @@ void main() {
     expect(s.starts[1], isNull);
   });
 
+  test('emits resync only after the fresh stream answers', () async {
+    final s = Script([
+      ([], GrpcError.outOfRange('gone')),
+      ([heartbeat(5)], null),
+    ]);
+    final first = await resumableWatch(
+      s.open,
+      toEvent: toEvent,
+      initialDelay: fast,
+    ).first;
+    expect(first['operationType'], 'resync');
+    expect(s.starts.length, 2);
+  });
+
+  test('throws OUT_OF_RANGE when reconnect is false', () async {
+    final s = Script([([], GrpcError.outOfRange('gone'))]);
+    await expectLater(
+      resumableWatch(s.open, toEvent: toEvent, reconnect: false).toList(),
+      throwsA(
+        isA<GrpcError>().having((e) => e.code, 'code', StatusCode.outOfRange),
+      ),
+    );
+    expect(s.starts.length, 1);
+  });
+
   test('throws errors a reconnect cannot fix', () async {
     final s = Script([([], GrpcError.permissionDenied('no'))]);
     expect(

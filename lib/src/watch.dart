@@ -63,6 +63,10 @@ Stream<Map<String, dynamic>> resumableWatch(
   var token = resumeAfter;
   var attempt = 0;
   var cancelled = false;
+  // Set after OUT_OF_RANGE. The resync marker waits until the fresh stream
+  // has answered, so a re-read that follows it cannot miss changes made
+  // while the new stream was opening.
+  var pendingResync = false;
   StreamSubscription<WatchResponse>? current;
   Timer? retry;
   late final StreamController<Map<String, dynamic>> controller;
@@ -79,10 +83,15 @@ Stream<Map<String, dynamic>> resumableWatch(
     current = null;
     if (cancelled || controller.isClosed) return;
     if (error is GrpcError && error.code == StatusCode.outOfRange) {
-      // The resume point left the oplog: start fresh and tell the caller.
+      if (!reconnect) {
+        finish(error);
+        return;
+      }
+      // The resume point left the oplog: start fresh, and tell the caller
+      // once the new stream is open.
       token = null;
       attempt = 0;
-      controller.add({'operationType': 'resync'});
+      pendingResync = true;
       connect();
       return;
     }
@@ -116,6 +125,11 @@ Stream<Map<String, dynamic>> resumableWatch(
     sub = open(token).listen(
       (resp) {
         attempt = 0;
+        if (pendingResync) {
+          pendingResync = false;
+          controller.add({'operationType': 'resync'});
+          if (cancelled || controller.isClosed) return;
+        }
         final hasToken = resp.resumeToken.isNotEmpty;
         if (hasToken) token = resp.resumeToken;
         if (resp.hasEvent()) {
